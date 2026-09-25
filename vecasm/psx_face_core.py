@@ -295,6 +295,7 @@ MainLoop:
     sll     t2, s0, 2
     addu    t1, t1, t2
     lw      t4, 0(t1)
+    nop                                 ; load delay slot (R3000A): t4 so fica pronto na proxima instrucao
     jalr    t4                          ; desenha o frame atual (FrameNNNN)
     nop
 
@@ -320,6 +321,7 @@ MainLoop:
 WaitVBlank:
 WaitVBlankLoop:
     lw      t1, 0x{istat:04X}(t3)
+    nop                                 ; load delay slot (R3000A): t1 so fica pronto na proxima instrucao
     andi    t1, t1, 0x0001
     beq     t1, zero, WaitVBlankLoop
     nop
