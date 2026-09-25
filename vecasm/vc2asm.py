@@ -16,6 +16,10 @@ Exemplos de uso:
 
     # malha mais detalhada, animacao mais lenta (mais VBlanks por frame)
     python gerar_face_asm.py --frames 8 --density medium --hold 10 -o Expressoes.asm
+
+    # MODO INFINITO: sem numero fixo de quadros, grava enquanto voce quiser
+    # (aperte ESPACO/A para capturar e Q quando quiser parar e gerar o .asm)
+    python gerar_face_asm.py --infinite --density low -o SessaoLonga.asm
 """
 from __future__ import annotations
 import argparse
@@ -67,7 +71,11 @@ def build_parser():
     p.add_argument("--max-primitives", type=int, default=None,
                    help="limite de seguranca de triangulos/linhas por frame")
 
-    p.add_argument("--frames", type=int, default=8, help="quantos frames capturar antes de gerar o .asm")
+    p.add_argument("--frames", type=int, default=8,
+                   help="quantos frames capturar antes de gerar o .asm (ignorado se --infinite for usado)")
+    p.add_argument("--infinite", action="store_true",
+                   help="MODO INFINITO: nao limita o numero de quadros; a captura continua ate "
+                        "voce apertar Q. Util para sessoes longas e livres de expressoes.")
     p.add_argument("--camera", type=int, default=0, help="indice da camera (cv2.VideoCapture)")
     p.add_argument("--no-mirror", action="store_true", help="nao espelhar a imagem da webcam")
     p.add_argument("--interval", type=float, default=0.35,
@@ -82,10 +90,11 @@ def main(argv=None):
     from capture_webcam import capture_frames
     frames = capture_frames(
         camera_index=args.camera,
-        target_frames=args.frames,
+        target_frames=None if args.infinite else args.frames,
         mirror=not args.no_mirror,
         auto_interval=args.interval,
     )
+    print(f"\nCaptura finalizada com {len(frames)} quadros. Gerando .asm...")
     _generate(frames, args)
 
 

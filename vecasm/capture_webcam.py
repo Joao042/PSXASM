@@ -9,18 +9,48 @@ uma janela gráfica — não funciona dentro de um terminal remoto/headless).
 
 Controles na janela de preview:
     [ESPAÇO]  captura o frame atual (repita para cada expressão: neutro, sorriso, etc.)
-    [A]       inicia captura automática em intervalos regulares (ex.: para um piscar de olhos)
+    [A]       inicia captura automática/continua em intervalos regulares (ex.: piscar de olhos,
+              fala, transicoes de expressao) — combine com target_frames=None para captura
+              SEM LIMITE (infinita), parando so quando voce apertar Q.
     [Q]       finaliza a captura e gera o .asm com os frames já capturados
     [ESC]     cancela sem gerar nada
+
+target_frames=None (ou <= 0) ativa o MODO INFINITO: nao ha um numero-alvo de
+frames, a captura continua indefinidamente (manual ou automatica) ate o
+usuario apertar Q. Util para gravar uma sequencia longa e livre de expressoes
+sem precisar decidir com antecedencia quantos quadros vai ter a animacao.
+Nesse modo, a cada N capturas o tamanho estimado do .asm final e impresso no
+console, para o usuario decidir quando parar.
 """
 from __future__ import annotations
 import time
-from typing import List
+from typing import List, Optional
 
 from psx_face_core import CapturedFrame
 
+# a cada quantos frames capturados (no modo infinito) mostramos uma estimativa
+# de tamanho, para o usuario saber quando e melhor parar
+_PROGRESS_REPORT_EVERY = 10
+_BYTES_PER_TRIANGLE_ESTIMATE = 48   # ~4 palavras li/sw por triangulo, worst case
 
-def capture_frames(camera_index: int = 0, target_frames: int = 8, mirror: bool = True,
+
+def _maybe_report_progress(captured: List[CapturedFrame], infinite: bool) -> None:
+    """No modo infinito, a cada _PROGRESS_REPORT_EVERY quadros imprime uma
+    estimativa grosseira do tamanho final do .asm, pra ajudar o usuario a
+    decidir quando apertar Q."""
+    if not infinite:
+        return
+    n = len(captured)
+    if n == 0 or n % _PROGRESS_REPORT_EVERY != 0:
+        return
+    # estimativa grosseira: assume malha 'low' (~130 pontos -> ~230 triangulos)
+    est_triangles_por_frame = 230
+    est_bytes = n * est_triangles_por_frame * _BYTES_PER_TRIANGLE_ESTIMATE
+    print(f"    [info] {n} quadros capturados ate agora | .asm estimado (density=low): "
+          f"~{est_bytes / 1024:.0f} KB. Aperte Q quando quiser finalizar.")
+
+
+def capture_frames(camera_index: int = 0, target_frames: Optional[int] = 8, mirror: bool = True,
                     auto_interval: float = 0.35, window_name: str = "Face -> PSX Poligonos") -> List[CapturedFrame]:
     try:
         import cv2
@@ -45,11 +75,18 @@ def capture_frames(camera_index: int = 0, target_frames: int = 8, mirror: bool =
     if not cap.isOpened():
         raise SystemExit(f"Nao foi possivel abrir a camera de indice {camera_index}.")
 
+    infinite = target_frames is None or target_frames <= 0
+
     captured: List[CapturedFrame] = []
     auto_mode = False
     next_auto_time = 0.0
 
-    print("Captura iniciada. ESPACO=capturar | A=auto | Q=finalizar | ESC=cancelar")
+    if infinite:
+        print("Captura iniciada em MODO INFINITO (sem limite de quadros).")
+        print("ESPACO=capturar | A=auto-continuo | Q=finalizar e gerar | ESC=cancelar")
+    else:
+        print(f"Captura iniciada (alvo: {target_frames} quadros).")
+        print("ESPACO=capturar | A=auto | Q=finalizar | ESC=cancelar")
 
     try:
         while True:
@@ -75,7 +112,7 @@ def capture_frames(camera_index: int = 0, target_frames: int = 8, mirror: bool =
                 cv2.putText(display, "Rosto nao detectado", (10, 30),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
-            status = f"Capturados: {len(captured)}/{target_frames}"
+            status = f"Capturados: {len(captured)}" + ("  (infinito)" if infinite else f"/{target_frames}")
             if auto_mode:
                 status += "  [AUTO]"
             cv2.putText(display, status, (10, display.shape[0] - 40),
@@ -92,7 +129,8 @@ def capture_frames(camera_index: int = 0, target_frames: int = 8, mirror: bool =
                                                label=f"auto_{len(captured)}"))
                 next_auto_time = now + auto_interval
                 print(f"[auto] frame {len(captured)} capturado")
-                if len(captured) >= target_frames:
+                _maybe_report_progress(captured, infinite)
+                if not infinite and len(captured) >= target_frames:
                     break
 
             if key == 27:  # ESC
@@ -101,12 +139,13 @@ def capture_frames(camera_index: int = 0, target_frames: int = 8, mirror: bool =
                 captured.append(CapturedFrame(landmarks_px=landmarks_px, image_bgr=frame.copy(),
                                                label=f"manual_{len(captured)}"))
                 print(f"[manual] frame {len(captured)} capturado")
-                if len(captured) >= target_frames:
+                _maybe_report_progress(captured, infinite)
+                if not infinite and len(captured) >= target_frames:
                     break
             elif key in (ord('a'), ord('A')):
                 auto_mode = True
                 next_auto_time = now
-                print("Captura automatica iniciada...")
+                print("Captura automatica iniciada" + (" (sem limite, Q para parar)..." if infinite else "..."))
             elif key in (ord('q'), ord('Q')):
                 break
     finally:
