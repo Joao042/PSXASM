@@ -1,4 +1,3 @@
-#!usrbinenv python3.txt
 #!/usr/bin/env python3
 """
 vec2psx.py - Editor de vetores para gerar comandos GPU PSX
@@ -61,6 +60,36 @@ def rgb_to_gpu(r, g, b):
 def rgb_to_gouraud(r, g, b):
     """Formato 0x00BBGGRR (sem comando)"""
     return (b << 16) | (g << 8) | r
+
+def get_perpendicular_unit(x1, y1, x2, y2):
+    """
+    Retorna o vetor unitário perpendicular à direção (x1,y1)->(x2,y2).
+    Usado para deslocar linhas paralelas (efeito de pincel).
+    Se a linha tiver comprimento zero, retorna (0, 0).
+    """
+    dx = x2 - x1
+    dy = y2 - y1
+    length = math.hypot(dx, dy)
+    if length == 0:
+        return (0.0, 0.0)
+    # Perpendicular: gira 90 graus (-dy, dx), normalizado
+    return (-dy / length, dx / length)
+
+def compute_brush_offsets(brush_size, spacing=1.0):
+    """
+    Dado um tamanho de pincel (nº de linhas paralelas), retorna a lista
+    de offsets (em unidades de tela virtual) centralizados em 0.
+    brush_size=1 -> [0.0]                  (uma única linha, sem offset)
+    brush_size=2 -> [-0.5, 0.5]  * spacing
+    brush_size=3 -> [-1, 0, 1]   * spacing
+    etc.
+    """
+    if brush_size <= 1:
+        return [0.0]
+    offsets = []
+    for i in range(brush_size):
+        offsets.append((i - (brush_size - 1) / 2.0) * spacing)
+    return offsets
 
 # ============================================================
 # Gerador de código ASM
@@ -410,9 +439,14 @@ class VectorEditor:
         self.drawing = False
         self.start_x = 0
         self.start_y = 0
-        self.temp_line = None
+        # Pincel: em vez de uma única linha de preview, mantemos uma lista
+        # de ids de linhas de preview no canvas (uma por "cerda" do pincel).
+        self.temp_lines = []
         self.selected_line = -1
         self.zoom = 2  # Fator de zoom (320x240 -> 640x480)
+        # Espaçamento (em pixels virtuais) entre cerdas do pincel.
+        # Definido como DoubleVar para ser controlado pela UI (ver _build_ui).
+        self.spacing_var = None  # criado em _build_ui
         
         self._build_ui()
         self._bind_events()
@@ -449,6 +483,27 @@ class VectorEditor:
         ttk.Checkbutton(toolbar, text="Semi-transp", 
                         variable=self.semi_var,
                         command=self._on_semi_change).pack(side=tk.LEFT, padx=10)
+        
+        # --- Controle de Espessura do Pincel ---
+        ttk.Label(toolbar, text="Espessura:").pack(side=tk.LEFT, padx=(10,0))
+        self.brush_var = tk.IntVar(value=1)
+        brush_spin = ttk.Spinbox(toolbar, from_=1, to=15, width=4,
+                                  textvariable=self.brush_var,
+                                  command=self._on_brush_change)
+        brush_spin.pack(side=tk.LEFT, padx=2)
+        # Também atualizar ao digitar/editar diretamente o valor
+        brush_spin.bind('<KeyRelease>', lambda e: self._on_brush_change())
+        brush_spin.bind('<FocusOut>', lambda e: self._on_brush_change())
+        
+        # --- Controle de Espaçamento entre as linhas do pincel ---
+        ttk.Label(toolbar, text="Espaçamento:").pack(side=tk.LEFT, padx=(10,0))
+        self.spacing_var = tk.DoubleVar(value=1.0)
+        spacing_spin = ttk.Spinbox(toolbar, from_=0.5, to=20.0, increment=0.5,
+                                    width=5, textvariable=self.spacing_var,
+                                    command=self._on_spacing_change)
+        spacing_spin.pack(side=tk.LEFT, padx=2)
+        spacing_spin.bind('<KeyRelease>', lambda e: self._on_spacing_change())
+        spacing_spin.bind('<FocusOut>', lambda e: self._on_spacing_change())
         
         ttk.Button(toolbar, text="Limpar", command=self._clear).pack(side=tk.LEFT, padx=5)
         ttk.Button(toolbar, text="Gerar ASM", command=self._generate).pack(side=tk.LEFT, padx=5)
@@ -490,6 +545,32 @@ class VectorEditor:
     def _on_semi_change(self):
         self.current_semi = self.semi_var.get()
     
+    def _on_brush_change(self):
+        # Garante um valor inteiro válido dentro do intervalo permitido
+        try:
+            val = int(self.brush_var.get())
+        except (tk.TclError, ValueError):
+            return
+        val = max(1, min(15, val))
+        if val != self.brush_var.get():
+            self.brush_var.set(val)
+        # Se estiver desenhando, atualiza o preview imediatamente
+        if self.drawing:
+            self._update_brush_preview(self._last_event_x, self._last_event_y)
+    
+    def _on_spacing_change(self):
+        # Garante um valor float válido dentro do intervalo permitido
+        try:
+            val = float(self.spacing_var.get())
+        except (tk.TclError, ValueError):
+            return
+        val = max(0.5, min(20.0, val))
+        if val != self.spacing_var.get():
+            self.spacing_var.set(val)
+        # Se estiver desenhando, atualiza o preview imediatamente
+        if self.drawing:
+            self._update_brush_preview(self._last_event_x, self._last_event_y)
+    
     def _pick_color1(self):
         color = colorchooser.askcolor(color=self.current_color)[0]
         if color:
@@ -502,25 +583,86 @@ class VectorEditor:
             self.current_color2 = tuple(int(c) for c in color)
             self.color2_btn.config(bg='#%02X%02X%02X' % self.current_color2)
     
+    def _get_brush_size(self):
+        try:
+            return max(1, min(15, int(self.brush_var.get())))
+        except (tk.TclError, ValueError):
+            return 1
+    
+    def _get_brush_spacing(self):
+        try:
+            return max(0.5, min(20.0, float(self.spacing_var.get())))
+        except (tk.TclError, ValueError):
+            return 1.0
+    
+    def _compute_brush_lines(self, x1, y1, x2, y2):
+        """
+        Dado o traço central do pincel (x1,y1)->(x2,y2) em coordenadas
+        virtuais (0..320, 0..240), retorna uma lista de tuplas
+        (bx1, by1, bx2, by2) — uma por "cerda" do pincel, deslocadas
+        perpendicularmente ao traço e centralizadas nele.
+        """
+        brush_size = self._get_brush_size()
+        spacing = self._get_brush_spacing()
+        px, py = get_perpendicular_unit(x1, y1, x2, y2)
+        offsets = compute_brush_offsets(brush_size, spacing)
+        
+        result = []
+        for off in offsets:
+            ox = px * off
+            oy = py * off
+            result.append((x1 + ox, y1 + oy, x2 + ox, y2 + oy))
+        return result
+    
     def _on_mouse_down(self, event):
         # Converter coordenadas de tela para PSX
         self.start_x = event.x / self.zoom
         self.start_y = event.y / self.zoom
         self.drawing = True
+        self._last_event_x = event.x
+        self._last_event_y = event.y
         
-        # Preview da linha
-        self.temp_line = self.canvas.create_line(
+        # Preview inicial (ponto único ainda não tem direção definida,
+        # então mostramos apenas a "cerda" central)
+        self.temp_lines = []
+        color_hex = '#%02X%02X%02X' % self.current_color
+        line_id = self.canvas.create_line(
             event.x, event.y, event.x, event.y,
-            fill='#%02X%02X%02X' % self.current_color,
-            width=2
+            fill=color_hex, width=2
         )
+        self.temp_lines.append(line_id)
+    
+    def _update_brush_preview(self, ex, ey):
+        """Redesenha as linhas de preview do pincel até a posição (ex, ey) da tela."""
+        end_x = ex / self.zoom
+        end_y = ey / self.zoom
+        
+        brush_lines = self._compute_brush_lines(
+            self.start_x, self.start_y, end_x, end_y
+        )
+        
+        color_hex = '#%02X%02X%02X' % self.current_color
+        
+        # Remover linhas de preview antigas
+        for lid in self.temp_lines:
+            self.canvas.delete(lid)
+        self.temp_lines = []
+        
+        # Criar uma linha de preview para cada "cerda" do pincel
+        for (bx1, by1, bx2, by2) in brush_lines:
+            lid = self.canvas.create_line(
+                bx1 * self.zoom, by1 * self.zoom,
+                bx2 * self.zoom, by2 * self.zoom,
+                fill=color_hex, width=2
+            )
+            self.temp_lines.append(lid)
     
     def _on_mouse_move(self, event):
-        if self.drawing and self.temp_line:
-            self.canvas.coords(self.temp_line, 
-                               self.start_x * self.zoom, 
-                               self.start_y * self.zoom,
-                               event.x, event.y)
+        if not self.drawing:
+            return
+        self._last_event_x = event.x
+        self._last_event_y = event.y
+        self._update_brush_preview(event.x, event.y)
     
     def _on_mouse_up(self, event):
         if not self.drawing:
@@ -533,28 +675,32 @@ class VectorEditor:
         x2 = event.x / self.zoom
         y2 = event.y / self.zoom
         
-        # Ignorar linhas muito pequenas
+        # Limpar preview
+        for lid in self.temp_lines:
+            self.canvas.delete(lid)
+        self.temp_lines = []
+        
+        # Ignorar traços muito pequenos
         if abs(x2-x1) < 2 and abs(y2-y1) < 2:
-            if self.temp_line:
-                self.canvas.delete(self.temp_line)
-                self.temp_line = None
             return
         
-        # Criar nova linha
-        line = VectorLine(x1, y1, x2, y2, 
-                          color=self.current_color,
-                          color2=self.current_color2,
-                          style=self.current_style,
-                          semi=self.current_semi)
-        self.project.add_line(line)
-        
-        if self.temp_line:
-            self.canvas.delete(self.temp_line)
-            self.temp_line = None
+        # Gerar uma VectorLine para cada "cerda" do pincel
+        brush_lines = self._compute_brush_lines(x1, y1, x2, y2)
+        for (bx1, by1, bx2, by2) in brush_lines:
+            line = VectorLine(bx1, by1, bx2, by2,
+                              color=self.current_color,
+                              color2=self.current_color2,
+                              style=self.current_style,
+                              semi=self.current_semi)
+            self.project.add_line(line)
         
         self._redraw()
         self._update_list()
-        self.status.config(text=f"Adicionada linha: ({int(x1)},{int(y1)}) -> ({int(x2)},{int(y2)})")
+        n = len(brush_lines)
+        self.status.config(
+            text=f"Adicionado(s) {n} linha(s) do pincel: "
+                 f"({int(x1)},{int(y1)}) -> ({int(x2)},{int(y2)})"
+        )
     
     def _redraw(self):
         self.canvas.delete('all')
