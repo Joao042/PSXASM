@@ -1,6 +1,6 @@
 """
 vc2asm.py - PSX Face Animation Generator
-Captura expressões faciais e gera ASM com animação por frames
+Captura expressoes faciais e gera ASM com animacao por frames
 
 Baseado em PSXSPX Specifications:
 - GPU Render Polygon Commands (p.5)
@@ -35,27 +35,30 @@ PSX_DRAW_X1, PSX_DRAW_Y1 = 0, 0
 PSX_DRAW_X2, PSX_DRAW_Y2 = 319, 239
 
 # Cores no formato PSX: 0x00BBGGRR
-PSX_COLOR_SKIN       = 0x0099CCFF   # Pele clara
-PSX_COLOR_SKIN_DARK  = 0x007799DD   # Pele sombreada
-PSX_COLOR_DARK       = 0x00202020   # Contorno escuro
-PSX_COLOR_WHITE      = 0x00FFFFFF   # Branco (olhos)
-PSX_COLOR_BLACK      = 0x00000000   # Preto
-PSX_COLOR_RED        = 0x000000FF   # Vermelho (boca)
-PSX_COLOR_RED_DARK   = 0x000000AA   # Vermelho escuro
-PSX_COLOR_HAIR       = 0x00302020   # Cabelo (marrom escuro)
-PSX_COLOR_BROWS      = 0x00403020   # Sobrancelhas
+PSX_COLOR_SKIN       = 0x0099CCFF
+PSX_COLOR_SKIN_DARK  = 0x007799DD
+PSX_COLOR_DARK       = 0x00202020
+PSX_COLOR_WHITE      = 0x00FFFFFF
+PSX_COLOR_BLACK      = 0x00000000
+PSX_COLOR_RED        = 0x000000FF
+PSX_COLOR_RED_DARK   = 0x000000AA
+PSX_COLOR_HAIR       = 0x00302020
+PSX_COLOR_BROWS      = 0x00403020
+
+# Caminho de saida do EXE (relativo a raiz do drive atual)
+PSX_RELPSX_DIR = "\\RelPSX"
+PSX_EXE_NAME   = "FaceAnim.exe"
+
 
 # ============================================================
 # ESTRUTURAS DE DADOS
 # ============================================================
 @dataclass
 class PSXVertex:
-    """Vértice PSX (11 bits signed X, 11 bits signed Y)"""
     x: int
     y: int
 
     def to_word(self) -> int:
-        """Formato PSX: YyyyXxxh (Y nos bits 16-26, X nos bits 0-10)"""
         x_m = self.x & 0x7FF
         y_m = self.y & 0x7FF
         return (y_m << 16) | x_m
@@ -66,14 +69,12 @@ class PSXVertex:
 
 @dataclass
 class PSXPolygon:
-    """Polígono PSX: comando + cor + vértices"""
-    command: int          # 0x20 (tri), 0x28 (quad), 0x30 (tri shaded), 0x38 (quad shaded)
-    color: int            # RGB 24-bit (0x00BBGGRR)
+    command: int
+    color: int
     vertices: List[PSXVertex]
-    tag: str = ""         # Nome/identificador para comentário no ASM
+    tag: str = ""
 
     def to_words(self) -> List[int]:
-        """Retorna lista de words no formato GP0"""
         cmd_word = (self.command << 24) | (self.color & 0x00FFFFFF)
         words = [cmd_word]
         for v in self.vertices:
@@ -81,16 +82,14 @@ class PSXPolygon:
         return words
 
     def asm_comment(self) -> str:
-        """Comentário descritivo para o ASM"""
         v_str = ", ".join(str(v) for v in self.vertices)
         return f"{self.tag} cmd=0x{self.command:02X} cor=0x{self.color:06X} verts=[{v_str}]"
 
 
 @dataclass
 class PSXFrame:
-    """Um frame da animação (conjunto de polígonos)"""
     polygons: List[PSXPolygon]
-    duration: int = 4  # Quantos vblanks este frame dura
+    duration: int = 4
     tag: str = "frame"
 
     def total_words(self) -> int:
@@ -98,12 +97,9 @@ class PSXFrame:
 
 
 # ============================================================
-# DETECTOR DE LANDMARKS (MediaPipe FaceMesh)
+# DETECTOR DE LANDMARKS
 # ============================================================
 class FaceLandmarkDetector:
-    """Wrapper do MediaPipe FaceMesh"""
-
-    # Subconjuntos de landmarks para desenho
     FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288,
                  397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136,
                  172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109]
@@ -129,7 +125,6 @@ class FaceLandmarkDetector:
         )
 
     def detect(self, frame_bgr: np.ndarray) -> Optional[Dict[int, Tuple[int, int]]]:
-        """Retorna dicionário {idx: (x_psx, y_psx)} ou None"""
         h, w = frame_bgr.shape[:2]
         rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
         results = self.face_mesh.process(rgb)
@@ -140,10 +135,8 @@ class FaceLandmarkDetector:
         lm = results.multi_face_landmarks[0]
         out = {}
         for idx, p in enumerate(lm.landmark):
-            # MediaPipe: x,y normalizados [0,1]; PSX: 320x240
             x = int(p.x * PSX_SCREEN_WIDTH)
             y = int(p.y * PSX_SCREEN_HEIGHT)
-            # Clamp à área de desenho (evita polígonos fora da tela)
             x = max(PSX_DRAW_X1, min(PSX_DRAW_X2, x))
             y = max(PSX_DRAW_Y1, min(PSX_DRAW_Y2, y))
             out[idx] = (x, y)
@@ -151,54 +144,46 @@ class FaceLandmarkDetector:
 
 
 # ============================================================
-# CONSTRUTOR DE MALHA FACIAL (landmarks → polígonos)
+# CONSTRUTOR DE MALHA FACIAL
 # ============================================================
 class PSXFaceMeshBuilder:
-    """Converte landmarks faciais em polígonos PSX"""
 
-    def _v(self, lm: Dict[int, Tuple[int, int]], idx: int) -> PSXVertex:
+    def _v(self, lm, idx) -> PSXVertex:
         x, y = lm[idx]
         return PSXVertex(x, y)
 
     def _centroid(self, lm, indices) -> PSXVertex:
-        """Centroide de um conjunto de landmarks"""
         xs = [lm[i][0] for i in indices]
         ys = [lm[i][1] for i in indices]
         return PSXVertex(sum(xs) // len(xs), sum(ys) // len(ys))
 
-    def _fan_triangles(self, center: PSXVertex, ring_indices: List[int],
-                       lm, color: int, tag: str) -> List[PSXPolygon]:
-        """Cria triângulos em leque (fan) a partir de um centro e um anel"""
+    def _fan_triangles(self, center, ring_indices, lm, color, tag):
         polys = []
         n = len(ring_indices)
         for i in range(n):
             v1 = self._v(lm, ring_indices[i])
             v2 = self._v(lm, ring_indices[(i + 1) % n])
-            # Ignora triângulos degenerados (área ~0)
             area = abs((v1.x - center.x) * (v2.y - center.y) -
                        (v2.x - center.x) * (v1.y - center.y))
             if area < 2:
                 continue
             polys.append(PSXPolygon(
-                command=0x20,
-                color=color,
-                vertices=[center, v1, v2],
-                tag=f"{tag}[{i}]"
+                command=0x20, color=color,
+                vertices=[center, v1, v2], tag=f"{tag}[{i}]"
             ))
         return polys
 
-    def build_face(self, lm: Dict[int, Tuple[int, int]]) -> List[PSXPolygon]:
-        """Constrói malha completa do rosto"""
+    def build_face(self, lm) -> List[PSXPolygon]:
         polys = []
 
-        # 1) ROSTO — triângulos em leque do centro (nariz) para o oval
+        # 1) Rosto
         face_center = self._centroid(lm, [1, 4, 5, 6, 168, 197, 195])
         polys += self._fan_triangles(
             face_center, FaceLandmarkDetector.FACE_OVAL,
             lm, PSX_COLOR_SKIN, "face"
         )
 
-        # 2) OLHOS — branco com pupila (2 triângulos por olho)
+        # 2) Olhos
         for eye_idx, eye_name in [
             (FaceLandmarkDetector.LEFT_EYE, "eyeL"),
             (FaceLandmarkDetector.RIGHT_EYE, "eyeR"),
@@ -208,7 +193,7 @@ class PSXFaceMeshBuilder:
                 eye_center, eye_idx, lm, PSX_COLOR_WHITE, eye_name
             )
 
-        # 3) SOBRANCELHAS — triângulos escuros
+        # 3) Sobrancelhas
         for brow_idx, brow_name in [
             (FaceLandmarkDetector.LEFT_BROW, "browL"),
             (FaceLandmarkDetector.RIGHT_BROW, "browR"),
@@ -218,92 +203,71 @@ class PSXFaceMeshBuilder:
                 brow_center, brow_idx, lm, PSX_COLOR_BROWS, brow_name
             )
 
-        # 4) NARIZ — triângulos em torno do centro
+        # 4) Nariz
         nose_center = self._v(lm, 4)
         for i in range(len(FaceLandmarkDetector.NOSE) - 1):
             v1 = self._v(lm, FaceLandmarkDetector.NOSE[i])
             v2 = self._v(lm, FaceLandmarkDetector.NOSE[i + 1])
             polys.append(PSXPolygon(
-                command=0x20,
-                color=PSX_COLOR_SKIN_DARK,
-                vertices=[nose_center, v1, v2],
-                tag=f"nose[{i}]"
+                command=0x20, color=PSX_COLOR_SKIN_DARK,
+                vertices=[nose_center, v1, v2], tag=f"nose[{i}]"
             ))
 
-        # 5) BOCA — quadriláteros vermelhos entre landmarks dos lábios
+        # 5) Boca
         lips = FaceLandmarkDetector.LIPS_OUTER
-        mouth_center = self._v(lm, 13)  # lábio superior centro
+        mouth_center = self._v(lm, 13)
         for i in range(len(lips) - 1):
             v1 = self._v(lm, lips[i])
             v2 = self._v(lm, lips[i + 1])
-            v3 = mouth_center
-            # Triângulo em vez de quad (mais simples e robusto)
             polys.append(PSXPolygon(
-                command=0x20,
-                color=PSX_COLOR_RED,
-                vertices=[v3, v1, v2],
-                tag=f"mouth[{i}]"
+                command=0x20, color=PSX_COLOR_RED,
+                vertices=[mouth_center, v1, v2], tag=f"mouth[{i}]"
             ))
 
         return polys
 
 
 # ============================================================
-# GERADOR DE ASM (foco: animação com frames)
+# GERADOR DE ASM
 # ============================================================
 class PSXAsmGenerator:
-    """
-    Gera código ASM MIPS para PSX com suporte a animação por frames.
 
-    Estratégia:
-      1. Inicializa GPU (reset, display, drawing area)
-      2. Loop principal: para cada frame, envia polígonos via FIFO GP0
-      3. Delay entre frames (VBlank ou Timer)
-    """
+    def __init__(self):
+        self.lines = []
 
-    def __init__(self, frames_per_vblank: int = 4):
-        self.frames_per_vblank = frames_per_vblank
-        self.lines: List[str] = []
-
-    # -------- Utilitários de emissão --------
-    def _e(self, s: str = ""):
+    def _e(self, s=""):
         self.lines.append(s)
 
-    def _e_comment(self, s: str):
-        self._e(f"    ; {s}")
-
-    def _e_section(self, title: str):
+    def _e_section(self, title):
         self._e()
         self._e("; " + "=" * 58)
         self._e(f"; {title}")
         self._e("; " + "=" * 58)
         self._e()
 
-    # -------- Blocos do ASM --------
-    def _emit_header(self, exe_name: str = "FaceAnim.exe"):
+    def _emit_header(self, exe_path="\\RelPSX\\FaceAnim.exe"):
         self._e("; " + "=" * 58)
-        self._e("; PSX Face Animator - Gerado automaticamente por vc2asm.py")
-        self._e("; Baseado nas especificacoes PSXSPX")
+        self._e("; PSX Face Animator - Gerado por vc2asm.py")
         self._e("; " + "=" * 58)
         self._e()
         self._e(".psx")
-        self._e(f'.create "{exe_name}", 0x80010000-0x800')
+        self._e(f'.create "{exe_path}", 0x80010000-0x800')
         self._e()
         self._e(".org 0x80010000-0x800")
         self._e()
         self._e('    .db "PS-X EXE"')
-        self._e("    .dw 0                       ; zero")
-        self._e("    .dw 0                       ; zero")
-        self._e("    .dw 0x80010000              ; initial PC")
-        self._e("    .dw 0xFFFFFFFF              ; initial GP")
-        self._e("    .dw 0x80010000              ; destination in RAM")
-        self._e("    .dw ProgramEnd-ProgramStart ; filesize")
-        self._e("    .dw 0                       ; memfill start")
-        self._e("    .dw 0                       ; memfill size")
-        self._e("    .dw 0                       ; SP base")
-        self._e("    .dw 0                       ; SP offset")
-        self._e("    .dw 0x801FFF00              ; initial SP")
-        self._e("    .dw 0                       ; reserved")
+        self._e("    .dw 0")
+        self._e("    .dw 0")
+        self._e("    .dw 0x80010000")
+        self._e("    .dw 0")
+        self._e("    .dw 0x80010000")
+        self._e("    .dw ProgramEnd-ProgramStart")
+        self._e("    .dw 0")
+        self._e("    .dw 0")
+        self._e("    .dw 0x801FFF00")
+        self._e("    .dw 0")
+        self._e("    .dw 0")
+        self._e("    .dw 0")
         self._e()
         self._e(".org 0x80010000")
         self._e()
@@ -311,204 +275,144 @@ class PSXAsmGenerator:
 
     def _emit_gpu_init(self):
         self._e_section("INICIALIZACAO DA GPU")
-        self._e("    lui     t3, 0x1F80           ; t3 = 1F800000h (IO base)")
+        self._e("    lui     t3, 0x1F80")
+        self._e("    li      sp, 0x801FFF00")
         self._e()
-        self._e("    ; GP1(00h) - Reset GPU")
         self._e("    li      t0, 0x00000000")
         self._e("    sw      t0, 0x1814(t3)")
-        self._e()
-        self._e("    ; GP1(03h) - Display Enable (bit0=0 liga)")
         self._e("    li      t0, 0x03000000")
         self._e("    sw      t0, 0x1814(t3)")
-        self._e()
-        self._e("    ; GP1(08h) - Display Mode 320x240 NTSC 15bpp")
         self._e("    li      t0, 0x08000001")
         self._e("    sw      t0, 0x1814(t3)")
-        self._e()
-        self._e("    ; GP1(06h) - Horizontal Display Range")
         self._e("    li      t0, 0x06C60260")
         self._e("    sw      t0, 0x1814(t3)")
-        self._e()
-        self._e("    ; GP1(07h) - Vertical Display Range")
         self._e("    li      t0, 0x07042018")
         self._e("    sw      t0, 0x1814(t3)")
-        self._e()
-        self._e("    ; GP0(E3h) - Drawing Area Top-Left (0,0)")
         self._e("    li      t0, 0xE3000000")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e()
-        self._e("    ; GP0(E4h) - Drawing Area Bottom-Right (319,239)")
         self._e("    li      t0, 0xE403BD3F")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e()
-        self._e("    ; GP0(E5h) - Drawing Offset (0,0)")
         self._e("    li      t0, 0xE5000000")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e()
-        self._e("    ; GP0(E1h) - Texture Page (nao usado, mas seguro)")
-        self._e("    li      t0, 0xE1000000")
+        self._e("    li      t0, 0xE6000000")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e()
-        self._e("    ; Stack pointer")
-        self._e("    li      sp, 0x801FFF00")
 
-    def _emit_clear_screen_subroutine(self):
-        """Sub-rotina: limpa a tela (fundo preto) via GP0(02h) Fill Rectangle"""
-        self._e_section("SUB-ROTINA: Limpar tela (fundo preto)")
+    def _emit_clear_screen(self):
+        self._e_section("SUB: ClearScreen")
         self._e("ClearScreen:")
-        self._e("    ; GP0(02h) - Fill Rectangle in VRAM")
-        self._e("    li      t0, 0x02000000      ; comando fill (cor preta)")
+        self._e("    li      t0, 0x02000000")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e("    li      t0, 0x00000000      ; top-left (0,0)")
+        self._e("    li      t0, 0x00000000")
         self._e("    sw      t0, 0x1810(t3)")
-        self._e("    li      t0, 0x00F00140      ; H=240, W=320")
+        self._e("    li      t0, 0x00F00140")
         self._e("    sw      t0, 0x1810(t3)")
         self._e("    jr      ra")
         self._e("    nop")
 
-    def _emit_wait_gpu_subroutine(self):
-        """Sub-rotina: espera FIFO da GPU ficar pronta (GPUSTAT.26)"""
-        self._e_section("SUB-ROTINA: Esperar GPU pronta")
+    def _emit_wait_gpu(self):
+        self._e_section("SUB: WaitGPU")
         self._e("WaitGPU:")
-        self._e("    ; Le GPUSTAT (1F801814h) ate bit26=1 (Ready to receive Cmd)")
-        self._e("WaitGPU_Loop:")
+        self._e("    lui     t1, 0x0400")
+        self._e("WaitGPU_Lop:")
         self._e("    lw      t0, 0x1814(t3)")
-        self._e("    lui     t1, 0x0400          ; mascara bit26 (0x04000000)")
         self._e("    and     t0, t0, t1")
-        self._e("    beqz    t0, WaitGPU_Loop")
+        self._e("    beqz    t0, WaitGPU_Lop")
         self._e("    nop")
         self._e("    jr      ra")
         self._e("    nop")
 
-    def _emit_frame_data(self, frames: List[PSXFrame]):
-        """Emite os dados dos frames na RAM (tabela de ponteiros + words)"""
-        self._e_section("DADOS DOS FRAMES (na RAM, acima do codigo)")
+    def _emit_render_frame(self):
+        self._e_section("SUB: RenderFrame - a0 = ptr words")
+        self._e("RenderFrame:")
+        self._e("    addiu   sp, sp, -8")
+        self._e("    sw      ra, 0(sp)")
+        self._e("    sw      s0, 4(sp)")
+        self._e("    move    s0, a0")
+        self._e("    jal     ClearScreen")
+        self._e("    nop")
+        self._e("RenderLoop:")
+        self._e("    lw      t0, 0(s0)")
+        self._e("    addiu   s0, s0, 4")
+        self._e("    li      t1, 0xFFFFFFFF")
+        self._e("    beq     t0, t1, RenderDone")
+        self._e("    nop")
+        self._e("    jal     WaitGPU")
+        self._e("    nop")
+        self._e("    sw      t0, 0x1810(t3)")
+        self._e("    j       RenderLoop")
+        self._e("    nop")
+        self._e("RenderDone:")
+        self._e("    lw      ra, 0(sp)")
+        self._e("    lw      s0, 4(sp)")
+        self._e("    addiu   sp, sp, 8")
+        self._e("    jr      ra")
+        self._e("    nop")
 
-        # Tabela de enderecos dos frames (uma word por frame)
-        self._e("; Tabela de enderecos dos frames (usada pelo loop principal)")
+    def _emit_delay(self):
+        self._e_section("SUB: Delay - a0 = iteracoes")
+        self._e("Delay:")
+        self._e("DelayLoop:")
+        self._e("    addiu   a0, a0, -1")
+        self._e("    bgtz    a0, DelayLoop")
+        self._e("    nop")
+        self._e("    jr      ra")
+        self._e("    nop")
+
+    def _emit_main_loop(self, num_frames):
+        self._e_section("LOOP PRINCIPAL - anima entre frames")
+        self._e("MainLoop:")
+        self._e("    li      s0, 0")
+        self._e("MainFrame:")
+        self._e("    la      t1, FrameTable")
+        self._e("    sll     t2, s0, 2")
+        self._e("    addu    t1, t1, t2")
+        self._e("    lw      s1, 0(t1)")
+        self._e("    beqz    s1, MainRestart")
+        self._e("    nop")
+        self._e("    move    a0, s1")
+        self._e("    jal     RenderFrame")
+        self._e("    nop")
+        self._e("    li      a0, 0x00100000")
+        self._e("    jal     Delay")
+        self._e("    nop")
+        self._e("    addiu   s0, s0, 1")
+        self._e("    j       MainFrame")
+        self._e("    nop")
+        self._e("MainRestart:")
+        self._e("    j       MainLoop")
+        self._e("    nop")
+
+    def _emit_frame_data(self, frames):
+        self._e_section("DADOS DOS FRAMES")
+        self._e("    .align 4")
+        self._e()
         self._e("FrameTable:")
         for i, _ in enumerate(frames):
             self._e(f"    .dw Frame{i}_Data")
-        self._e(f"    .dw 0                       ; terminador (NULL)")
-
-        self._e("FrameTableEnd:")
+        self._e("    .dw 0")
         self._e()
-
-        # Cada frame: sequence de words terminadas por 0xFFFFFFFF
         for i, frame in enumerate(frames):
-            self._e(f"; --- Frame {i}: {frame.tag} ({len(frame.polygons)} poligonos) ---")
+            self._e(f"; ---- Frame {i} ({frame.tag}, {len(frame.polygons)} polys) ----")
             self._e(f"Frame{i}_Data:")
             for poly in frame.polygons:
                 self._e(f"    ; {poly.asm_comment()}")
                 for w in poly.to_words():
                     self._e(f"    .dw 0x{w:08X}")
-            self._e("    .dw 0xFFFFFFFF              ; FIM DO FRAME")
+            self._e("    .dw 0xFFFFFFFF")
             self._e()
 
-    def _emit_render_frame_subroutine(self):
-        """
-        Sub-rotina: renderiza um frame.
-        Entrada: a0 = ponteiro para o bloco de words (terminado em 0xFFFFFFFF)
-        """
-        self._e_section("SUB-ROTINA: Renderizar um frame (a0 = ponteiro)")
-        self._e("RenderFrame:")
-        self._e("    ; Salva ra")
-        self._e("    addiu   sp, sp, -8")
-        self._e("    sw      ra, 0(sp)")
-        self._e()
-        self._e("    ; Limpa tela")
-        self._e("    jal     ClearScreen")
-        self._e("    nop")
-        self._e()
-        self._e("RenderFrame_Loop:")
-        self._e("    lw      t0, 0(a0)           ; le word")
-        self._e("    addiu   a0, a0, 4           ; avanca ponteiro")
-        self._e("    li      t1, 0xFFFFFFFF")
-        self._e("    beq     t0, t1, RenderFrame_Done")
-        self._e("    nop")
-        self._e()
-        self._e("    ; Envia para GP0 (1F801810h)")
-        self._e("    sw      t0, 0x1810(t3)")
-        self._e("    j       RenderFrame_Loop")
-        self._e("    nop")
-        self._e()
-        self._e("RenderFrame_Done:")
-        self._e("    lw      ra, 0(sp)")
-        self._e("    addiu   sp, sp, 8")
-        self._e("    jr      ra")
-        self._e("    nop")
-
-    def _emit_delay_subroutine(self):
-        """
-        Sub-rotina: delay simples via contador de CPU.
-        Entrada: a0 = numero de iteracoes (aprox. a0*4 ciclos)
-        """
-        self._e_section("SUB-ROTINA: Delay via contador (a0 = iteracoes)")
-        self._e("Delay:")
-        self._e("Delay_Loop:")
-        self._e("    addiu   a0, a0, -1")
-        self._e("    bgtz    a0, Delay_Loop")
-        self._e("    nop")
-        self._e("    jr      ra")
-        self._e("    nop")
-
-    def _emit_main_loop(self, num_frames: int):
-        """Loop principal: alterna entre frames continuamente"""
-        self._e_section("LOOP PRINCIPAL - Anima entre os frames")
-        self._e("MainLoop:")
-        self._e()
-        self._e("    ; Reinicia indice do frame")
-        self._e("    li      s0, 0               ; s0 = indice do frame atual")
-        self._e()
-
-        self._e("MainLoop_Frame:")
-        self._e("    ; s1 = FrameTable[s0]")
-        self._e("    la      t1, FrameTable")
-        self._e("    sll     t2, s0, 2           ; t2 = s0 * 4")
-        self._e("    addu    t1, t1, t2")
-        self._e("    lw      s1, 0(t1)           ; s1 = ponteiro do frame")
-        self._e("    beqz    s1, MainLoop_Restart")
-        self._e("    nop")
-        self._e()
-
-        self._e("    ; Renderiza frame")
-        self._e("    move    a0, s1")
-        self._e("    jal     RenderFrame")
-        self._e("    nop")
-        self._e()
-
-        self._e("    ; Delay entre frames (~30 vblanks)")
-        self._e("    li      a0, 0x00080000")
-        self._e("    jal     Delay")
-        self._e("    nop")
-        self._e()
-
-        self._e("    ; Proximo frame")
-        self._e("    addiu   s0, s0, 1")
-        self._e("    j       MainLoop_Frame")
-        self._e("    nop")
-        self._e()
-
-        self._e("MainLoop_Restart:")
-        self._e("    j       MainLoop")
-        self._e("    nop")
-        self._e()
-
-    # -------- Geração completa --------
-    def generate(self, frames: List[PSXFrame], exe_name: str = "FaceAnim.exe") -> str:
+    def generate(self, frames, exe_path="\\RelPSX\\FaceAnim.exe"):
         self.lines = []
-        self._emit_header(exe_name)
+        self._emit_header(exe_path)
         self._emit_gpu_init()
-        self._emit_clear_screen_subroutine()
-        self._emit_wait_gpu_subroutine()
-        self._emit_render_frame_subroutine()
-        self._emit_delay_subroutine()
+        self._emit_clear_screen()
+        self._emit_wait_gpu()
+        self._emit_render_frame()
+        self._emit_delay()
         self._emit_main_loop(len(frames))
         self._emit_frame_data(frames)
-
         self._e()
         self._e("ProgramEnd:")
-        self._e()
         return "\n".join(self.lines)
 
 
@@ -516,43 +420,77 @@ class PSXAsmGenerator:
 # PIPELINE PRINCIPAL
 # ============================================================
 class PSXFacePipeline:
-    """Captura -> processa -> gera ASM com animação"""
 
     def __init__(self):
         self.detector = FaceLandmarkDetector()
         self.builder = PSXFaceMeshBuilder()
         self.generator = PSXAsmGenerator()
-        self.recorded_frames: List[PSXFrame] = []
+        self.recorded_frames = []
 
-    def capture_frame(self, bgr: np.ndarray) -> Optional[List[PSXPolygon]]:
+    def capture_frame(self, bgr):
         lm = self.detector.detect(bgr)
         if lm is None:
             return None
         return self.builder.build_face(lm)
 
-    def add_recorded_frame(self, polys: List[PSXPolygon], tag: str = ""):
-        self.recorded_frames.append(PSXFrame(polygons=polys, tag=tag or f"rec{len(self.recorded_frames)}"))
+    def add_recorded_frame(self, polys, tag=""):
+        self.recorded_frames.append(PSXFrame(
+            polygons=polys,
+            tag=tag or f"rec{len(self.recorded_frames)}"
+        ))
 
-    def export_asm(self, filename: str = "face_anim.asm",
-                   exe_name: str = "FaceAnim.exe"):
+    def export_asm(self, filename="face_anim.asm",
+                   exe_path="\\RelPSX\\FaceAnim.exe"):
+        """
+        Gera o ASM e cria o diretorio \\RelPSX na raiz do drive atual
+        (ex: D:\\RelPSX\\) caso ele ainda nao exista.
+        """
         if not self.recorded_frames:
             print("[AVISO] Nenhum frame gravado. Use 'S' durante a captura.")
             return
 
-        # Corrige encoding (remove acentos problematicos no ASM)
-        asm = self.generator.generate(self.recorded_frames, exe_name)
+        # ---- 1) Gera o conteudo ASM ----
+        asm = self.generator.generate(self.recorded_frames, exe_path)
+
+        # ---- 2) Remove acentos (a22i nao gosta de UTF-8) ----
         asm = (asm.replace("ç", "c").replace("ă", "a")
                   .replace("ő", "o").replace("ę", "e")
-                  .replace("Ç", "C").replace("Ă", "A"))
+                  .replace("Ç", "C").replace("Ă", "A")
+                  .replace("é", "e").replace("á", "a")
+                  .replace("í", "i").replace("ó", "o")
+                  .replace("ú", "u").replace("ã", "a")
+                  .replace("õ", "o").replace("â", "a")
+                  .replace("ê", "e").replace("ô", "o"))
 
+        # ---- 3) Escreve o .asm na pasta atual ----
         with open(filename, "w", encoding="ascii", errors="replace") as f:
             f.write(asm)
 
+        # ---- 4) Cria a pasta de destino do EXE (\\RelPSX na raiz) ----
+        #      O caminho vem do ASM (ex: "\\RelPSX\\FaceAnim.exe")
+        #      Vamos detectar o drive atual (onde o .py foi executado)
+        drive = os.path.splitdrive(os.getcwd())[0]  # ex: "D:"
+        if not drive:
+            drive = "C:"  # fallback
+
+        # Extrai o diretorio do exe_path
+        exe_dir_rel = os.path.dirname(exe_path)  # "\\RelPSX"
+        exe_dir_abs = drive + exe_dir_rel        # "D:\\RelPSX"
+
+        if not os.path.isdir(exe_dir_abs):
+            try:
+                os.makedirs(exe_dir_abs, exist_ok=True)
+                print(f"[OK] Pasta criada: {exe_dir_abs}")
+            except Exception as e:
+                print(f"[AVISO] Nao foi possivel criar {exe_dir_abs}: {e}")
+
+        # ---- 5) Relatorio ----
         total_polys = sum(len(fr.polygons) for fr in self.recorded_frames)
         print(f"[OK] ASM exportado: {filename}")
         print(f"     Frames   : {len(self.recorded_frames)}")
         print(f"     Poligonos: {total_polys}")
         print(f"     Tamanho  : {len(asm)} bytes")
+        print(f"     EXE alvo : {exe_dir_abs}\\{os.path.basename(exe_path)}")
 
 
 # ============================================================
@@ -567,11 +505,11 @@ def main():
         sys.exit(1)
 
     print("=" * 60)
-    print("  PSX Face Animator - Captura de Expressoes Faciais")
+    print("  PSX Face Animator")
     print("=" * 60)
-    print("  [S]  Grava o frame atual como um frame da animacao")
-    print("  [A]  Alterna auto-gravacao (a cada ~200ms)")
-    print("  [C]  Limpa todos os frames gravados")
+    print("  [S]  Grava o frame atual")
+    print("  [A]  Auto-gravacao ON/OFF")
+    print("  [C]  Limpa frames")
     print("  [E]  Exporta ASM (face_anim.asm)")
     print("  [Q]  Sai")
     print("=" * 60)
@@ -587,21 +525,18 @@ def main():
         frame = cv2.flip(frame, 1)
         landmarks = pipeline.detector.detect(frame)
 
-        # Desenha landmarks (feedback visual)
         display = frame.copy()
         if landmarks:
             for idx, (x, y) in landmarks.items():
                 fx = int(x * frame.shape[1] / PSX_SCREEN_WIDTH)
                 fy = int(y * frame.shape[0] / PSX_SCREEN_HEIGHT)
                 cv2.circle(display, (fx, fy), 1, (0, 255, 0), -1)
-
             status = "FACE OK"
             color = (0, 255, 0)
         else:
             status = "SEM FACE"
             color = (0, 0, 255)
 
-        # HUD
         cv2.putText(display, status, (10, 30),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2)
         cv2.putText(display, f"Frames: {len(pipeline.recorded_frames)}",
@@ -616,33 +551,29 @@ def main():
 
         if key == ord('q'):
             break
-
         elif key == ord('s'):
             polys = pipeline.capture_frame(frame)
             if polys:
                 pipeline.add_recorded_frame(polys)
-                print(f"[REC] Frame {len(pipeline.recorded_frames)} "
-                      f"({len(polys)} poligonos)")
+                print(f"[REC] Frame {len(pipeline.recorded_frames)} ({len(polys)} polys)")
             else:
                 print("[REC] Nenhuma face detectada.")
-
         elif key == ord('a'):
             auto_record = not auto_record
             print(f"[AUTO] {'ON' if auto_record else 'OFF'}")
-
         elif key == ord('c'):
             pipeline.recorded_frames.clear()
-            print("[CLR] Todos os frames foram apagados.")
-
+            print("[CLR] Frames apagados.")
         elif key == ord('e'):
-            pipeline.export_asm("face_anim.asm", "FaceAnim.exe")
+            pipeline.export_asm("face_anim.asm", "\\RelPSX\\FaceAnim.exe")
 
-        # Auto-gravacao a cada 200ms
         if auto_record and landmarks:
             now = time.time()
             if now - last_record_time >= 0.2:
                 polys = pipeline.builder.build_face(landmarks)
-                pipeline.add_recorded_frame(polys, tag=f"auto{len(pipeline.recorded_frames)}")
+                pipeline.add_recorded_frame(
+                    polys, tag=f"auto{len(pipeline.recorded_frames)}"
+                )
                 last_record_time = now
                 print(f"[AUTO] Frame {len(pipeline.recorded_frames)} gravado.")
 
