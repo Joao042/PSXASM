@@ -36,6 +36,14 @@ def _generate(frames: List[CapturedFrame], args):
     def progress(i, n):
         print(f"  gerando frame {i}/{n}...")
 
+    max_points = None if args.max_points <= 0 else args.max_points
+    try:
+        grid_color = tuple(int(v.strip()) for v in args.grid_color.split(","))
+        if len(grid_color) != 3:
+            raise ValueError
+    except ValueError:
+        raise SystemExit(f"--grid-color invalido: {args.grid_color!r} (use 'R,G,B', ex.: 60,60,60)")
+
     text, stats = build_full_program(
         frames,
         density=args.density,
@@ -43,6 +51,10 @@ def _generate(frames: List[CapturedFrame], args):
         hold_vblanks=args.hold,
         exe_path=args.exe_path,
         max_primitives_per_frame=args.max_primitives,
+        max_points=max_points,
+        grid=args.grid,
+        grid_step=args.grid_step,
+        grid_color=grid_color,
         progress_cb=progress,
     )
     with open(args.output, "w", encoding="utf-8", newline="\n") as f:
@@ -61,8 +73,12 @@ def build_parser():
                     "de poligonos em ASM (armips) para o PS1."
     )
     p.add_argument("-o", "--output", default="FaceAnim.asm", help="arquivo .asm de saida")
-    p.add_argument("--density", choices=["low", "medium", "high"], default="low",
-                   help="quantidade de pontos da malha facial (low=~130, medium=~230, high=468)")
+    p.add_argument("--density", choices=["minimal", "low", "medium", "high"], default="low",
+                   help="quantidade de pontos do contorno facial usada como base "
+                        "(minimal=~35, low=~65, medium=~240, high=468) antes do --max-points")
+    p.add_argument("--max-points", type=int, default=48,
+                   help="teto de pontos de landmark (reduz diretamente o numero de poligonos; "
+                        "use 0 ou um valor negativo para nao limitar)")
     p.add_argument("--mode", choices=["polygon", "wireframe"], default="polygon",
                    help="polygon = triangulos GPU coloridos (GP0 20h); wireframe = so as arestas (GP0 40h)")
     p.add_argument("--hold", type=int, default=6,
@@ -70,6 +86,16 @@ def build_parser():
     p.add_argument("--exe-path", default=r"\RelPSX\FaceAnim.exe", help="caminho interno do .create do armips")
     p.add_argument("--max-primitives", type=int, default=None,
                    help="limite de seguranca de triangulos/linhas por frame")
+
+    grid_group = p.add_mutually_exclusive_group()
+    grid_group.add_argument("--grid", dest="grid", action="store_true", default=True,
+                             help="desenha uma grade de referencia na tela do PS1 (padrao: ativado)")
+    grid_group.add_argument("--no-grid", dest="grid", action="store_false",
+                             help="desativa a grade de referencia")
+    p.add_argument("--grid-step", type=int, default=40,
+                   help="espacamento em pixels entre as linhas da grade (320x240 -> 40px = 8x6 celulas)")
+    p.add_argument("--grid-color", default="60,60,60",
+                   help="cor da grade 'R,G,B' (0-255), ex.: 80,80,80 para mais visivel")
 
     p.add_argument("--frames", type=int, default=8,
                    help="quantos frames capturar antes de gerar o .asm (ignorado se --infinite for usado)")

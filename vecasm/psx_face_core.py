@@ -76,20 +76,33 @@ def contour_indices_from_mediapipe() -> List[int]:
     return sorted(idx)
 
 
-def select_landmark_indices(density: str) -> List[int]:
-    """density: 'low' (só contornos, ~130 pts), 'medium' (~230 pts), 'high' (468 pts, malha completa)."""
+def select_landmark_indices(density: str, max_points: Optional[int] = None) -> List[int]:
+    """density: 'minimal' (~35 pts), 'low' (só contornos, ~130 pts), 'medium' (~230 pts),
+    'high' (468 pts, malha completa). max_points: se informado, faz uma amostragem
+    uniforme para nunca ultrapassar esse total de pontos (reduz diretamente o
+    numero de triangulos/poligonos gerados, ja que triangulos ~= 2*pontos)."""
     base = contour_indices_from_mediapipe()
-    if density == "low":
-        return base
-    total = 468
-    if density == "medium":
-        step = 3
-    elif density == "high":
-        step = 1
+    if density == "minimal":
+        idx = base[::4]  # ~1 a cada 4 pontos do contorno -> malha bem mais leve
+    elif density == "low":
+        idx = base[::2]  # ~1 a cada 2 pontos do contorno -> reduz pela metade
     else:
-        raise ValueError(f"density inválida: {density!r} (use low/medium/high)")
-    extra = set(range(0, total, step))
-    return sorted(set(base) | extra)
+        total = 468
+        if density == "medium":
+            step = 3
+        elif density == "high":
+            step = 1
+        else:
+            raise ValueError(f"density invalida: {density!r} (use minimal/low/medium/high)")
+        extra = set(range(0, total, step))
+        idx = sorted(set(base) | extra)
+
+    idx = sorted(set(idx))
+    if max_points is not None and len(idx) > max_points:
+        # amostragem uniforme (mantem a distribuicao espacial ao inves de so cortar o final)
+        positions = np.linspace(0, len(idx) - 1, num=max_points)
+        idx = sorted({idx[int(round(p))] for p in positions})
+    return idx
 
 
 # ---------------------------------------------------------------------------
@@ -162,6 +175,53 @@ def sample_color_rgb(image_bgr: Optional[np.ndarray], px: Tuple[float, float],
     y = int(max(0, min(h - 1, round(px[1]))))
     b, g, r = image_bgr[y, x][:3]
     return int(r), int(g), int(b)
+
+
+# ---------------------------------------------------------------------------
+# 4b) Grade de referência (desenhada na propria tela do PS1, via GPU)
+# ---------------------------------------------------------------------------
+def emit_grid_subroutine(step: int = 40, color: Tuple[int, int, int] = (60, 60, 60),
+                          target=(SCREEN_W, SCREEN_H)) -> Tuple[str, int]:
+    """Gera a sub-rotina DrawGrid: desenha linhas verticais/horizontais a cada
+    `step` pixels, mais a borda da tela, usando GP0(40h) (linha monocromatica).
+    Serve pra visualizar rapidamente em que regiao da tela 320x240 os poligonos
+    do rosto estao caindo. E chamada 1x por VBlank, antes de desenhar o rosto,
+    entao o rosto (opaco) fica por cima da grade onde se sobrepoe."""
+    w, h = target
+    r, g, b = color
+    cmd = (CMD_LINE_OPAQUE << 24) | (b << 16) | (g << 8) | r
+
+    lines = ["DrawGrid:\n"]
+    count = 0
+
+    x = step
+    while x < w:
+        lines.append(f"    ; grade vertical x={x}\n")
+        lines.append(_li_sw(cmd))
+        lines.append(_li_sw(_vertex_word(x, 0)))
+        lines.append(_li_sw(_vertex_word(x, h - 1)))
+        x += step
+        count += 1
+
+    y = step
+    while y < h:
+        lines.append(f"    ; grade horizontal y={y}\n")
+        lines.append(_li_sw(cmd))
+        lines.append(_li_sw(_vertex_word(0, y)))
+        lines.append(_li_sw(_vertex_word(w - 1, y)))
+        y += step
+        count += 1
+
+    corners = [(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1), (0, 0)]
+    lines.append("    ; borda da tela\n")
+    for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
+        lines.append(_li_sw(cmd))
+        lines.append(_li_sw(_vertex_word(x0, y0)))
+        lines.append(_li_sw(_vertex_word(x1, y1)))
+        count += 1
+
+    lines.append("    jr      ra\n    nop\n\n")
+    return "".join(lines), count
 
 
 # ---------------------------------------------------------------------------
@@ -290,7 +350,7 @@ MainLoop:
     sw      t0, 0x{gp0:04X}(t3)
     li      t0, 0x00F00140              ; 320x240
     sw      t0, 0x{gp0:04X}(t3)
-
+{grid_call}
     la      t1, FrameTable
     sll     t2, s0, 2
     addu    t1, t1, t2
@@ -336,6 +396,7 @@ WaitVBlankLoop:
 FrameTable:
 {frame_table}
 
+{grid_subroutine}
 """
 
 FOOTER_TEMPLATE = """
@@ -355,22 +416,29 @@ ProgramEnd:
 def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: str = "polygon",
                         hold_vblanks: int = 6, exe_path: str = r"\RelPSX\FaceAnim.exe",
                         max_primitives_per_frame: Optional[int] = None,
+                        max_points: Optional[int] = 48,
+                        grid: bool = True, grid_step: int = 40,
+                        grid_color: Tuple[int, int, int] = (60, 60, 60),
                         progress_cb=None) -> Tuple[str, dict]:
     """Gera o texto .asm completo a partir de uma lista de CapturedFrame.
 
     mode: 'polygon' (triangulos GPU coloridos, GP0(20h)) ou 'wireframe' (linhas GP0(40h)).
+    max_points: teto de pontos de landmark usados (reduz o numero de poligonos; None = sem teto).
+    grid: se True, desenha uma grade de referencia (GP0(40h)) por cima da tela do PS1,
+          a cada `grid_step` pixels, para facilitar ver em que regiao da tela 320x240
+          os poligonos do rosto estao caindo.
     Retorna (texto_asm, estatisticas).
     """
     if not frames:
         raise ValueError("Nenhum frame fornecido.")
 
-    indices = select_landmark_indices(density)
+    indices = select_landmark_indices(density, max_points=max_points)
     topology = build_topology(frames[0].landmarks_px, indices)
 
     if max_primitives_per_frame is not None and len(topology.triangles) > max_primitives_per_frame:
         raise ValueError(
             f"A triangulacao gerou {len(topology.triangles)} triangulos, acima do limite "
-            f"de {max_primitives_per_frame}. Use density='low' ou aumente o limite."
+            f"de {max_primitives_per_frame}. Use density='minimal'/'low' ou reduza --max-points."
         )
 
     mapper = calibrate_mapper([frames[0].landmarks_px[i] for i in indices])
@@ -388,6 +456,13 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
         if progress_cb:
             progress_cb(i + 1, len(frames))
 
+    if grid:
+        grid_subroutine_text, grid_lines_count = emit_grid_subroutine(step=grid_step, color=grid_color)
+        grid_call_text = "    jal     DrawGrid\n    nop\n"
+    else:
+        grid_subroutine_text, grid_lines_count = "", 0
+        grid_call_text = ""
+
     header = HEADER_TEMPLATE.format(
         exe_path=exe_path,
         io_base=IO_BASE_HI,
@@ -397,6 +472,8 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
         hold_vblanks=hold_vblanks,
         num_frames=len(frames),
         frame_table="\n".join(frame_table_lines),
+        grid_call=grid_call_text,
+        grid_subroutine=grid_subroutine_text,
     )
     text = header + "\n".join(frame_bodies) + FOOTER_TEMPLATE
 
@@ -406,6 +483,7 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
         "primitivas_por_frame_media": total_primitives / len(frames),
         "modo": mode,
         "hold_vblanks": hold_vblanks,
+        "grade": f"a cada {grid_step}px ({grid_lines_count} linhas)" if grid else "desativada",
         "tamanho_estimado_kb": round(len(text) / 1024, 1),
     }
     return text, stats
