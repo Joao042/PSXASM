@@ -19,3 +19,8 @@ D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\refint\amigo.dll
 D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\amigo.pdb
 D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\amigo.genruntimeconfig.cache
 D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\ref\amigo.dll
+D:\Codes\PSXASM\ferramentas\amigo\bin\Debug\net6.0-windows\Microsoft.Xaml.Behaviors.dll
+D:\Codes\PSXASM\ferramentas\amigo\bin\Debug\net6.0-windows\ColorPicker.dll
+D:\Codes\PSXASM\ferramentas\amigo\bin\Debug\net6.0-windows\ColorPicker.Models.dll
+D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\amigo.csproj.AssemblyReference.cache
+D:\Codes\PSXASM\ferramentas\amigo\obj\Debug\net6.0-windows\amigo.csproj.Up2Date

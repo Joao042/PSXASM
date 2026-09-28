@@ -7,8 +7,39 @@
   "targets": {
     ".NETCoreApp,Version=v6.0": {
       "amigo/1.0.0": {
+        "dependencies": {
+          "PixiEditor.ColorPicker": "3.4.2.3"
+        },
         "runtime": {
           "amigo.dll": {}
+        }
+      },
+      "Microsoft.Xaml.Behaviors.Wpf/1.1.31": {
+        "runtime": {
+          "lib/net5.0-windows7.0/Microsoft.Xaml.Behaviors.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.31.10800"
+          }
+        }
+      },
+      "PixiEditor.ColorPicker/3.4.2.3": {
+        "dependencies": {
+          "Microsoft.Xaml.Behaviors.Wpf": "1.1.31",
+          "PixiEditor.ColorPicker.Models": "1.0.11"
+        },
+        "runtime": {
+          "lib/net6.0-windows7.0/ColorPicker.dll": {
+            "assemblyVersion": "3.4.2.3",
+            "fileVersion": "3.4.2.3"
+          }
+        }
+      },
+      "PixiEditor.ColorPicker.Models/1.0.11": {
+        "runtime": {
+          "lib/net6.0-windows7.0/ColorPicker.Models.dll": {
+            "assemblyVersion": "1.0.11.0",
+            "fileVersion": "1.0.11.0"
+          }
         }
       }
     }
@@ -18,6 +49,27 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "Microsoft.Xaml.Behaviors.Wpf/1.1.31": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LZpuf82ACZWldmfMuv3CTUMDh3o0xo0uHUaybR5HgqVLDBJJ9RZLykplQ/bTJd0/VDt3EhD4iDgUgbdIUAM+Kg==",
+      "path": "microsoft.xaml.behaviors.wpf/1.1.31",
+      "hashPath": "microsoft.xaml.behaviors.wpf.1.1.31.nupkg.sha512"
+    },
+    "PixiEditor.ColorPicker/3.4.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DTP/0EGDSh53w7H5G0R7WZByxCfgtOndeCURyepsHWlEUcgew0c9OyJX6NcM61Dvd0nxtCSM7YP8wsDsiXiWGg==",
+      "path": "pixieditor.colorpicker/3.4.2.3",
+      "hashPath": "pixieditor.colorpicker.3.4.2.3.nupkg.sha512"
+    },
+    "PixiEditor.ColorPicker.Models/1.0.11": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Pedk5E5ChHH7hYNA0dqf51Izm329eQ1w1Sz4bU17Ls41CxwvH31Z/qGXcNRlaywX6w94sKtqlzSq+sj3gMkpow==",
+      "path": "pixieditor.colorpicker.models/1.0.11",
+      "hashPath": "pixieditor.colorpicker.models.1.0.11.nupkg.sha512"
     }
   }
 }

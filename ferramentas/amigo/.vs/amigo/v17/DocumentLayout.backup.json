@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{181AFD1F-0C74-40DE-9834-AA41B1239421}|amigo.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{181AFD1F-0C74-40DE-9834-AA41B1239421}|amigo.csproj|d:\\codes\\psxasm\\ferramentas\\amigo\\amigo.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{181AFD1F-0C74-40DE-9834-AA41B1239421}|amigo.csproj|solutionrelative:amigo.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{181AFD1F-0C74-40DE-9834-AA41B1239421}|amigo.csproj|d:\\codes\\psxasm\\ferramentas\\amigo\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{181AFD1F-0C74-40DE-9834-AA41B1239421}|amigo.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -18,8 +22,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "amigo.csproj",
+              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\amigo.csproj",
+              "RelativeDocumentMoniker": "amigo.csproj",
+              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\amigo.csproj",
+              "RelativeToolTip": "amigo.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-28T14:35:56.689Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -34,13 +51,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "MainWindow.xaml.cs",
               "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\MainWindow.xaml.cs",
               "RelativeToolTip": "MainWindow.xaml.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAA0wDMAAAAHAAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAuwDMAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T12:46:04.222Z",
               "EditorCaption": ""
