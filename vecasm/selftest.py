@@ -39,7 +39,7 @@ def run():
     # monkeypatch: nao dependemos do mediapipe para o selftest -> substitui
     # select_landmark_indices por uma versao que nao chama mediapipe.
     import psx_face_core as core
-    core.select_landmark_indices = lambda density, max_points=None: list(range(0, 468, 7))  # ~67 pontos, leve
+    core.select_landmark_indices = lambda density, max_points=None, hollow=True: list(range(0, 468, 7))  # ~67 pontos, leve
 
     for mode in ("polygon", "wireframe"):
         text, stats = build_full_program(frames, density="low", mode=mode, hold_vblanks=6,

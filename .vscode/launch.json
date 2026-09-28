@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Executar no no$psx",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/emu/NO$PSX.exe",
+            "args": [
+                "${workspaceFolder}/RelPSX/${fileBasenameNoExtension}.exe"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "montar-psx",
+            "externalConsole": true,
+            "stopAtEntry": false
+        }
+    ]
+}

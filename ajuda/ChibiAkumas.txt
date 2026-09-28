@@ -8,7 +8,7 @@ Aula 4: https://www.chibiakumas.com/mips/simple.php#LessonS4
 
 
 
-
+=====================Utilizando o \R DevTools============================
 Dev Tools: https://www.chibiakumas.com/mips/DevToolsMips.7z
 
 Procure por Rdrive.bat e execute-o, o arquivo criará uma partição R (ou outra letra se essa estiver em uso).
@@ -26,3 +26,11 @@ Caso o seu construa um .bin ao invés de um .exe, é necessário fazer uma conve
 execute=> \Utils\Bin2Exe\bin2exe.py "caminho do arquivo .bin"
 
 Mais informações estão no site do ChibiAkumas
+
+=======================Utilizando o PSXASM===================================
+Está automatizado o processo de depuração, para que funcione corretamente, 
+o nome do arquivo .exe que é criado em '.create "RelPSX\Jogo.exe", 0x80010000-0x800'
+deve possuir o mesmo nome do arquivo .asm.
+Ou seja, se é Jogo.exe o arquivo .asm é Jogo.asm
+
+

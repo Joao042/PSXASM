@@ -43,20 +43,72 @@ SCREEN_H = 240
 
 
 # ---------------------------------------------------------------------------
+# Índices canônicos do MediaPipe Face Mesh (topologia dos 468 pontos é fixa e
+# não muda entre versões, mesmo que a API "solutions" tenha sido removida a
+# partir do mediapipe 0.10.30 — por isso ficam hardcoded aqui, e a geração do
+# .asm em si NÃO depende do mediapipe estar instalado, só a captura depende).
+# ---------------------------------------------------------------------------
+
+# Contorno "padrão" do FaceMesh (rosto, sobrancelhas, olhos, lábios) — ~128 pts
+CANONICAL_CONTOUR_INDICES: List[int] = sorted({
+    0, 7, 10, 13, 14, 17, 21, 33, 37, 39, 40, 46, 52, 53, 54, 55, 58, 61, 63, 65,
+    66, 67, 70, 78, 80, 81, 82, 84, 87, 88, 91, 93, 95, 103, 105, 107, 109, 127,
+    132, 133, 136, 144, 145, 146, 148, 149, 150, 152, 153, 154, 155, 157, 158,
+    159, 160, 161, 162, 163, 172, 173, 176, 178, 181, 185, 191, 234, 246, 249,
+    251, 263, 267, 269, 270, 276, 282, 283, 284, 285, 288, 291, 293, 295, 296,
+    297, 300, 308, 310, 311, 312, 314, 317, 318, 321, 323, 324, 332, 334, 336,
+    338, 356, 361, 362, 365, 373, 374, 375, 377, 378, 379, 380, 381, 382, 384,
+    385, 386, 387, 388, 389, 390, 397, 398, 400, 402, 405, 409, 415, 454, 466,
+})
+
+# Contorno interno da boca (a "abertura" da boca) — 20 pontos, em ordem ao redor do loop
+INNER_MOUTH_LOOP: List[int] = [317, 402, 318, 324, 308, 415, 310, 311, 312, 13,
+                                82, 81, 80, 191, 78, 95, 88, 178, 87, 14]
+# Contorno de cada olho (a "abertura" do olho) — 16 pontos cada, em ordem ao redor do loop
+LEFT_EYE_LOOP: List[int] = [374, 380, 381, 382, 362, 398, 384, 385, 386, 387, 388, 466, 263, 249, 390, 373]
+RIGHT_EYE_LOOP: List[int] = [154, 155, 133, 173, 157, 158, 159, 160, 161, 246, 33, 7, 163, 144, 145, 153]
+
+# Grupos que devem virar "buracos" (regiões sem polígono/linha) na malha
+HOLE_LOOPS: dict = {
+    "boca": INNER_MOUTH_LOOP,
+    "olho_esquerdo": LEFT_EYE_LOOP,
+    "olho_direito": RIGHT_EYE_LOOP,
+}
+
+
+def _point_in_polygon(pt: Tuple[float, float], poly: Sequence[Tuple[float, float]]) -> bool:
+    """Teste ray-casting padrão de ponto-dentro-de-poligono."""
+    x, y = pt
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y):
+            x_intersect = (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi
+            if x < x_intersect:
+                inside = not inside
+        j = i
+    return inside
+
+
+# ---------------------------------------------------------------------------
 # Estruturas de dados
 # ---------------------------------------------------------------------------
 @dataclass
 class CapturedFrame:
     """Um frame capturado: pixels originais (BGR, opcional) + landmarks (x,y) em pixels da imagem original."""
     landmarks_px: List[Tuple[float, float]]
-    image_bgr: Optional[np.ndarray] = None          # usado para amostrar cor real da pele
+    image_bgr: Optional[np.ndarray] = None          # usado apenas se color_mode='sampled'
     label: str = ""                                   # rótulo opcional (ex.: "neutro", "sorriso")
 
 
 @dataclass
 class FaceTopology:
-    """Topologia fixa (índices de landmarks + triângulos) reaproveitada em todos os frames
-    para evitar 'flicker' de retriangulação entre frames de uma mesma animação."""
+    """Topologia fixa (índices de landmarks + triângulos, já sem os que caem
+    dentro dos 'buracos' de boca/olhos) reaproveitada em todos os frames para
+    evitar 'flicker' de retriangulação entre frames de uma mesma animação."""
     landmark_indices: List[int]                       # índice do landmark (0..467) por posição
     triangles: np.ndarray                              # (T,3) índices *posicionais* dentro de landmark_indices
 
@@ -64,28 +116,20 @@ class FaceTopology:
 # ---------------------------------------------------------------------------
 # 1) Seleção de pontos (densidade da malha)
 # ---------------------------------------------------------------------------
-def contour_indices_from_mediapipe() -> List[int]:
-    """Retorna os índices únicos de landmarks usados pelo contorno padrão do
-    MediaPipe Face Mesh (rosto, sobrancelhas, olhos, lábios) — cerca de 130 pontos."""
-    import mediapipe as mp
-    conn = mp.solutions.face_mesh.FACEMESH_CONTOURS
-    idx = set()
-    for a, b in conn:
-        idx.add(a)
-        idx.add(b)
-    return sorted(idx)
-
-
-def select_landmark_indices(density: str, max_points: Optional[int] = None) -> List[int]:
-    """density: 'minimal' (~35 pts), 'low' (só contornos, ~130 pts), 'medium' (~230 pts),
+def select_landmark_indices(density: str, max_points: Optional[int] = None,
+                             hollow: bool = True) -> List[int]:
+    """density: 'minimal' (~32 pts), 'low' (~64 pts), 'medium' (~240 pts),
     'high' (468 pts, malha completa). max_points: se informado, faz uma amostragem
     uniforme para nunca ultrapassar esse total de pontos (reduz diretamente o
-    numero de triangulos/poligonos gerados, ja que triangulos ~= 2*pontos)."""
-    base = contour_indices_from_mediapipe()
+    numero de triangulos/poligonos gerados, ja que triangulos ~= 2*pontos).
+    hollow: garante que os pontos dos contornos internos de boca/olhos entrem
+    na malha (necessario para os 'buracos' ficarem vazios e bem delineados) —
+    esses pontos NAO contam para o limite de max_points."""
+    base = CANONICAL_CONTOUR_INDICES
     if density == "minimal":
-        idx = base[::4]  # ~1 a cada 4 pontos do contorno -> malha bem mais leve
+        idx = base[::4]
     elif density == "low":
-        idx = base[::2]  # ~1 a cada 2 pontos do contorno -> reduz pela metade
+        idx = base[::2]
     else:
         total = 468
         if density == "medium":
@@ -102,16 +146,47 @@ def select_landmark_indices(density: str, max_points: Optional[int] = None) -> L
         # amostragem uniforme (mantem a distribuicao espacial ao inves de so cortar o final)
         positions = np.linspace(0, len(idx) - 1, num=max_points)
         idx = sorted({idx[int(round(p))] for p in positions})
+
+    if hollow:
+        hole_ids = set()
+        for loop in HOLE_LOOPS.values():
+            hole_ids.update(loop)
+        idx = sorted(set(idx) | hole_ids)
     return idx
+
+
 
 
 # ---------------------------------------------------------------------------
 # 2) Topologia (triangulação de Delaunay) — calculada 1x e reaproveitada
 # ---------------------------------------------------------------------------
-def build_topology(first_frame_landmarks: Sequence[Tuple[float, float]], indices: Sequence[int]) -> FaceTopology:
+def build_topology(first_frame_landmarks: Sequence[Tuple[float, float]], indices: Sequence[int],
+                    hollow: bool = True) -> FaceTopology:
+    """Triangula os pontos (1x, usando o frame de referencia) e, se hollow=True,
+    descarta os triangulos cujo centroide cai dentro do contorno interno da boca
+    ou de um dos olhos — isso deixa essas regioes VAZIAS (sem poligono/linha),
+    tanto no modo 'polygon' quanto no 'wireframe' (nesse ultimo, os proprios
+    lados dos triangulos vizinhos que sobram acabam desenhando o contorno do
+    buraco). A decisao de quais triangulos viram buraco e feita 1x (com base no
+    frame de referencia) e reaproveitada em todos os frames, para nao 'piscar'."""
     pts = np.array([first_frame_landmarks[i] for i in indices], dtype=np.float64)
     tri = Delaunay(pts)
-    return FaceTopology(landmark_indices=list(indices), triangles=tri.simplices.copy())
+    simplices = tri.simplices
+
+    if hollow:
+        hole_polys = [[first_frame_landmarks[i] for i in loop] for loop in HOLE_LOOPS.values()]
+        kept = []
+        for a, b, c in simplices:
+            centroid = (
+                (pts[a][0] + pts[b][0] + pts[c][0]) / 3.0,
+                (pts[a][1] + pts[b][1] + pts[c][1]) / 3.0,
+            )
+            if any(_point_in_polygon(centroid, poly) for poly in hole_polys):
+                continue
+            kept.append((a, b, c))
+        simplices = np.array(kept, dtype=int) if kept else np.zeros((0, 3), dtype=int)
+
+    return FaceTopology(landmark_indices=list(indices), triangles=simplices)
 
 
 # ---------------------------------------------------------------------------
@@ -164,10 +239,11 @@ def calibrate_mapper(reference_points: Sequence[Tuple[float, float]],
 
 
 # ---------------------------------------------------------------------------
-# 4) Amostragem de cor (deixa o polígono com a cor real da pele/feição)
+# 4) Cor dos polígonos/linhas (configurável — NÃO usa cor real por padrão)
 # ---------------------------------------------------------------------------
 def sample_color_rgb(image_bgr: Optional[np.ndarray], px: Tuple[float, float],
                       fallback=(224, 172, 132)) -> Tuple[int, int, int]:
+    """Amostra o pixel real da webcam (usado apenas se color_mode='sampled')."""
     if image_bgr is None:
         return fallback
     h, w = image_bgr.shape[:2]
@@ -175,6 +251,39 @@ def sample_color_rgb(image_bgr: Optional[np.ndarray], px: Tuple[float, float],
     y = int(max(0, min(h - 1, round(px[1]))))
     b, g, r = image_bgr[y, x][:3]
     return int(r), int(g), int(b)
+
+
+ColorFn = "callable(CapturedFrame, centroid_px: Tuple[float,float], canvas_y: float) -> Tuple[int,int,int]"
+
+
+def make_color_resolver(color_mode: str, color: Tuple[int, int, int] = (255, 255, 255),
+                         color2: Optional[Tuple[int, int, int]] = None,
+                         target_h: int = SCREEN_H):
+    """Cria a funcao que decide a cor de cada poligono/linha, conforme color_mode:
+      - 'solid'    : uma cor fixa para tudo (`color`) — o PADRAO, sem depender da webcam.
+      - 'sampled'  : cor real amostrada do pixel da webcam sob o poligono (opt-in).
+      - 'gradient' : degrade entre `color` (topo da tela) e `color2` (base da tela),
+                     um efeito estilizado sem usar a cor real da pele.
+    """
+    if color_mode == "solid":
+        def _solid(frame, centroid_px, canvas_y):
+            return color
+        return _solid
+
+    if color_mode == "sampled":
+        def _sampled(frame, centroid_px, canvas_y):
+            return sample_color_rgb(frame.image_bgr, centroid_px)
+        return _sampled
+
+    if color_mode == "gradient":
+        c2 = color2 if color2 is not None else tuple(max(0, c - 120) for c in color)
+
+        def _gradient(frame, centroid_px, canvas_y):
+            t = max(0.0, min(1.0, canvas_y / max(1, target_h - 1)))
+            return tuple(int(color[i] * (1 - t) + c2[i] * t) for i in range(3))
+        return _gradient
+
+    raise ValueError(f"color_mode invalido: {color_mode!r} (use solid/sampled/gradient)")
 
 
 # ---------------------------------------------------------------------------
@@ -236,9 +345,10 @@ def _vertex_word(x: int, y: int) -> int:
 
 
 def emit_polygon_frame(frame_index: int, topology: FaceTopology, frame: CapturedFrame,
-                        mapper: CanvasMapper) -> Tuple[str, int]:
+                        mapper: CanvasMapper, color_fn) -> Tuple[str, int]:
     """Gera a sub-rotina FrameNNNN: desenhando um triângulo (polígono) GPU por
-    face da triangulação. Retorna (texto_asm, numero_de_triangulos)."""
+    face da triangulação (ja excluindo os que caem nos 'buracos' de boca/olhos).
+    Retorna (texto_asm, numero_de_triangulos)."""
     idx = topology.landmark_indices
     canvas_pts = [mapper.map(frame.landmarks_px[i]) for i in idx]
 
@@ -249,7 +359,8 @@ def emit_polygon_frame(frame_index: int, topology: FaceTopology, frame: Captured
             (frame.landmarks_px[idx[a]][0] + frame.landmarks_px[idx[b]][0] + frame.landmarks_px[idx[c]][0]) / 3.0,
             (frame.landmarks_px[idx[a]][1] + frame.landmarks_px[idx[b]][1] + frame.landmarks_px[idx[c]][1]) / 3.0,
         )
-        r, g, bl = sample_color_rgb(frame.image_bgr, centroid_px)
+        canvas_y = (y0 + y1 + y2) / 3.0
+        r, g, bl = color_fn(frame, centroid_px, canvas_y)
         cmd = (CMD_FLAT_TRI_OPAQUE << 24) | (bl << 16) | (g << 8) | r
         lines.append(f"    ; poligono {n}: ({x0},{y0}) ({x1},{y1}) ({x2},{y2}) cor=({r},{g},{bl})\n")
         lines.append(_li_sw(cmd))
@@ -261,9 +372,13 @@ def emit_polygon_frame(frame_index: int, topology: FaceTopology, frame: Captured
 
 
 def emit_wireframe_frame(frame_index: int, topology: FaceTopology, frame: CapturedFrame,
-                          mapper: CanvasMapper) -> Tuple[str, int]:
-    """Modo alternativo (mais leve): desenha só as arestas da malha como linhas,
-    no mesmo estilo do testeLinhas.asm original (opcode 0x40), 1 linha por aresta."""
+                          mapper: CanvasMapper, color_fn) -> Tuple[str, int]:
+    """Modo alternativo (mais leve): desenha só as arestas dos triângulos que
+    sobraram (fora dos 'buracos') como linhas, no mesmo estilo do
+    testeLinhas.asm original (opcode 0x40). Como os triângulos dentro da boca
+    e dos olhos ja foram removidos na topologia, o contorno desses buracos
+    aparece naturalmente (arestas compartilhadas com os triângulos vizinhos
+    que ficaram de fora)."""
     idx = topology.landmark_indices
     canvas_pts = [mapper.map(frame.landmarks_px[i]) for i in idx]
     edges = set()
@@ -274,8 +389,15 @@ def emit_wireframe_frame(frame_index: int, topology: FaceTopology, frame: Captur
     lines = [f"Frame{frame_index:04d}:{'  ; ' + frame.label if frame.label else ''}\n"]
     for n, (a, b) in enumerate(sorted(edges)):
         (x0, y0), (x1, y1) = canvas_pts[a], canvas_pts[b]
+        midpoint_px = (
+            (frame.landmarks_px[idx[a]][0] + frame.landmarks_px[idx[b]][0]) / 2.0,
+            (frame.landmarks_px[idx[a]][1] + frame.landmarks_px[idx[b]][1]) / 2.0,
+        )
+        canvas_y = (y0 + y1) / 2.0
+        r, g, bl = color_fn(frame, midpoint_px, canvas_y)
+        cmd = (CMD_LINE_OPAQUE << 24) | (bl << 16) | (g << 8) | r
         lines.append(f"    ; linha {n}: ({x0},{y0}) -> ({x1},{y1})\n")
-        lines.append(_li_sw(0x40FFFFFF))
+        lines.append(_li_sw(cmd))
         lines.append(_li_sw(_vertex_word(x0, y0)))
         lines.append(_li_sw(_vertex_word(x1, y1)))
     lines.append("    jr      ra\n    nop\n\n")
@@ -417,6 +539,10 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
                         hold_vblanks: int = 6, exe_path: str = r"\RelPSX\FaceAnim.exe",
                         max_primitives_per_frame: Optional[int] = None,
                         max_points: Optional[int] = 48,
+                        hollow: bool = True,
+                        color_mode: str = "solid",
+                        color: Tuple[int, int, int] = (255, 255, 255),
+                        color2: Optional[Tuple[int, int, int]] = None,
                         grid: bool = True, grid_step: int = 40,
                         grid_color: Tuple[int, int, int] = (60, 60, 60),
                         progress_cb=None) -> Tuple[str, dict]:
@@ -424,6 +550,8 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
 
     mode: 'polygon' (triangulos GPU coloridos, GP0(20h)) ou 'wireframe' (linhas GP0(40h)).
     max_points: teto de pontos de landmark usados (reduz o numero de poligonos; None = sem teto).
+    hollow: se True (padrao), a boca e os olhos ficam VAZIOS (sem poligono/linha dentro).
+    color_mode: 'solid' (cor fixa, padrao), 'sampled' (cor real da webcam) ou 'gradient'.
     grid: se True, desenha uma grade de referencia (GP0(40h)) por cima da tela do PS1,
           a cada `grid_step` pixels, para facilitar ver em que regiao da tela 320x240
           os poligonos do rosto estao caindo.
@@ -432,8 +560,8 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
     if not frames:
         raise ValueError("Nenhum frame fornecido.")
 
-    indices = select_landmark_indices(density, max_points=max_points)
-    topology = build_topology(frames[0].landmarks_px, indices)
+    indices = select_landmark_indices(density, max_points=max_points, hollow=hollow)
+    topology = build_topology(frames[0].landmarks_px, indices, hollow=hollow)
 
     if max_primitives_per_frame is not None and len(topology.triangles) > max_primitives_per_frame:
         raise ValueError(
@@ -442,6 +570,7 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
         )
 
     mapper = calibrate_mapper([frames[0].landmarks_px[i] for i in indices])
+    color_fn = make_color_resolver(color_mode, color=color, color2=color2, target_h=mapper.target_h)
 
     emit_fn = emit_polygon_frame if mode == "polygon" else emit_wireframe_frame
 
@@ -449,7 +578,7 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
     frame_table_lines = []
     total_primitives = 0
     for i, fr in enumerate(frames):
-        body, n_prim = emit_fn(i, topology, fr, mapper)
+        body, n_prim = emit_fn(i, topology, fr, mapper, color_fn)
         frame_bodies.append(body)
         frame_table_lines.append(f"    .dw Frame{i:04d}")
         total_primitives += n_prim
@@ -482,8 +611,10 @@ def build_full_program(frames: List[CapturedFrame], density: str = "low", mode: 
         "landmarks_por_frame": len(indices),
         "primitivas_por_frame_media": total_primitives / len(frames),
         "modo": mode,
+        "cor": color_mode,
+        "buracos_boca_olhos": "vazios" if hollow else "preenchidos",
         "hold_vblanks": hold_vblanks,
-        "grade": f"a cada {grid_step}px ({grid_lines_count} linhas)" if grid else "desativada",
+        "grade_ps1": f"a cada {grid_step}px ({grid_lines_count} linhas)" if grid else "desativada",
         "tamanho_estimado_kb": round(len(text) / 1024, 1),
     }
     return text, stats

@@ -1,5 +1,5 @@
 .psx
-.create "\RelPSX\Vetores.exe", 0x80010000-0x800
+.create "D:\Codes\PSXASM\RelPSX", 0x80010000-0x800
 
     .org 0x80010000-0x800
 
@@ -21,7 +21,7 @@
 ProgramStart:
 
 ; ============================================================
-; Inicialização da GPU
+; Inicializaï¿½ï¿½o da GPU
 ; ============================================================
     lui     t3, 0x1F80                  ; IO_BASE
 
@@ -67,7 +67,7 @@ ProgramStart:
     sw      t0, 0x1810(t3)
 
 ; ============================================================
-; Desenhar linhas (método: poly-line otimizado)
+; Desenhar linhas (mï¿½todo: poly-line otimizado)
 ; ============================================================
 
     ; --- Linha 0: (211,46) -> (104,115) ---
@@ -78,7 +78,7 @@ ProgramStart:
     li      t0, 0x00730068
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1: 7 vértices ---
+    ; --- Poly-line 1: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x001A00FD              ; V0 (253,26)
@@ -114,7 +114,7 @@ ProgramStart:
     li      t0, 0x00B50114
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 4: 3 vértices ---
+    ; --- Poly-line 4: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00180117              ; V0 (279,24)
@@ -126,7 +126,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 5: 3 vértices ---
+    ; --- Poly-line 5: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00170113              ; V0 (275,23)
@@ -138,7 +138,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 6: 3 vértices ---
+    ; --- Poly-line 6: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x0017010F              ; V0 (271,23)
@@ -158,7 +158,7 @@ ProgramStart:
     li      t0, 0x00B40104
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 8: 8 vértices ---
+    ; --- Poly-line 8: 8 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00B800E3              ; V0 (227,184)
@@ -212,7 +212,7 @@ ProgramStart:
     li      t0, 0x00A60052
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 13: 3 vértices ---
+    ; --- Poly-line 13: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00A500E4              ; V0 (228,165)
@@ -224,7 +224,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 14: 3 vértices ---
+    ; --- Poly-line 14: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x009F00E2              ; V0 (226,159)
@@ -356,7 +356,7 @@ ProgramStart:
     li      t0, 0x0079004F
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 30: 3 vértices ---
+    ; --- Poly-line 30: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x007700DC              ; V0 (220,119)
@@ -368,7 +368,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 31: 7 vértices ---
+    ; --- Poly-line 31: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x006B005A              ; V0 (90,107)
@@ -388,7 +388,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 32: 8 vértices ---
+    ; --- Poly-line 32: 8 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00A0004E              ; V0 (78,160)
@@ -410,7 +410,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 33: 7 vértices ---
+    ; --- Poly-line 33: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00890046              ; V0 (70,137)
@@ -430,7 +430,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 34: 7 vértices ---
+    ; --- Poly-line 34: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x006C0047              ; V0 (71,108)
@@ -450,7 +450,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 35: 7 vértices ---
+    ; --- Poly-line 35: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x004E0053              ; V0 (83,78)
@@ -470,7 +470,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 36: 6 vértices ---
+    ; --- Poly-line 36: 6 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x005C0070              ; V0 (112,92)
@@ -488,7 +488,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 37: 9 vértices ---
+    ; --- Poly-line 37: 9 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x005000A1              ; V0 (161,80)
@@ -552,7 +552,7 @@ ProgramStart:
     li      t0, 0x00C900CB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 43: 3 vértices ---
+    ; --- Poly-line 43: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003C00DF              ; V0 (223,60)
@@ -612,7 +612,7 @@ ProgramStart:
     li      t0, 0x00C600E4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 50: 7 vértices ---
+    ; --- Poly-line 50: 7 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003900E6              ; V0 (230,57)
@@ -744,7 +744,7 @@ ProgramStart:
     li      t0, 0x005F0118
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 65: 4 vértices ---
+    ; --- Poly-line 65: 4 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x006900AF              ; V0 (175,105)
@@ -790,7 +790,7 @@ ProgramStart:
     li      t0, 0x00670116
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 70: 3 vértices ---
+    ; --- Poly-line 70: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x007100B1              ; V0 (177,113)
@@ -826,7 +826,7 @@ ProgramStart:
     li      t0, 0x006E0115
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 74: 3 vértices ---
+    ; --- Poly-line 74: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x007D00BB              ; V0 (187,125)
@@ -838,7 +838,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 75: 4 vértices ---
+    ; --- Poly-line 75: 4 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x007F00BB              ; V0 (187,127)
@@ -852,7 +852,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 76: 4 vértices ---
+    ; --- Poly-line 76: 4 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x008000BB              ; V0 (187,128)
@@ -866,7 +866,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 77: 3 vértices ---
+    ; --- Poly-line 77: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x008200BC              ; V0 (188,130)
@@ -878,7 +878,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 78: 3 vértices ---
+    ; --- Poly-line 78: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x008600C2              ; V0 (194,134)
@@ -890,7 +890,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 79: 3 vértices ---
+    ; --- Poly-line 79: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x008800C3              ; V0 (195,136)
@@ -926,7 +926,7 @@ ProgramStart:
     li      t0, 0x007D0116
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 83: 6 vértices ---
+    ; --- Poly-line 83: 6 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003D00C4              ; V0 (196,61)
@@ -944,7 +944,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 84: 6 vértices ---
+    ; --- Poly-line 84: 6 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003F00C2              ; V0 (194,63)
@@ -962,7 +962,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 85: 11 vértices ---
+    ; --- Poly-line 85: 11 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003500D6              ; V0 (214,53)
@@ -990,7 +990,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 86: 11 vértices ---
+    ; --- Poly-line 86: 11 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x002B0046              ; V0 (70,43)
@@ -1306,7 +1306,7 @@ ProgramStart:
     li      t0, 0x00510009
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 123: 3 vértices ---
+    ; --- Poly-line 123: 3 vï¿½rtices ---
     li      t0, 0x48FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x0064012A              ; V0 (298,100)
@@ -1350,7 +1350,7 @@ ProgramStart:
     li      t0, 0x006C013B
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 128: 3 vértices ---
+    ; --- Poly-line 128: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x0024009E              ; V0 (158,36)
@@ -1366,7 +1366,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 129: 5 vértices ---
+    ; --- Poly-line 129: 5 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00240099              ; V0 (153,36)
@@ -1400,7 +1400,7 @@ ProgramStart:
     li      t0, 0x00C4009B
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 131: 4 vértices ---
+    ; --- Poly-line 131: 4 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00240090              ; V0 (144,36)
@@ -1440,7 +1440,7 @@ ProgramStart:
     li      t0, 0x00F40121
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 134: 3 vértices ---
+    ; --- Poly-line 134: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003E0061              ; V0 (97,62)
@@ -1456,7 +1456,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 135: 3 vértices ---
+    ; --- Poly-line 135: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x0042005D              ; V0 (93,66)
@@ -1542,7 +1542,7 @@ ProgramStart:
     li      t0, 0x00EF0127
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 143: 3 vértices ---
+    ; --- Poly-line 143: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x001B010D              ; V0 (269,27)
@@ -1618,7 +1618,7 @@ ProgramStart:
     li      t0, 0x00E0011C
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 150: 3 vértices ---
+    ; --- Poly-line 150: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00240088              ; V0 (136,36)
@@ -1684,7 +1684,7 @@ ProgramStart:
     li      t0, 0x00F20113
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 156: 3 vértices ---
+    ; --- Poly-line 156: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x006C003A              ; V0 (58,108)
@@ -1770,7 +1770,7 @@ ProgramStart:
     li      t0, 0x00FC0116
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 164: 7 vértices ---
+    ; --- Poly-line 164: 7 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00A30033              ; V0 (51,163)
@@ -1802,7 +1802,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 165: 3 vértices ---
+    ; --- Poly-line 165: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00A80032              ; V0 (50,168)
@@ -1908,7 +1908,7 @@ ProgramStart:
     li      t0, 0x010C0110
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 175: 3 vértices ---
+    ; --- Poly-line 175: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00DF003B              ; V0 (59,223)
@@ -1964,7 +1964,7 @@ ProgramStart:
     li      t0, 0x00EA012C
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 180: 3 vértices ---
+    ; --- Poly-line 180: 3 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00110122              ; V0 (290,17)
@@ -2070,7 +2070,7 @@ ProgramStart:
     li      t0, 0x00E7011A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 190: 5 vértices ---
+    ; --- Poly-line 190: 5 vï¿½rtices ---
     li      t0, 0x58FFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00D30025              ; V0 (37,211)
@@ -2264,7 +2264,7 @@ ProgramStart:
     li      t0, 0x00F6014C
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 208: 3 vértices ---
+    ; --- Poly-line 208: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x002C0068              ; V0 (104,44)
@@ -2350,7 +2350,7 @@ ProgramStart:
     li      t0, 0x00F0010D
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 216: 3 vértices ---
+    ; --- Poly-line 216: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x004A004D              ; V0 (77,74)
@@ -2416,7 +2416,7 @@ ProgramStart:
     li      t0, 0x00D60121
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 222: 3 vértices ---
+    ; --- Poly-line 222: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003100E9              ; V0 (233,49)
@@ -2432,7 +2432,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 223: 3 vértices ---
+    ; --- Poly-line 223: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x003200E8              ; V0 (232,50)
@@ -2508,7 +2508,7 @@ ProgramStart:
     li      t0, 0x00C10114
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 230: 3 vértices ---
+    ; --- Poly-line 230: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00610072              ; V0 (114,97)
@@ -2524,7 +2524,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 231: 3 vértices ---
+    ; --- Poly-line 231: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00620071              ; V0 (113,98)
@@ -2550,7 +2550,7 @@ ProgramStart:
     li      t0, 0x00C50112
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 233: 3 vértices ---
+    ; --- Poly-line 233: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x00650070              ; V0 (112,101)
@@ -2796,7 +2796,7 @@ ProgramStart:
     li      t0, 0x002E011E
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 257: 3 vértices ---
+    ; --- Poly-line 257: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x001B0054              ; V0 (84,27)
@@ -2972,7 +2972,7 @@ ProgramStart:
     li      t0, 0x001A00F3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 274: 3 vértices ---
+    ; --- Poly-line 274: 3 vï¿½rtices ---
     li      t0, 0x5AFFFFFF
     sw      t0, 0x1810(t3)
     li      t0, 0x001C0060              ; V0 (96,28)
@@ -3038,7 +3038,7 @@ ProgramStart:
     li      t0, 0x006F00FD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 280: 3 vértices ---
+    ; --- Poly-line 280: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008E0034              ; V0 (52,142)
@@ -3254,7 +3254,7 @@ ProgramStart:
     li      t0, 0x004A00E5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 301: 3 vértices ---
+    ; --- Poly-line 301: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006D0044              ; V0 (68,109)
@@ -3370,7 +3370,7 @@ ProgramStart:
     li      t0, 0x004C00D4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 312: 3 vértices ---
+    ; --- Poly-line 312: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005A004A              ; V0 (74,90)
@@ -3386,7 +3386,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 313: 3 vértices ---
+    ; --- Poly-line 313: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005B004A              ; V0 (74,91)
@@ -3402,7 +3402,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 314: 3 vértices ---
+    ; --- Poly-line 314: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005D004A              ; V0 (74,93)
@@ -3418,7 +3418,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 315: 3 vértices ---
+    ; --- Poly-line 315: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005E004A              ; V0 (74,94)
@@ -4074,7 +4074,7 @@ ProgramStart:
     li      t0, 0x0050010F
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 380: 4 vértices ---
+    ; --- Poly-line 380: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00520037              ; V0 (55,82)
@@ -4194,7 +4194,7 @@ ProgramStart:
     li      t0, 0x00860139
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 391: 3 vértices ---
+    ; --- Poly-line 391: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006D004D              ; V0 (77,109)
@@ -4390,7 +4390,7 @@ ProgramStart:
     li      t0, 0x00660124
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 410: 4 vértices ---
+    ; --- Poly-line 410: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0061003D              ; V0 (61,97)
@@ -4410,7 +4410,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 411: 4 vértices ---
+    ; --- Poly-line 411: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0063003D              ; V0 (61,99)
@@ -5450,7 +5450,7 @@ ProgramStart:
     li      t0, 0x00D4010A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 514: 3 vértices ---
+    ; --- Poly-line 514: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00D50069              ; V0 (105,213)
@@ -5466,7 +5466,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 515: 3 vértices ---
+    ; --- Poly-line 515: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00D70069              ; V0 (105,215)
@@ -5492,7 +5492,7 @@ ProgramStart:
     li      t0, 0x00D9010A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 517: 3 vértices ---
+    ; --- Poly-line 517: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00DA0069              ; V0 (105,218)
@@ -5508,7 +5508,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 518: 3 vértices ---
+    ; --- Poly-line 518: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00DB0069              ; V0 (105,219)
@@ -5824,7 +5824,7 @@ ProgramStart:
     li      t0, 0x00BF00F8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 549: 6 vértices ---
+    ; --- Poly-line 549: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BF008A              ; V0 (138,191)
@@ -5862,7 +5862,7 @@ ProgramStart:
     li      t0, 0x00C200F8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 551: 3 vértices ---
+    ; --- Poly-line 551: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BA0079              ; V0 (121,186)
@@ -5898,7 +5898,7 @@ ProgramStart:
     li      t0, 0x00BE00F3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 554: 3 vértices ---
+    ; --- Poly-line 554: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BF0079              ; V0 (121,191)
@@ -5974,7 +5974,7 @@ ProgramStart:
     li      t0, 0x00C800F3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 561: 3 vértices ---
+    ; --- Poly-line 561: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A50064              ; V0 (100,165)
@@ -6010,7 +6010,7 @@ ProgramStart:
     li      t0, 0x00A800DC
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 564: 3 vértices ---
+    ; --- Poly-line 564: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AA0064              ; V0 (100,170)
@@ -6026,7 +6026,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 565: 3 vértices ---
+    ; --- Poly-line 565: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AB0064              ; V0 (100,171)
@@ -6112,7 +6112,7 @@ ProgramStart:
     li      t0, 0x007500CD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 573: 3 vértices ---
+    ; --- Poly-line 573: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007C004A              ; V0 (74,124)
@@ -6148,7 +6148,7 @@ ProgramStart:
     li      t0, 0x007900CD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 576: 3 vértices ---
+    ; --- Poly-line 576: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0081004A              ; V0 (74,129)
@@ -6274,7 +6274,7 @@ ProgramStart:
     li      t0, 0x007800AE
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 588: 3 vértices ---
+    ; --- Poly-line 588: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007A003E              ; V0 (62,122)
@@ -6350,7 +6350,7 @@ ProgramStart:
     li      t0, 0x004B00AB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 595: 4 vértices ---
+    ; --- Poly-line 595: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005B003B              ; V0 (59,91)
@@ -6370,7 +6370,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 596: 3 vértices ---
+    ; --- Poly-line 596: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005D003C              ; V0 (60,93)
@@ -6386,7 +6386,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 597: 3 vértices ---
+    ; --- Poly-line 597: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005E003C              ; V0 (60,94)
@@ -6402,7 +6402,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 598: 3 vértices ---
+    ; --- Poly-line 598: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0060003C              ; V0 (60,96)
@@ -6458,7 +6458,7 @@ ProgramStart:
     li      t0, 0x00A700C5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 603: 4 vértices ---
+    ; --- Poly-line 603: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00970054              ; V0 (84,151)
@@ -6508,7 +6508,7 @@ ProgramStart:
     li      t0, 0x00AD00C4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 607: 4 vértices ---
+    ; --- Poly-line 607: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009D0053              ; V0 (83,157)
@@ -6538,7 +6538,7 @@ ProgramStart:
     li      t0, 0x00B300C3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 609: 8 vértices ---
+    ; --- Poly-line 609: 8 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B10055              ; V0 (85,177)
@@ -6574,7 +6574,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 610: 5 vértices ---
+    ; --- Poly-line 610: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B30055              ; V0 (85,179)
@@ -6598,7 +6598,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 611: 3 vértices ---
+    ; --- Poly-line 611: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B40055              ; V0 (85,180)
@@ -6624,7 +6624,7 @@ ProgramStart:
     li      t0, 0x00BB00B5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 613: 3 vértices ---
+    ; --- Poly-line 613: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B70055              ; V0 (85,183)
@@ -6650,7 +6650,7 @@ ProgramStart:
     li      t0, 0x00BE00B4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 615: 4 vértices ---
+    ; --- Poly-line 615: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BA0055              ; V0 (85,186)
@@ -6900,7 +6900,7 @@ ProgramStart:
     li      t0, 0x00F600B8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 639: 3 vértices ---
+    ; --- Poly-line 639: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C0005E              ; V0 (94,192)
@@ -6916,7 +6916,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 640: 3 vértices ---
+    ; --- Poly-line 640: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C2005E              ; V0 (94,194)
@@ -6932,7 +6932,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 641: 3 vértices ---
+    ; --- Poly-line 641: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C3005E              ; V0 (94,195)
@@ -6948,7 +6948,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 642: 3 vértices ---
+    ; --- Poly-line 642: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C5005E              ; V0 (94,197)
@@ -6964,7 +6964,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 643: 3 vértices ---
+    ; --- Poly-line 643: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C6005E              ; V0 (94,198)
@@ -7110,7 +7110,7 @@ ProgramStart:
     li      t0, 0x00A600AB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 657: 4 vértices ---
+    ; --- Poly-line 657: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B5005F              ; V0 (95,181)
@@ -7320,7 +7320,7 @@ ProgramStart:
     li      t0, 0x00D500C9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 677: 3 vértices ---
+    ; --- Poly-line 677: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C10096              ; V0 (150,193)
@@ -7336,7 +7336,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 678: 3 vértices ---
+    ; --- Poly-line 678: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C30096              ; V0 (150,195)
@@ -7402,7 +7402,7 @@ ProgramStart:
     li      t0, 0x00CD00C5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 684: 4 vértices ---
+    ; --- Poly-line 684: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BA009C              ; V0 (156,186)
@@ -7432,7 +7432,7 @@ ProgramStart:
     li      t0, 0x00B800C6
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 686: 3 vértices ---
+    ; --- Poly-line 686: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BE009D              ; V0 (157,190)
@@ -7448,7 +7448,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 687: 3 vértices ---
+    ; --- Poly-line 687: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C0009D              ; V0 (157,192)
@@ -7464,7 +7464,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 688: 3 vértices ---
+    ; --- Poly-line 688: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C3009D              ; V0 (157,195)
@@ -7480,7 +7480,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 689: 3 vértices ---
+    ; --- Poly-line 689: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C4009D              ; V0 (157,196)
@@ -7496,7 +7496,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 690: 5 vértices ---
+    ; --- Poly-line 690: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C6009D              ; V0 (157,198)
@@ -7520,7 +7520,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 691: 3 vértices ---
+    ; --- Poly-line 691: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C7009E              ; V0 (158,199)
@@ -7546,7 +7546,7 @@ ProgramStart:
     li      t0, 0x00B400D8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 693: 3 vértices ---
+    ; --- Poly-line 693: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B300BB              ; V0 (187,179)
@@ -7572,7 +7572,7 @@ ProgramStart:
     li      t0, 0x00B700D7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 695: 3 vértices ---
+    ; --- Poly-line 695: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B800BB              ; V0 (187,184)
@@ -7588,7 +7588,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 696: 3 vértices ---
+    ; --- Poly-line 696: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B900BA              ; V0 (186,185)
@@ -7604,7 +7604,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 697: 5 vértices ---
+    ; --- Poly-line 697: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BB00BA              ; V0 (186,187)
@@ -7628,7 +7628,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 698: 5 vértices ---
+    ; --- Poly-line 698: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BC00BA              ; V0 (186,188)
@@ -7652,7 +7652,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 699: 4 vértices ---
+    ; --- Poly-line 699: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BE00BA              ; V0 (186,190)
@@ -7672,7 +7672,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 700: 3 vértices ---
+    ; --- Poly-line 700: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BF00BA              ; V0 (186,191)
@@ -7708,7 +7708,7 @@ ProgramStart:
     li      t0, 0x00BA00E2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 703: 4 vértices ---
+    ; --- Poly-line 703: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BB00C4              ; V0 (196,187)
@@ -7748,7 +7748,7 @@ ProgramStart:
     li      t0, 0x00BE00E2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 706: 3 vértices ---
+    ; --- Poly-line 706: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C000C4              ; V0 (196,192)
@@ -8024,7 +8024,7 @@ ProgramStart:
     li      t0, 0x00BE00EB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 733: 3 vértices ---
+    ; --- Poly-line 733: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BD00C1              ; V0 (193,189)
@@ -8040,7 +8040,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 734: 3 vértices ---
+    ; --- Poly-line 734: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BE00C1              ; V0 (193,190)
@@ -8056,7 +8056,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 735: 3 vértices ---
+    ; --- Poly-line 735: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C000C1              ; V0 (193,192)
@@ -8182,7 +8182,7 @@ ProgramStart:
     li      t0, 0x007500C9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 747: 6 vértices ---
+    ; --- Poly-line 747: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007100B3              ; V0 (179,113)
@@ -8210,7 +8210,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 748: 6 vértices ---
+    ; --- Poly-line 748: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007300B2              ; V0 (178,115)
@@ -8248,7 +8248,7 @@ ProgramStart:
     li      t0, 0x007900C8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 750: 3 vértices ---
+    ; --- Poly-line 750: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007600B2              ; V0 (178,118)
@@ -8304,7 +8304,7 @@ ProgramStart:
     li      t0, 0x008100C7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 755: 9 vértices ---
+    ; --- Poly-line 755: 9 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006800AF              ; V0 (175,104)
@@ -8344,7 +8344,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 756: 6 vértices ---
+    ; --- Poly-line 756: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006900AF              ; V0 (175,105)
@@ -8372,7 +8372,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 757: 3 vértices ---
+    ; --- Poly-line 757: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006B00AF              ; V0 (175,107)
@@ -8388,7 +8388,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 758: 5 vértices ---
+    ; --- Poly-line 758: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006C00AF              ; V0 (175,108)
@@ -8412,7 +8412,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 759: 3 vértices ---
+    ; --- Poly-line 759: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006E00AF              ; V0 (175,110)
@@ -8428,7 +8428,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 760: 3 vértices ---
+    ; --- Poly-line 760: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006F00B0              ; V0 (176,111)
@@ -8484,7 +8484,7 @@ ProgramStart:
     li      t0, 0x007400C7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 765: 3 vértices ---
+    ; --- Poly-line 765: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300B1              ; V0 (177,99)
@@ -8530,7 +8530,7 @@ ProgramStart:
     li      t0, 0x005800C6
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 769: 6 vértices ---
+    ; --- Poly-line 769: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005D00B0              ; V0 (176,93)
@@ -8568,7 +8568,7 @@ ProgramStart:
     li      t0, 0x005B00C7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 771: 4 vértices ---
+    ; --- Poly-line 771: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006000B0              ; V0 (176,96)
@@ -8588,7 +8588,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 772: 3 vértices ---
+    ; --- Poly-line 772: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300B1              ; V0 (177,99)
@@ -8604,7 +8604,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 773: 3 vértices ---
+    ; --- Poly-line 773: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006600B1              ; V0 (177,102)
@@ -8620,7 +8620,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 774: 3 vértices ---
+    ; --- Poly-line 774: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004F00B1              ; V0 (177,79)
@@ -8636,7 +8636,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 775: 4 vértices ---
+    ; --- Poly-line 775: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005100B1              ; V0 (177,81)
@@ -8656,7 +8656,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 776: 4 vértices ---
+    ; --- Poly-line 776: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005200B1              ; V0 (177,82)
@@ -8706,7 +8706,7 @@ ProgramStart:
     li      t0, 0x005600C4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 780: 4 vértices ---
+    ; --- Poly-line 780: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005800B2              ; V0 (178,88)
@@ -8726,7 +8726,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 781: 3 vértices ---
+    ; --- Poly-line 781: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005A00B2              ; V0 (178,90)
@@ -8762,7 +8762,7 @@ ProgramStart:
     li      t0, 0x005C00C4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 784: 3 vértices ---
+    ; --- Poly-line 784: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004900B1              ; V0 (177,73)
@@ -8778,7 +8778,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 785: 3 vértices ---
+    ; --- Poly-line 785: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004A00B1              ; V0 (177,74)
@@ -8794,7 +8794,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 786: 3 vértices ---
+    ; --- Poly-line 786: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004C00B1              ; V0 (177,76)
@@ -8810,7 +8810,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 787: 3 vértices ---
+    ; --- Poly-line 787: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00B1              ; V0 (177,77)
@@ -8826,7 +8826,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 788: 3 vértices ---
+    ; --- Poly-line 788: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004F00B1              ; V0 (177,79)
@@ -8842,7 +8842,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 789: 3 vértices ---
+    ; --- Poly-line 789: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005000B1              ; V0 (177,80)
@@ -8898,7 +8898,7 @@ ProgramStart:
     li      t0, 0x005600C8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 794: 3 vértices ---
+    ; --- Poly-line 794: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008400B3              ; V0 (179,132)
@@ -8924,7 +8924,7 @@ ProgramStart:
     li      t0, 0x008400CA
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 796: 3 vértices ---
+    ; --- Poly-line 796: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008700B3              ; V0 (179,135)
@@ -8940,7 +8940,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 797: 3 vértices ---
+    ; --- Poly-line 797: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008800B3              ; V0 (179,136)
@@ -8956,7 +8956,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 798: 3 vértices ---
+    ; --- Poly-line 798: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008A00B4              ; V0 (180,138)
@@ -8972,7 +8972,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 799: 3 vértices ---
+    ; --- Poly-line 799: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008B00B4              ; V0 (180,139)
@@ -8988,7 +8988,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 800: 3 vértices ---
+    ; --- Poly-line 800: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008D00B4              ; V0 (180,141)
@@ -9004,7 +9004,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 801: 3 vértices ---
+    ; --- Poly-line 801: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008E00B4              ; V0 (180,142)
@@ -9020,7 +9020,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 802: 3 vértices ---
+    ; --- Poly-line 802: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009000B4              ; V0 (180,144)
@@ -9076,7 +9076,7 @@ ProgramStart:
     li      t0, 0x008500C9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 807: 5 vértices ---
+    ; --- Poly-line 807: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008300B2              ; V0 (178,131)
@@ -9110,7 +9110,7 @@ ProgramStart:
     li      t0, 0x008800C8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 809: 3 vértices ---
+    ; --- Poly-line 809: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008900B1              ; V0 (177,137)
@@ -9126,7 +9126,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 810: 4 vértices ---
+    ; --- Poly-line 810: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008A00B1              ; V0 (177,138)
@@ -9146,7 +9146,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 811: 3 vértices ---
+    ; --- Poly-line 811: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008C00B1              ; V0 (177,140)
@@ -9162,7 +9162,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 812: 3 vértices ---
+    ; --- Poly-line 812: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008D00B1              ; V0 (177,141)
@@ -9178,7 +9178,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 813: 3 vértices ---
+    ; --- Poly-line 813: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008F00B1              ; V0 (177,143)
@@ -9194,7 +9194,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 814: 5 vértices ---
+    ; --- Poly-line 814: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009000B1              ; V0 (177,144)
@@ -9218,7 +9218,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 815: 4 vértices ---
+    ; --- Poly-line 815: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009200B1              ; V0 (177,146)
@@ -9238,7 +9238,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 816: 3 vértices ---
+    ; --- Poly-line 816: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009300B1              ; V0 (177,147)
@@ -9354,7 +9354,7 @@ ProgramStart:
     li      t0, 0x009A00C5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 827: 4 vértices ---
+    ; --- Poly-line 827: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0088009E              ; V0 (158,136)
@@ -9374,7 +9374,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 828: 4 vértices ---
+    ; --- Poly-line 828: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008A009E              ; V0 (158,138)
@@ -9394,7 +9394,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 829: 4 vértices ---
+    ; --- Poly-line 829: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008B009E              ; V0 (158,139)
@@ -9414,7 +9414,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 830: 3 vértices ---
+    ; --- Poly-line 830: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008D009E              ; V0 (158,141)
@@ -9430,7 +9430,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 831: 3 vértices ---
+    ; --- Poly-line 831: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008E009E              ; V0 (158,142)
@@ -9446,7 +9446,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 832: 3 vértices ---
+    ; --- Poly-line 832: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0090009E              ; V0 (158,144)
@@ -9462,7 +9462,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 833: 3 vértices ---
+    ; --- Poly-line 833: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0091009E              ; V0 (158,145)
@@ -9478,7 +9478,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 834: 3 vértices ---
+    ; --- Poly-line 834: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0093009E              ; V0 (158,147)
@@ -9494,7 +9494,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 835: 6 vértices ---
+    ; --- Poly-line 835: 6 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0094009E              ; V0 (158,148)
@@ -9542,7 +9542,7 @@ ProgramStart:
     li      t0, 0x008400B6
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 838: 4 vértices ---
+    ; --- Poly-line 838: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008600AB              ; V0 (171,134)
@@ -9562,7 +9562,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 839: 3 vértices ---
+    ; --- Poly-line 839: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008C00AB              ; V0 (171,140)
@@ -9608,7 +9608,7 @@ ProgramStart:
     li      t0, 0x008900B4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 843: 4 vértices ---
+    ; --- Poly-line 843: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008B00A7              ; V0 (167,139)
@@ -9668,7 +9668,7 @@ ProgramStart:
     li      t0, 0x009100B4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 848: 3 vértices ---
+    ; --- Poly-line 848: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009200A7              ; V0 (167,146)
@@ -9774,7 +9774,7 @@ ProgramStart:
     li      t0, 0x008C00DB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 858: 3 vértices ---
+    ; --- Poly-line 858: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008F00CB              ; V0 (203,143)
@@ -9790,7 +9790,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 859: 3 vértices ---
+    ; --- Poly-line 859: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009100CB              ; V0 (203,145)
@@ -9846,7 +9846,7 @@ ProgramStart:
     li      t0, 0x008A00D9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 864: 3 vértices ---
+    ; --- Poly-line 864: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008600A6              ; V0 (166,134)
@@ -9862,7 +9862,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 865: 3 vértices ---
+    ; --- Poly-line 865: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008700A6              ; V0 (166,135)
@@ -9878,7 +9878,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 866: 3 vértices ---
+    ; --- Poly-line 866: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008900A6              ; V0 (166,137)
@@ -9894,7 +9894,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 867: 3 vértices ---
+    ; --- Poly-line 867: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008C00A5              ; V0 (165,140)
@@ -9910,7 +9910,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 868: 3 vértices ---
+    ; --- Poly-line 868: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008D00A5              ; V0 (165,141)
@@ -9926,7 +9926,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 869: 3 vértices ---
+    ; --- Poly-line 869: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008F00A5              ; V0 (165,143)
@@ -9942,7 +9942,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 870: 3 vértices ---
+    ; --- Poly-line 870: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009000A5              ; V0 (165,144)
@@ -9958,7 +9958,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 871: 4 vértices ---
+    ; --- Poly-line 871: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009100A0              ; V0 (160,145)
@@ -10018,7 +10018,7 @@ ProgramStart:
     li      t0, 0x004A00B3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 876: 4 vértices ---
+    ; --- Poly-line 876: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004B007A              ; V0 (122,75)
@@ -10038,7 +10038,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 877: 3 vértices ---
+    ; --- Poly-line 877: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D007A              ; V0 (122,77)
@@ -10054,7 +10054,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 878: 3 vértices ---
+    ; --- Poly-line 878: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004E007A              ; V0 (122,78)
@@ -10070,7 +10070,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 879: 3 vértices ---
+    ; --- Poly-line 879: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0050007A              ; V0 (122,80)
@@ -10096,7 +10096,7 @@ ProgramStart:
     li      t0, 0x005100B3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 881: 3 vértices ---
+    ; --- Poly-line 881: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0053007A              ; V0 (122,83)
@@ -10182,7 +10182,7 @@ ProgramStart:
     li      t0, 0x004C00B8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 889: 4 vértices ---
+    ; --- Poly-line 889: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004E0072              ; V0 (114,78)
@@ -10202,7 +10202,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 890: 4 vértices ---
+    ; --- Poly-line 890: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00500072              ; V0 (114,80)
@@ -10222,7 +10222,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 891: 4 vértices ---
+    ; --- Poly-line 891: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00510072              ; V0 (114,81)
@@ -10282,7 +10282,7 @@ ProgramStart:
     li      t0, 0x004C00B9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 896: 3 vértices ---
+    ; --- Poly-line 896: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00530081              ; V0 (129,83)
@@ -10358,7 +10358,7 @@ ProgramStart:
     li      t0, 0x004A00B5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 903: 3 vértices ---
+    ; --- Poly-line 903: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004C008B              ; V0 (139,76)
@@ -10504,7 +10504,7 @@ ProgramStart:
     li      t0, 0x005000BD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 917: 3 vértices ---
+    ; --- Poly-line 917: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0050008B              ; V0 (139,80)
@@ -10520,7 +10520,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 918: 3 vértices ---
+    ; --- Poly-line 918: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004400A2              ; V0 (162,68)
@@ -10536,7 +10536,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 919: 3 vértices ---
+    ; --- Poly-line 919: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004500A2              ; V0 (162,69)
@@ -10552,7 +10552,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 920: 4 vértices ---
+    ; --- Poly-line 920: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004700A2              ; V0 (162,71)
@@ -10572,7 +10572,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 921: 3 vértices ---
+    ; --- Poly-line 921: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004800A2              ; V0 (162,72)
@@ -10588,7 +10588,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 922: 3 vértices ---
+    ; --- Poly-line 922: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004A00A2              ; V0 (162,74)
@@ -10604,7 +10604,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 923: 3 vértices ---
+    ; --- Poly-line 923: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004B00A1              ; V0 (161,75)
@@ -10620,7 +10620,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 924: 3 vértices ---
+    ; --- Poly-line 924: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00A1              ; V0 (161,77)
@@ -10636,7 +10636,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 925: 3 vértices ---
+    ; --- Poly-line 925: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004E00A1              ; V0 (161,78)
@@ -10742,7 +10742,7 @@ ProgramStart:
     li      t0, 0x004900EF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 935: 3 vértices ---
+    ; --- Poly-line 935: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00C2              ; V0 (194,77)
@@ -10808,7 +10808,7 @@ ProgramStart:
     li      t0, 0x00440106
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 941: 3 vértices ---
+    ; --- Poly-line 941: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004600C4              ; V0 (196,70)
@@ -10834,7 +10834,7 @@ ProgramStart:
     li      t0, 0x00470106
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 943: 3 vértices ---
+    ; --- Poly-line 943: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004900C4              ; V0 (196,73)
@@ -10850,7 +10850,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 944: 3 vértices ---
+    ; --- Poly-line 944: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004A00C4              ; V0 (196,74)
@@ -10876,7 +10876,7 @@ ProgramStart:
     li      t0, 0x004C0106
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 946: 3 vértices ---
+    ; --- Poly-line 946: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00C4              ; V0 (196,77)
@@ -10892,7 +10892,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 947: 3 vértices ---
+    ; --- Poly-line 947: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0062006C              ; V0 (108,98)
@@ -10908,7 +10908,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 948: 5 vértices ---
+    ; --- Poly-line 948: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0064006C              ; V0 (108,100)
@@ -10932,7 +10932,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 949: 4 vértices ---
+    ; --- Poly-line 949: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0065006C              ; V0 (108,101)
@@ -10952,7 +10952,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 950: 3 vértices ---
+    ; --- Poly-line 950: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0067006C              ; V0 (108,103)
@@ -11218,7 +11218,7 @@ ProgramStart:
     li      t0, 0x0080009E
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 976: 3 vértices ---
+    ; --- Poly-line 976: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005F007C              ; V0 (124,95)
@@ -11234,7 +11234,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 977: 4 vértices ---
+    ; --- Poly-line 977: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x005F007A              ; V0 (122,95)
@@ -11254,7 +11254,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 978: 3 vértices ---
+    ; --- Poly-line 978: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00600079              ; V0 (121,96)
@@ -11270,7 +11270,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 979: 3 vértices ---
+    ; --- Poly-line 979: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00600078              ; V0 (120,96)
@@ -11286,7 +11286,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 980: 3 vértices ---
+    ; --- Poly-line 980: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00610076              ; V0 (118,97)
@@ -11342,7 +11342,7 @@ ProgramStart:
     li      t0, 0x0084007D
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 985: 3 vértices ---
+    ; --- Poly-line 985: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0063006F              ; V0 (111,99)
@@ -11468,7 +11468,7 @@ ProgramStart:
     li      t0, 0x0086008A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 997: 3 vértices ---
+    ; --- Poly-line 997: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0063008B              ; V0 (139,99)
@@ -11484,7 +11484,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 998: 3 vértices ---
+    ; --- Poly-line 998: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0063008A              ; V0 (138,99)
@@ -11500,7 +11500,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 999: 3 vértices ---
+    ; --- Poly-line 999: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00630088              ; V0 (136,99)
@@ -11516,7 +11516,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1000: 3 vértices ---
+    ; --- Poly-line 1000: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00630087              ; V0 (135,99)
@@ -11532,7 +11532,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1001: 4 vértices ---
+    ; --- Poly-line 1001: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0069009C              ; V0 (156,105)
@@ -11612,7 +11612,7 @@ ProgramStart:
     li      t0, 0x0088008B
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1008: 3 vértices ---
+    ; --- Poly-line 1008: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00660092              ; V0 (146,102)
@@ -11628,7 +11628,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1009: 3 vértices ---
+    ; --- Poly-line 1009: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00660090              ; V0 (144,102)
@@ -11674,7 +11674,7 @@ ProgramStart:
     li      t0, 0x00850096
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1013: 3 vértices ---
+    ; --- Poly-line 1013: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006800A0              ; V0 (160,104)
@@ -11690,7 +11690,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1014: 3 vértices ---
+    ; --- Poly-line 1014: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0068009F              ; V0 (159,104)
@@ -11706,7 +11706,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1015: 5 vértices ---
+    ; --- Poly-line 1015: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0067009E              ; V0 (158,103)
@@ -11820,7 +11820,7 @@ ProgramStart:
     li      t0, 0x00830095
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1025: 3 vértices ---
+    ; --- Poly-line 1025: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007E006E              ; V0 (110,126)
@@ -11836,7 +11836,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1026: 3 vértices ---
+    ; --- Poly-line 1026: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0080006E              ; V0 (110,128)
@@ -11852,7 +11852,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1027: 3 vértices ---
+    ; --- Poly-line 1027: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0081006E              ; V0 (110,129)
@@ -11868,7 +11868,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1028: 3 vértices ---
+    ; --- Poly-line 1028: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0084006D              ; V0 (109,132)
@@ -11904,7 +11904,7 @@ ProgramStart:
     li      t0, 0x00820094
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1031: 3 vértices ---
+    ; --- Poly-line 1031: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00820075              ; V0 (117,130)
@@ -11970,7 +11970,7 @@ ProgramStart:
     li      t0, 0x00820092
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1037: 3 vértices ---
+    ; --- Poly-line 1037: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00920075              ; V0 (117,146)
@@ -11986,7 +11986,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1038: 3 vértices ---
+    ; --- Poly-line 1038: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00930076              ; V0 (118,147)
@@ -12002,7 +12002,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1039: 3 vértices ---
+    ; --- Poly-line 1039: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00950076              ; V0 (118,149)
@@ -12208,7 +12208,7 @@ ProgramStart:
     li      t0, 0x009E0095
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1059: 3 vértices ---
+    ; --- Poly-line 1059: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00970084              ; V0 (132,151)
@@ -12314,7 +12314,7 @@ ProgramStart:
     li      t0, 0x00A3009A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1069: 4 vértices ---
+    ; --- Poly-line 1069: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800B6              ; V0 (182,168)
@@ -12334,7 +12334,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1070: 3 vértices ---
+    ; --- Poly-line 1070: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800B3              ; V0 (179,168)
@@ -12380,7 +12380,7 @@ ProgramStart:
     li      t0, 0x00BA00AF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1074: 3 vértices ---
+    ; --- Poly-line 1074: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800AD              ; V0 (173,168)
@@ -12396,7 +12396,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1075: 3 vértices ---
+    ; --- Poly-line 1075: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800AA              ; V0 (170,168)
@@ -12412,7 +12412,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1076: 4 vértices ---
+    ; --- Poly-line 1076: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800A9              ; V0 (169,168)
@@ -12442,7 +12442,7 @@ ProgramStart:
     li      t0, 0x00B700C2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1078: 15 vértices ---
+    ; --- Poly-line 1078: 15 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A900C1              ; V0 (193,169)
@@ -12536,7 +12536,7 @@ ProgramStart:
     li      t0, 0x00B900C5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1082: 3 vértices ---
+    ; --- Poly-line 1082: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AA00C2              ; V0 (194,170)
@@ -12562,7 +12562,7 @@ ProgramStart:
     li      t0, 0x00B900C2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1084: 3 vértices ---
+    ; --- Poly-line 1084: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AA00BF              ; V0 (191,170)
@@ -12578,7 +12578,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1085: 3 vértices ---
+    ; --- Poly-line 1085: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AA00BD              ; V0 (189,170)
@@ -12754,7 +12754,7 @@ ProgramStart:
     li      t0, 0x00BA00D0
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1102: 3 vértices ---
+    ; --- Poly-line 1102: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800CF              ; V0 (207,168)
@@ -12770,7 +12770,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1103: 3 vértices ---
+    ; --- Poly-line 1103: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A800CD              ; V0 (205,168)
@@ -12826,7 +12826,7 @@ ProgramStart:
     li      t0, 0x00BA00A7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1108: 3 vértices ---
+    ; --- Poly-line 1108: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AA009E              ; V0 (158,170)
@@ -12842,7 +12842,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1109: 3 vértices ---
+    ; --- Poly-line 1109: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AB009D              ; V0 (157,171)
@@ -12858,7 +12858,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1110: 3 vértices ---
+    ; --- Poly-line 1110: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A900A5              ; V0 (165,169)
@@ -12924,7 +12924,7 @@ ProgramStart:
     li      t0, 0x00BE00A1
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1116: 3 vértices ---
+    ; --- Poly-line 1116: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AD009A              ; V0 (154,173)
@@ -13020,7 +13020,7 @@ ProgramStart:
     li      t0, 0x00B800B8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1125: 3 vértices ---
+    ; --- Poly-line 1125: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A900B6              ; V0 (182,169)
@@ -13186,7 +13186,7 @@ ProgramStart:
     li      t0, 0x00B600D6
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1141: 4 vértices ---
+    ; --- Poly-line 1141: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C300A0              ; V0 (160,195)
@@ -13656,7 +13656,7 @@ ProgramStart:
     li      t0, 0x006600DF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1187: 5 vértices ---
+    ; --- Poly-line 1187: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007600E4              ; V0 (228,118)
@@ -13700,7 +13700,7 @@ ProgramStart:
     li      t0, 0x006500E4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1190: 4 vértices ---
+    ; --- Poly-line 1190: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007100E3              ; V0 (227,113)
@@ -13840,7 +13840,7 @@ ProgramStart:
     li      t0, 0x007B00EA
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1203: 4 vértices ---
+    ; --- Poly-line 1203: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300E1              ; V0 (225,99)
@@ -13860,7 +13860,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1204: 3 vértices ---
+    ; --- Poly-line 1204: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006400DF              ; V0 (223,100)
@@ -13876,7 +13876,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1205: 3 vértices ---
+    ; --- Poly-line 1205: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006400DE              ; V0 (222,100)
@@ -13892,7 +13892,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1206: 3 vértices ---
+    ; --- Poly-line 1206: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006500DC              ; V0 (220,101)
@@ -13908,7 +13908,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1207: 3 vértices ---
+    ; --- Poly-line 1207: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006500DB              ; V0 (219,101)
@@ -13954,7 +13954,7 @@ ProgramStart:
     li      t0, 0x007500F4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1211: 3 vértices ---
+    ; --- Poly-line 1211: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100F3              ; V0 (243,97)
@@ -13970,7 +13970,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1212: 3 vértices ---
+    ; --- Poly-line 1212: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100F2              ; V0 (242,97)
@@ -13986,7 +13986,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1213: 5 vértices ---
+    ; --- Poly-line 1213: 5 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100F0              ; V0 (240,97)
@@ -14010,7 +14010,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1214: 4 vértices ---
+    ; --- Poly-line 1214: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100EF              ; V0 (239,97)
@@ -14030,7 +14030,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1215: 4 vértices ---
+    ; --- Poly-line 1215: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100ED              ; V0 (237,97)
@@ -14050,7 +14050,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1216: 4 vértices ---
+    ; --- Poly-line 1216: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100EC              ; V0 (236,97)
@@ -14080,7 +14080,7 @@ ProgramStart:
     li      t0, 0x007500EA
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1218: 3 vértices ---
+    ; --- Poly-line 1218: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006100E9              ; V0 (233,97)
@@ -14106,7 +14106,7 @@ ProgramStart:
     li      t0, 0x007500E7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1220: 3 vértices ---
+    ; --- Poly-line 1220: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006500FB              ; V0 (251,101)
@@ -14212,7 +14212,7 @@ ProgramStart:
     li      t0, 0x007200E4
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1230: 3 vértices ---
+    ; --- Poly-line 1230: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006B0104              ; V0 (260,107)
@@ -14228,7 +14228,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1231: 3 vértices ---
+    ; --- Poly-line 1231: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006A0102              ; V0 (258,106)
@@ -14244,7 +14244,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1232: 3 vértices ---
+    ; --- Poly-line 1232: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006A0101              ; V0 (257,106)
@@ -14260,7 +14260,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1233: 3 vértices ---
+    ; --- Poly-line 1233: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x00690100              ; V0 (256,105)
@@ -14276,7 +14276,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1234: 3 vértices ---
+    ; --- Poly-line 1234: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006900FE              ; V0 (254,105)
@@ -14302,7 +14302,7 @@ ProgramStart:
     li      t0, 0x007B00F5
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1236: 3 vértices ---
+    ; --- Poly-line 1236: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006800FB              ; V0 (251,104)
@@ -14318,7 +14318,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1237: 3 vértices ---
+    ; --- Poly-line 1237: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006700F9              ; V0 (249,103)
@@ -14344,7 +14344,7 @@ ProgramStart:
     li      t0, 0x007800F0
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1239: 3 vértices ---
+    ; --- Poly-line 1239: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0070010E              ; V0 (270,112)
@@ -14380,7 +14380,7 @@ ProgramStart:
     li      t0, 0x007F00FD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1242: 3 vértices ---
+    ; --- Poly-line 1242: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x006A0106              ; V0 (262,106)
@@ -14446,7 +14446,7 @@ ProgramStart:
     li      t0, 0x008400FB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1248: 4 vértices ---
+    ; --- Poly-line 1248: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007B010C              ; V0 (268,123)
@@ -14466,7 +14466,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1249: 3 vértices ---
+    ; --- Poly-line 1249: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x0079010C              ; V0 (268,121)
@@ -14662,7 +14662,7 @@ ProgramStart:
     li      t0, 0x008000EE
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1268: 3 vértices ---
+    ; --- Poly-line 1268: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008F0101              ; V0 (257,143)
@@ -14678,7 +14678,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1269: 3 vértices ---
+    ; --- Poly-line 1269: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008E0102              ; V0 (258,142)
@@ -14704,7 +14704,7 @@ ProgramStart:
     li      t0, 0x007C00F2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1271: 4 vértices ---
+    ; --- Poly-line 1271: 4 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008C0104              ; V0 (260,140)
@@ -14754,7 +14754,7 @@ ProgramStart:
     li      t0, 0x008100E7
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1275: 3 vértices ---
+    ; --- Poly-line 1275: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009300EE              ; V0 (238,147)
@@ -14790,7 +14790,7 @@ ProgramStart:
     li      t0, 0x007F00EB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1278: 3 vértices ---
+    ; --- Poly-line 1278: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009100F3              ; V0 (243,145)
@@ -14836,7 +14836,7 @@ ProgramStart:
     li      t0, 0x007C00E1
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1282: 3 vértices ---
+    ; --- Poly-line 1282: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x009400EA              ; V0 (234,148)
@@ -14882,7 +14882,7 @@ ProgramStart:
     li      t0, 0x007B00E3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1286: 3 vértices ---
+    ; --- Poly-line 1286: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x008F00DF              ; V0 (223,143)
@@ -14938,7 +14938,7 @@ ProgramStart:
     li      t0, 0x007200E0
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1291: 3 vértices ---
+    ; --- Poly-line 1291: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007900D4              ; V0 (212,121)
@@ -14954,7 +14954,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1292: 3 vértices ---
+    ; --- Poly-line 1292: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007A00D5              ; V0 (213,122)
@@ -14970,7 +14970,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1293: 3 vértices ---
+    ; --- Poly-line 1293: 3 vï¿½rtices ---
     li      t0, 0x5AC08000
     sw      t0, 0x1810(t3)
     li      t0, 0x007B00D5              ; V0 (213,123)
@@ -15092,7 +15092,7 @@ ProgramStart:
     li      t0, 0x00700122
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1305: 3 vértices ---
+    ; --- Poly-line 1305: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00240119              ; V0 (281,36)
@@ -15104,7 +15104,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1306: 3 vértices ---
+    ; --- Poly-line 1306: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00240117              ; V0 (279,36)
@@ -15116,7 +15116,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1307: 3 vértices ---
+    ; --- Poly-line 1307: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00250116              ; V0 (278,37)
@@ -15128,7 +15128,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1308: 3 vértices ---
+    ; --- Poly-line 1308: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00250113              ; V0 (275,37)
@@ -15284,7 +15284,7 @@ ProgramStart:
     li      t0, 0x00F900FB
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1327: 3 vértices ---
+    ; --- Poly-line 1327: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00D9010C              ; V0 (268,217)
@@ -15344,7 +15344,7 @@ ProgramStart:
     li      t0, 0x00F100FA
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1334: 3 vértices ---
+    ; --- Poly-line 1334: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00F20090              ; V0 (144,242)
@@ -15356,7 +15356,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1335: 3 vértices ---
+    ; --- Poly-line 1335: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00F30090              ; V0 (144,243)
@@ -15488,7 +15488,7 @@ ProgramStart:
     li      t0, 0x00C60111
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1351: 3 vértices ---
+    ; --- Poly-line 1351: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00F400F5              ; V0 (245,244)
@@ -15524,7 +15524,7 @@ ProgramStart:
     li      t0, 0x00C90116
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1355: 4 vértices ---
+    ; --- Poly-line 1355: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00F500E6              ; V0 (230,245)
@@ -15674,7 +15674,7 @@ ProgramStart:
     li      t0, 0x00AF0126
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1373: 3 vértices ---
+    ; --- Poly-line 1373: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0030011C              ; V0 (284,48)
@@ -15702,7 +15702,7 @@ ProgramStart:
     li      t0, 0x005A010B
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1376: 4 vértices ---
+    ; --- Poly-line 1376: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x002E0118              ; V0 (280,46)
@@ -15724,7 +15724,7 @@ ProgramStart:
     li      t0, 0x00590108
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1378: 3 vértices ---
+    ; --- Poly-line 1378: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x002D0115              ; V0 (277,45)
@@ -15736,7 +15736,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1379: 3 vértices ---
+    ; --- Poly-line 1379: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x002D0113              ; V0 (275,45)
@@ -15756,7 +15756,7 @@ ProgramStart:
     li      t0, 0x00570104
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1381: 3 vértices ---
+    ; --- Poly-line 1381: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x002C0111              ; V0 (273,44)
@@ -15904,7 +15904,7 @@ ProgramStart:
     li      t0, 0x00B60111
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1399: 3 vértices ---
+    ; --- Poly-line 1399: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00740119              ; V0 (281,116)
@@ -15924,7 +15924,7 @@ ProgramStart:
     li      t0, 0x00B6010E
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1401: 3 vértices ---
+    ; --- Poly-line 1401: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00730113              ; V0 (275,115)
@@ -16016,7 +16016,7 @@ ProgramStart:
     li      t0, 0x00D70109
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1412: 3 vértices ---
+    ; --- Poly-line 1412: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BB010F              ; V0 (271,187)
@@ -16028,7 +16028,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1413: 3 vértices ---
+    ; --- Poly-line 1413: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BB010D              ; V0 (269,187)
@@ -16056,7 +16056,7 @@ ProgramStart:
     li      t0, 0x00D60103
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1416: 3 vértices ---
+    ; --- Poly-line 1416: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BA0109              ; V0 (265,186)
@@ -16068,7 +16068,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1417: 4 vértices ---
+    ; --- Poly-line 1417: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B90107              ; V0 (263,185)
@@ -16146,7 +16146,7 @@ ProgramStart:
     li      t0, 0x0018010B
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1426: 4 vértices ---
+    ; --- Poly-line 1426: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00250113              ; V0 (275,37)
@@ -16208,7 +16208,7 @@ ProgramStart:
     li      t0, 0x001000CE
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1433: 3 vértices ---
+    ; --- Poly-line 1433: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00150111              ; V0 (273,21)
@@ -16220,7 +16220,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1434: 3 vértices ---
+    ; --- Poly-line 1434: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00130111              ; V0 (273,19)
@@ -16416,7 +16416,7 @@ ProgramStart:
     li      t0, 0x00EA0083
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1458: 3 vértices ---
+    ; --- Poly-line 1458: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00EB0096              ; V0 (150,235)
@@ -16428,7 +16428,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1459: 3 vértices ---
+    ; --- Poly-line 1459: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00EA0096              ; V0 (150,234)
@@ -16448,7 +16448,7 @@ ProgramStart:
     li      t0, 0x00E60083
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1461: 3 vértices ---
+    ; --- Poly-line 1461: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00E70097              ; V0 (151,231)
@@ -16620,7 +16620,7 @@ ProgramStart:
     li      t0, 0x01080077
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1482: 3 vértices ---
+    ; --- Poly-line 1482: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C30075              ; V0 (117,195)
@@ -16632,7 +16632,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1483: 3 vértices ---
+    ; --- Poly-line 1483: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C40073              ; V0 (115,196)
@@ -16644,7 +16644,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1484: 3 vértices ---
+    ; --- Poly-line 1484: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C50071              ; V0 (113,197)
@@ -16656,7 +16656,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1485: 3 vértices ---
+    ; --- Poly-line 1485: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C6006F              ; V0 (111,198)
@@ -16668,7 +16668,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1486: 3 vértices ---
+    ; --- Poly-line 1486: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C6006E              ; V0 (110,198)
@@ -16680,7 +16680,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1487: 3 vértices ---
+    ; --- Poly-line 1487: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C7006C              ; V0 (108,199)
@@ -16692,7 +16692,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1488: 4 vértices ---
+    ; --- Poly-line 1488: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C8006B              ; V0 (107,200)
@@ -16706,7 +16706,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1489: 3 vértices ---
+    ; --- Poly-line 1489: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C8006A              ; V0 (106,200)
@@ -16718,7 +16718,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1490: 3 vértices ---
+    ; --- Poly-line 1490: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C90068              ; V0 (104,201)
@@ -16730,7 +16730,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1491: 4 vértices ---
+    ; --- Poly-line 1491: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005700D1              ; V0 (209,87)
@@ -16800,7 +16800,7 @@ ProgramStart:
     li      t0, 0x00600103
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1499: 3 vértices ---
+    ; --- Poly-line 1499: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006400D1              ; V0 (209,100)
@@ -16812,7 +16812,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1500: 5 vértices ---
+    ; --- Poly-line 1500: 5 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006000D0              ; V0 (208,96)
@@ -16828,7 +16828,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1501: 5 vértices ---
+    ; --- Poly-line 1501: 5 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005D00CE              ; V0 (206,93)
@@ -16844,7 +16844,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1502: 3 vértices ---
+    ; --- Poly-line 1502: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005900CC              ; V0 (204,89)
@@ -16856,7 +16856,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1503: 3 vértices ---
+    ; --- Poly-line 1503: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005800CB              ; V0 (203,88)
@@ -16932,7 +16932,7 @@ ProgramStart:
     li      t0, 0x005400D9
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1512: 3 vértices ---
+    ; --- Poly-line 1512: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005F00C9              ; V0 (201,95)
@@ -16944,7 +16944,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1513: 3 vértices ---
+    ; --- Poly-line 1513: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006000CA              ; V0 (202,96)
@@ -16956,7 +16956,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1514: 4 vértices ---
+    ; --- Poly-line 1514: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300CA              ; V0 (202,99)
@@ -16978,7 +16978,7 @@ ProgramStart:
     li      t0, 0x004F010E
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1516: 3 vértices ---
+    ; --- Poly-line 1516: 3 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005100DD              ; V0 (221,81)
@@ -17078,7 +17078,7 @@ ProgramStart:
     li      t0, 0x00610113
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1528: 4 vértices ---
+    ; --- Poly-line 1528: 4 vï¿½rtices ---
     li      t0, 0x4A000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005F00FC              ; V0 (252,95)
@@ -17236,7 +17236,7 @@ ProgramStart:
     li      t0, 0x00A20103
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1547: 3 vértices ---
+    ; --- Poly-line 1547: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00850116              ; V0 (278,133)
@@ -17248,7 +17248,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1548: 3 vértices ---
+    ; --- Poly-line 1548: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00840114              ; V0 (276,132)
@@ -17268,7 +17268,7 @@ ProgramStart:
     li      t0, 0x00A000FF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1550: 3 vértices ---
+    ; --- Poly-line 1550: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00810111              ; V0 (273,129)
@@ -17352,7 +17352,7 @@ ProgramStart:
     li      t0, 0x0096010C
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1560: 3 vértices ---
+    ; --- Poly-line 1560: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A200F8              ; V0 (248,162)
@@ -17484,7 +17484,7 @@ ProgramStart:
     li      t0, 0x00D00104
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1576: 4 vértices ---
+    ; --- Poly-line 1576: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x009F0104              ; V0 (260,159)
@@ -17498,7 +17498,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1577: 4 vértices ---
+    ; --- Poly-line 1577: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x009F0103              ; V0 (259,159)
@@ -17568,7 +17568,7 @@ ProgramStart:
     li      t0, 0x00BC00EF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1585: 3 vértices ---
+    ; --- Poly-line 1585: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C000C0              ; V0 (192,192)
@@ -17844,7 +17844,7 @@ ProgramStart:
     li      t0, 0x00D400FC
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1619: 3 vértices ---
+    ; --- Poly-line 1619: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x001D010C              ; V0 (268,29)
@@ -17872,7 +17872,7 @@ ProgramStart:
     li      t0, 0x0051010A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1622: 4 vértices ---
+    ; --- Poly-line 1622: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x001E0107              ; V0 (263,30)
@@ -17886,7 +17886,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1623: 3 vértices ---
+    ; --- Poly-line 1623: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x001E0104              ; V0 (260,30)
@@ -17898,7 +17898,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1624: 3 vértices ---
+    ; --- Poly-line 1624: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x001E0103              ; V0 (259,30)
@@ -17910,7 +17910,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1625: 3 vértices ---
+    ; --- Poly-line 1625: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x001E0101              ; V0 (257,30)
@@ -18194,7 +18194,7 @@ ProgramStart:
     li      t0, 0x00EA00D0
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1660: 3 vértices ---
+    ; --- Poly-line 1660: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C800E2              ; V0 (226,200)
@@ -18494,7 +18494,7 @@ ProgramStart:
     li      t0, 0x006D0118
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1697: 3 vértices ---
+    ; --- Poly-line 1697: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300E2              ; V0 (226,99)
@@ -18506,7 +18506,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1698: 3 vértices ---
+    ; --- Poly-line 1698: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006800E1              ; V0 (225,104)
@@ -18590,7 +18590,7 @@ ProgramStart:
     li      t0, 0x00440107
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1708: 3 vértices ---
+    ; --- Poly-line 1708: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00220076              ; V0 (118,34)
@@ -18602,7 +18602,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1709: 3 vértices ---
+    ; --- Poly-line 1709: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00220073              ; V0 (115,34)
@@ -18702,7 +18702,7 @@ ProgramStart:
     li      t0, 0x0007008E
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1721: 3 vértices ---
+    ; --- Poly-line 1721: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0024006B              ; V0 (107,36)
@@ -18714,7 +18714,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1722: 3 vértices ---
+    ; --- Poly-line 1722: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0027006C              ; V0 (108,39)
@@ -18854,7 +18854,7 @@ ProgramStart:
     li      t0, 0x00CB005F
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1739: 3 vértices ---
+    ; --- Poly-line 1739: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00210054              ; V0 (84,33)
@@ -18866,7 +18866,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1740: 3 vértices ---
+    ; --- Poly-line 1740: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00210052              ; V0 (82,33)
@@ -18878,7 +18878,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1741: 3 vértices ---
+    ; --- Poly-line 1741: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0021004F              ; V0 (79,33)
@@ -18890,7 +18890,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1742: 3 vértices ---
+    ; --- Poly-line 1742: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0021004D              ; V0 (77,33)
@@ -19022,7 +19022,7 @@ ProgramStart:
     li      t0, 0x00E50066
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1758: 3 vértices ---
+    ; --- Poly-line 1758: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0036005D              ; V0 (93,54)
@@ -19530,7 +19530,7 @@ ProgramStart:
     li      t0, 0x005A00AD
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1821: 3 vértices ---
+    ; --- Poly-line 1821: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00560081              ; V0 (129,86)
@@ -19542,7 +19542,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1822: 3 vértices ---
+    ; --- Poly-line 1822: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00580081              ; V0 (129,88)
@@ -19554,7 +19554,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1823: 4 vértices ---
+    ; --- Poly-line 1823: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00590081              ; V0 (129,89)
@@ -19712,7 +19712,7 @@ ProgramStart:
     li      t0, 0x00610078
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1842: 3 vértices ---
+    ; --- Poly-line 1842: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0057008D              ; V0 (141,87)
@@ -19724,7 +19724,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1843: 3 vértices ---
+    ; --- Poly-line 1843: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0055008C              ; V0 (140,85)
@@ -19736,7 +19736,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1844: 3 vértices ---
+    ; --- Poly-line 1844: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0054008C              ; V0 (140,84)
@@ -19748,7 +19748,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1845: 3 vértices ---
+    ; --- Poly-line 1845: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0053008B              ; V0 (139,83)
@@ -19760,7 +19760,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1846: 3 vértices ---
+    ; --- Poly-line 1846: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0051008A              ; V0 (138,81)
@@ -19860,7 +19860,7 @@ ProgramStart:
     li      t0, 0x006600A8
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1858: 3 vértices ---
+    ; --- Poly-line 1858: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x005F00A4              ; V0 (164,95)
@@ -19872,7 +19872,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1859: 3 vértices ---
+    ; --- Poly-line 1859: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006000A1              ; V0 (161,96)
@@ -19892,7 +19892,7 @@ ProgramStart:
     li      t0, 0x007F00B2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1861: 3 vértices ---
+    ; --- Poly-line 1861: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006C00B0              ; V0 (176,108)
@@ -19904,7 +19904,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1862: 3 vértices ---
+    ; --- Poly-line 1862: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006C00AF              ; V0 (175,108)
@@ -19916,7 +19916,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1863: 3 vértices ---
+    ; --- Poly-line 1863: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006C00AD              ; V0 (173,108)
@@ -19928,7 +19928,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1864: 3 vértices ---
+    ; --- Poly-line 1864: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006B00AC              ; V0 (172,107)
@@ -19940,7 +19940,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1865: 3 vértices ---
+    ; --- Poly-line 1865: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006B00AA              ; V0 (170,107)
@@ -19952,7 +19952,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1866: 3 vértices ---
+    ; --- Poly-line 1866: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006B00A9              ; V0 (169,107)
@@ -20052,7 +20052,7 @@ ProgramStart:
     li      t0, 0x006800A3
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1878: 4 vértices ---
+    ; --- Poly-line 1878: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x008200A7              ; V0 (167,130)
@@ -20106,7 +20106,7 @@ ProgramStart:
     li      t0, 0x006700AF
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1884: 3 vértices ---
+    ; --- Poly-line 1884: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006600A6              ; V0 (166,102)
@@ -20118,7 +20118,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1885: 3 vértices ---
+    ; --- Poly-line 1885: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006500A6              ; V0 (166,101)
@@ -20130,7 +20130,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1886: 3 vértices ---
+    ; --- Poly-line 1886: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x006300A6              ; V0 (166,99)
@@ -20238,7 +20238,7 @@ ProgramStart:
     li      t0, 0x009000B6
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1899: 3 vértices ---
+    ; --- Poly-line 1899: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x009000A1              ; V0 (161,144)
@@ -20346,7 +20346,7 @@ ProgramStart:
     li      t0, 0x00900099
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1912: 3 vértices ---
+    ; --- Poly-line 1912: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00C100B7              ; V0 (183,193)
@@ -20430,7 +20430,7 @@ ProgramStart:
     li      t0, 0x00D50083
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1922: 3 vértices ---
+    ; --- Poly-line 1922: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BC0099              ; V0 (153,188)
@@ -20442,7 +20442,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1923: 3 vértices ---
+    ; --- Poly-line 1923: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00BB0098              ; V0 (152,187)
@@ -20462,7 +20462,7 @@ ProgramStart:
     li      t0, 0x00D20080
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1925: 3 vértices ---
+    ; --- Poly-line 1925: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B90096              ; V0 (150,185)
@@ -20658,7 +20658,7 @@ ProgramStart:
     li      t0, 0x0095008A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1949: 3 vértices ---
+    ; --- Poly-line 1949: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x007F0073              ; V0 (115,127)
@@ -20670,7 +20670,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1950: 3 vértices ---
+    ; --- Poly-line 1950: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00800072              ; V0 (114,128)
@@ -20682,7 +20682,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1951: 3 vértices ---
+    ; --- Poly-line 1951: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00810071              ; V0 (113,129)
@@ -20694,7 +20694,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1952: 4 vértices ---
+    ; --- Poly-line 1952: 4 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00820070              ; V0 (112,130)
@@ -20708,7 +20708,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 1953: 3 vértices ---
+    ; --- Poly-line 1953: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x0083006F              ; V0 (111,131)
@@ -21240,7 +21240,7 @@ ProgramStart:
     li      t0, 0x002B0077
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2019: 3 vértices ---
+    ; --- Poly-line 2019: 3 vï¿½rtices ---
     li      t0, 0x48000000
     sw      t0, 0x1810(t3)
     li      t0, 0x00820077              ; V0 (119,130)
@@ -21404,7 +21404,7 @@ ProgramStart:
     li      t0, 0x005200B2
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2039: 3 vértices ---
+    ; --- Poly-line 2039: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D0086              ; V0 (134,77)
@@ -21448,7 +21448,7 @@ ProgramStart:
     li      t0, 0x005A00B0
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2044: 3 vértices ---
+    ; --- Poly-line 2044: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x004C00B2              ; V0 (178,76)
@@ -21460,7 +21460,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2045: 3 vértices ---
+    ; --- Poly-line 2045: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00AF              ; V0 (175,77)
@@ -21472,7 +21472,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2046: 3 vértices ---
+    ; --- Poly-line 2046: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x004D00AE              ; V0 (174,77)
@@ -21876,7 +21876,7 @@ ProgramStart:
     li      t0, 0x0071009A
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2096: 4 vértices ---
+    ; --- Poly-line 2096: 4 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00730080              ; V0 (128,115)
@@ -21890,7 +21890,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2097: 4 vértices ---
+    ; --- Poly-line 2097: 4 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00740080              ; V0 (128,116)
@@ -21904,7 +21904,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2098: 4 vértices ---
+    ; --- Poly-line 2098: 4 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00760080              ; V0 (128,118)
@@ -21918,7 +21918,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2099: 4 vértices ---
+    ; --- Poly-line 2099: 4 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00770080              ; V0 (128,119)
@@ -21932,7 +21932,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2100: 4 vértices ---
+    ; --- Poly-line 2100: 4 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00790080              ; V0 (128,121)
@@ -22146,7 +22146,7 @@ ProgramStart:
     li      t0, 0x006F00FA
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2126: 3 vértices ---
+    ; --- Poly-line 2126: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x007200D6              ; V0 (214,114)
@@ -22230,7 +22230,7 @@ ProgramStart:
     li      t0, 0x006E0100
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2136: 3 vértices ---
+    ; --- Poly-line 2136: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x006F00E1              ; V0 (225,111)
@@ -22402,7 +22402,7 @@ ProgramStart:
     li      t0, 0x00A400E1
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2157: 3 vértices ---
+    ; --- Poly-line 2157: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00A900A1              ; V0 (161,169)
@@ -22414,7 +22414,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2158: 3 vértices ---
+    ; --- Poly-line 2158: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AC00A2              ; V0 (162,172)
@@ -22426,7 +22426,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2159: 3 vértices ---
+    ; --- Poly-line 2159: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AE00A2              ; V0 (162,174)
@@ -22438,7 +22438,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2160: 3 vértices ---
+    ; --- Poly-line 2160: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00AF00A2              ; V0 (162,175)
@@ -22450,7 +22450,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2161: 3 vértices ---
+    ; --- Poly-line 2161: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B100A2              ; V0 (162,177)
@@ -22462,7 +22462,7 @@ ProgramStart:
     li      t0, 0x55555555              ; Termination code
     sw      t0, 0x1810(t3)
 
-    ; --- Poly-line 2162: 3 vértices ---
+    ; --- Poly-line 2162: 3 vï¿½rtices ---
     li      t0, 0x48FF8000
     sw      t0, 0x1810(t3)
     li      t0, 0x00B200A2              ; V0 (162,178)
