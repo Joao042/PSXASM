@@ -6,26 +6,48 @@
         xmlns:local="clr-namespace:amigo"
         xmlns:colorpicker="clr-namespace:ColorPicker;assembly=ColorPicker"
         mc:Ignorable="d"
-        
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="480" Width="640">
+
     <Grid>
-        <Viewbox Stretch="Uniform" Margin="30" Grid.Column="0">
-        <Canvas x:Name="canva" 
-                Background="Black" 
-                MouseLeftButtonDown="canva_mbe"  
-                MouseMove="canva_mm"
-                Width="320" Height="240"
-                />
+        <!-- Duas colunas: Canvas (*) e ColorPicker (Auto) -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Canvas à esquerda, com Viewbox para manter proporção -->
+        <Viewbox Grid.Column="0"
+                 Stretch="Uniform"
+                 Margin="20"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch">
+            <Canvas x:Name="canva"
+                    Background="Black"
+                    MouseLeftButtonDown="canva_mbe"
+                    MouseMove="canva_mm"
+                    Width="320" Height="240"/>
         </Viewbox>
 
-       
-            <colorpicker:StandardColorPicker 
-            x:Name="colorwheel"
-            Grid.Column="1"
-                HorizontalAlignment="Right"
+   
 
-            />
-        
+        <StackPanel Grid.Column="1" Margin="10">
+            <colorpicker:StandardColorPicker
+        x:Name="colorwheel"
+        SelectedColor="White"
+        SecondaryColor="Black"/>
+
+            <TextBlock Text="Camadas" Margin="0,10,0,5" FontWeight="Bold"/>
+
+            <ListBox x:Name="listaCamadas" Height="150"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                <Button Content="+" Width="30" Click="BtnNovaCamada_Click"/>
+                <Button Content="▲" Width="30" Margin="5,0,0,0" Click="BtnSubir_Click"/>
+                <Button Content="▼" Width="30" Margin="5,0,0,0" Click="BtnDescer_Click"/>
+                <Button Content="🗑" Width="30" Margin="5,0,0,0" Click="BtnRemover_Click"/>
+            </StackPanel>
+        </StackPanel>
 
     </Grid>
+    
 </Window>

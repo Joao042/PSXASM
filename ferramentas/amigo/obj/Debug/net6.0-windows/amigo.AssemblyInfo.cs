@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("amigo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e60b82eee5f6733aff791901851da2a5e97531fe")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+651fee09eedebd293251353cd1347cc3f260e23c")]
 [assembly: System.Reflection.AssemblyProductAttribute("amigo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("amigo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
