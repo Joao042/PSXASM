@@ -26,95 +26,7 @@
           "Children": [
             {
               "$type": "Document",
-<<<<<<< Updated upstream
               "DocumentIndex": 2,
-=======
-              "DocumentIndex": 1,
-              "Title": "SkewThumb.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\SkewThumb.cs",
-              "RelativeDocumentMoniker": "Controles\\SkewThumb.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\SkewThumb.cs",
-              "RelativeToolTip": "Controles\\SkewThumb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:31:30.222Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RotateThumb.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\RotateThumb.cs",
-              "RelativeDocumentMoniker": "Controles\\RotateThumb.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\RotateThumb.cs",
-              "RelativeToolTip": "Controles\\RotateThumb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:31:19.416Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MoveThumb.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\MoveThumb.cs",
-              "RelativeDocumentMoniker": "Controles\\MoveThumb.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\MoveThumb.cs",
-              "RelativeToolTip": "Controles\\MoveThumb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:30:29.876Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "DesignerItem.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\DesignerItem.cs",
-              "RelativeDocumentMoniker": "Controles\\DesignerItem.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\DesignerItem.cs",
-              "RelativeToolTip": "Controles\\DesignerItem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:30:03.223Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Persistencia.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Dtos\\Persistencia.cs",
-              "RelativeDocumentMoniker": "Dtos\\Persistencia.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Dtos\\Persistencia.cs",
-              "RelativeToolTip": "Dtos\\Persistencia.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:29:27.969Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Generic.xaml",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Themes\\Generic.xaml",
-              "RelativeDocumentMoniker": "Themes\\Generic.xaml",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Themes\\Generic.xaml",
-              "RelativeToolTip": "Themes\\Generic.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-10-02T16:25:50.569Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ResizeThumb.cs",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\ResizeThumb.cs",
-              "RelativeDocumentMoniker": "Controles\\ResizeThumb.cs",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\Controles\\ResizeThumb.cs",
-              "RelativeToolTip": "Controles\\ResizeThumb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-02T16:32:43.962Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
->>>>>>> Stashed changes
               "Title": "amigo.csproj",
               "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\amigo.csproj",
               "RelativeDocumentMoniker": "amigo.csproj",
@@ -123,7 +35,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-09-28T14:35:56.689Z"
-<<<<<<< Updated upstream
             },
             {
               "$type": "Document",
@@ -136,8 +47,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-09-28T12:46:09.541Z",
               "EditorCaption": ""
-=======
->>>>>>> Stashed changes
             },
             {
               "$type": "Document",
@@ -149,23 +58,8 @@
               "RelativeToolTip": "MainWindow.xaml.cs",
               "ViewState": "AgIAAGsAAAAAAAAAAAAIwIEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-<<<<<<< Updated upstream
               "WhenOpened": "2026-09-28T12:46:04.222Z",
               "EditorCaption": ""
-=======
-              "WhenOpened": "2026-09-28T12:46:04.222Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "MainWindow.xaml",
-              "ToolTip": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\MainWindow.xaml",
-              "RelativeToolTip": "MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-09-28T12:46:09.541Z"
->>>>>>> Stashed changes
             }
           ]
         }

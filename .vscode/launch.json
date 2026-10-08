@@ -1,7 +1,6 @@
 {
     "version": "0.2.0",
     "configurations": [
-
         {
             "name": "Executar no no$psx",
             "type": "cppdbg",
@@ -14,14 +13,6 @@
             "preLaunchTask": "montar-psx",
             "externalConsole": true,
             "stopAtEntry": false
-        },
-        {
-            "name": "Executar no pcsx-redux",
-            "type": "node-terminal",
-            "request": "launch",
-            "command": "${workspaceFolder}/pcsx-redux/pcsx-redux.exe -exe ${workspaceFolder}/RelPSX/${fileBasenameNoExtension}.exe -run",
-            "cwd": "${workspaceFolder}",
-            "preLaunchTask": "montar-psx"
         }
     ]
 }
