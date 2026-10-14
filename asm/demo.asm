@@ -71,6 +71,7 @@ Pulso     equ 0x118
 
 
 
+
 ;;desenha o fundo
     lui t3, 0x1F80
     li t0, 0x02FF0CA0 ; Retangulo roxo
@@ -287,6 +288,7 @@ SegundoClique:
     jr ra
     nop
 
+    
     .align 2048
 ProgramEnd:
     .close
