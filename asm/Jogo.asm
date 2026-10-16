@@ -57,7 +57,9 @@ MainLoop:
     jal     WaitVBlank
     nop
 
-    li      t0, 0x02000000              ; Fill Rectangle, preto (limpa a tela)
+
+
+    li      t0, 0x02FFFFFF              ; Fill Rectangle, preto (limpa a tela)
     sw      t0, 0x1810(t3)
     li      t0, 0x00000000
     sw      t0, 0x1810(t3)

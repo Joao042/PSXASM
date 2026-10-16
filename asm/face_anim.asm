@@ -4,7 +4,7 @@
 ; ==========================================================
 
 .psx
-.create "\RelPSX\FaceAnim.exe", 0x80010000-0x800
+.create "RelPSX\face_anim.exe", 0x80010000-0x800
 
 .org 0x80010000-0x800
 

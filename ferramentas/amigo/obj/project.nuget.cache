@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "KHQbXXq/7g4=",
+  "dgSpecHash": "gRB4FGACUFU=",
   "success": true,
-  "projectFilePath": "D:\\Codes\\PSXASM\\ferramentas\\amigo\\amigo.csproj",
+  "projectFilePath": "C:\\codigos\\psxGIT\\PSXASM\\ferramentas\\amigo\\amigo.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.xaml.behaviors.wpf\\1.1.31\\microsoft.xaml.behaviors.wpf.1.1.31.nupkg.sha512",
     "C:\\Users\\jpoli\\.nuget\\packages\\pixieditor.colorpicker\\3.4.2.3\\pixieditor.colorpicker.3.4.2.3.nupkg.sha512",
     "C:\\Users\\jpoli\\.nuget\\packages\\pixieditor.colorpicker.models\\1.0.11\\pixieditor.colorpicker.models.1.0.11.nupkg.sha512",
-    "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\6.0.36\\microsoft.windowsdesktop.app.ref.6.0.36.nupkg.sha512",
     "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.netcore.app.ref\\6.0.36\\microsoft.netcore.app.ref.6.0.36.nupkg.sha512",
+    "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\6.0.36\\microsoft.windowsdesktop.app.ref.6.0.36.nupkg.sha512",
     "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\6.0.36\\microsoft.aspnetcore.app.ref.6.0.36.nupkg.sha512",
     "C:\\Users\\jpoli\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\6.0.36\\microsoft.netcore.app.host.win-x64.6.0.36.nupkg.sha512"
   ],

@@ -26,6 +26,29 @@ public partial class MainWindow : Window
     private PointCollection? _pontos;
     private Line? _linhaPreview;
     
+
+    public class C_poligono
+    {
+        public PointCollection Pontos { get; }
+        public Color Cor { get; set; }
+        public Polygon PolyPos { get; }
+
+        public C_poligono(Color cor)//constructor
+        {
+            Cor = cor;
+            Pontos = new PointCollection();
+            PolyPos = new Polygon
+            {
+                Stroke = Brushes.White,
+                StrokeThickness = 0.1;
+                Fill = new SolidColorBrush(Color.)
+                Points = Pontos
+            }
+        }
+    }
+
+   
+    
     private void canva_mbe(object objeto, MouseButtonEventArgs m)
     {
        
@@ -37,8 +60,8 @@ public partial class MainWindow : Window
             _poligono = new Polygon
             {
                 Stroke = Brushes.White,
-                StrokeThickness = 0.1,
-                Fill = new SolidColorBrush(Color.FromRgb(255, 255, 255)),
+                StrokeThickness = 0,5,
+                Fill = new SolidColorBrush(colorwheel.SelectedColor),
                 Points = _pontos
             };
             canva.Children.Add(_poligono); 
@@ -102,4 +125,15 @@ public partial class MainWindow : Window
 
     }
 }
+
+
+
+private void points2asm(PointCollection points, StringBuilder sb)
+    {
+        foreach (var point in points)
+        {
+            sb.AppendLine($"    .word {point.X}, {point.Y}");
+        }
+
+    })
 

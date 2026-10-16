@@ -22,8 +22,7 @@
             <colorpicker:StandardColorPicker 
             x:Name="colorwheel"
             Grid.Column="1"
-                HorizontalAlignment="Right"
-
+            HorizontalAlignment="Right"
             />
         
 
