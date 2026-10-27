@@ -124,7 +124,7 @@ DmaSend:
 ; Dados da lista, no endereço fixo que o exportador usou
 ; ============================================================
     .org 0x800A0000
-.include "asm/testevetoro.asm"
+.include "asm\testevetoro.asm"
     .dw 0x00FFFFFF              ; terminador em 0x800A0050 (0 words, fim)
 
     .align 2048
