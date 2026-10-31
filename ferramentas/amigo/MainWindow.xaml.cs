@@ -11,114 +11,110 @@ using System.Windows.Shapes;
 
 namespace amigo;
 
-public class Poligono
-{
-    public Polygon poligono { get; }
-    public Color Cor { get; }
-    public Poligono(Color cor)
-    {
-        Cor = cor;
-        poligono = new Polygon
-        {
-            Fill = new SolidColorBrush(cor),
-            Points = new PointCollection()
-        };
-
-    }
-
-    public void addPonto(Point ponto)
-    {
-        poligono.Points.Add(ponto);
-    }
-
-    public PointCollection getPoints()
-    {
-        return poligono.Points;
-    }
-    public Color getColor()
-    {
-        return Cor;
-    }
-}
-
+/// <summary>
+/// Interaction logic for MainWindow.xaml
+/// </summary>
 public partial class MainWindow : Window
 {
-    private readonly List<Poligono> _poligonos = new();
-    private Poligono? _poligono;
-    private Polyline? _linhaPreview;
-    
-
-
-
     public MainWindow()
     {
         InitializeComponent();
     }
 
+
+    private Polygon? _poligono;
+    private PointCollection? _pontos;
+    private Line? _linhaPreview;
     
 
+    public class C_poligono
+    {
+        public PointCollection Pontos { get; }
+        public Color Cor { get; set; }
+        public Polygon PolyPos { get; }
 
+        public C_poligono(Color cor)//constructor
+        {
+            Cor = cor;
+            Pontos = new PointCollection();
+            PolyPos = new Polygon
+            {
+                Stroke = Brushes.White,
+                StrokeThickness = 0.1;
+                Fill = new SolidColorBrush(Color.)
+                Points = Pontos
+            }
+        }
+    }
 
-
+   
     
     private void canva_mbe(object objeto, MouseButtonEventArgs m)
     {
        
         var ponto = m.GetPosition(canva);
-        Color cor = colorwheel.SelectedColor;
         
         if(_poligono == null)
         {
-            _poligono = new Poligono(cor);
-            canva.Children.Add(_poligono.poligono);
+            _pontos = new PointCollection();
+            _poligono = new Polygon
+            {
+                Stroke = Brushes.White,
+                StrokeThickness = 0,5,
+                Fill = new SolidColorBrush(colorwheel.SelectedColor),
+                Points = _pontos
+            };
+            canva.Children.Add(_poligono); 
         }
-        _poligono.addPonto(ponto);
-        if(_poligono.getPoints().Count == 3)
+        _pontos!.Add(ponto);
+        if(_linhaPreview != null)
+        {
+            _linhaPreview.X1 = ponto.X;
+            _linhaPreview.Y1 = ponto.Y;
+        }
+       
+        if (_pontos.Count == 3)
         {
             ApagarPrev();
-            _poligonos.Add(_poligono);
             _poligono = null;
+            _pontos = null;
         }
 
     }
 
-    private Boolean ExistePoligono(Poligono? polygon)
+    private Boolean ExistePoligono(Polygon? polygon, PointCollection? points)
     {
-        if (polygon == null || polygon.getPoints() == null|| polygon.getPoints().Count == 0) return false;
+        if (polygon == null || points == null|| points.Count == 0) return false;
         return true;
     }
 
-    private void AtualizarPrev(Point pontoMouse)
-    {
 
-        if (_linhaPreview == null)
-        {
-            _linhaPreview = new Polyline
-            {
-                Stroke = Brushes.White,
-                StrokeThickness = 0.3,
-                StrokeDashArray = new DoubleCollection { 2, 1 }
-            };
-            canva.Children.Add(_linhaPreview);
-        }
-        var preview = new PointCollection();
-        foreach (var p in _poligono!.getPoints())
-            preview.Add(p);
-        preview.Add(pontoMouse);
-        _linhaPreview.Points = preview;
-
-    }
 
     private void canva_mm(object objeto, MouseEventArgs m)
     {
-        if (!ExistePoligono(_poligono))
+        if (!(ExistePoligono(_poligono, _pontos)))
         {
             ApagarPrev();
             return;
         }
 
         var pontoMouse = m.GetPosition(canva);
-        AtualizarPrev(pontoMouse);
+        var pontoPoly = _pontos[^1]; //nunca é nula, é verificado pelo ExistePoligono
+        if(_linhaPreview == null)
+        {
+            _linhaPreview = new Line
+            {
+                Stroke = Brushes.White,
+                StrokeThickness = 0.5,
+                StrokeDashArray = new DoubleCollection { 2, 1 }
+            };
+            canva.Children.Add(_linhaPreview);
+        }
+        _linhaPreview.X2 = pontoMouse.X;
+        _linhaPreview.Y2 = pontoMouse.Y;
+        _linhaPreview.X1 = pontoPoly.X;
+        _linhaPreview.Y1 = pontoPoly.Y;
+
 
     }
 
@@ -129,4 +125,15 @@ public partial class MainWindow : Window
 
     }
 }
+
+
+
+private void points2asm(PointCollection points, StringBuilder sb)
+    {
+        foreach (var point in points)
+        {
+            sb.AppendLine($"    .word {point.X}, {point.Y}");
+        }
+
+    })
 
