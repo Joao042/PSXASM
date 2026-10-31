@@ -5,8 +5,23 @@
             "name": "Executar no no$psx",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/emu/NO$PSX.exe",
+            "program": "${workspaceFolder}/emu/no$psx/NO$PSX.exe",
             "args": [
+                "${workspaceFolder}/RelPSX/${fileBasenameNoExtension}.exe"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "montar-psx",
+            "externalConsole": true,
+            "stopAtEntry": false
+        },
+        {
+            "name": "Executar no psx-redux",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/emu/pcsx-redux/pcsx-redux.exe",
+            "args": [
+                "-run",
+                "-exe",
                 "${workspaceFolder}/RelPSX/${fileBasenameNoExtension}.exe"
             ],
             "cwd": "${workspaceFolder}",

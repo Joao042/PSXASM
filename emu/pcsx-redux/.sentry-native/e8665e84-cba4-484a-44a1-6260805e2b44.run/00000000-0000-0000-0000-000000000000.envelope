@@ -1,3 +1,0 @@
-{"dsn":"https://6c203a041de14d57a454889f50151f0f@o502319.ingest.sentry.io/4504971395858432"}
-{"type":"session","length":235}
-{"init":true,"sid":"d0007ede-75b8-4ac0-222c-5b818b0422b8","status":"exited","errors":0,"started":"2026-10-27T17:33:47.345Z","duration":76.26000000000001,"attrs":{"release":"pcsx-redux@26356.20261001.29.x64","environment":"production"}}
