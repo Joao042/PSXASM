@@ -1,8 +1,8 @@
 {
   "configureme": true,
   "enabled": true,
-  "hardPix": 2.128000020980835,
-  "hardScan": 3.802000045776367,
+  "hardPix": 1.5,
+  "hardScan": 4.5,
   "scanlines": true,
   "useSrgb": false
 }

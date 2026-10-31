@@ -1,5 +1,5 @@
 .psx
-.create "RelPSX\vectormain.exe", 0x80010000-0x800 ;0x800 byte header
+.create "RelPSX\vetoro.exe", 0x80010000-0x800 ;0x800 byte header
 
     .org 0x80010000-0x800 ;EXE Header
 
