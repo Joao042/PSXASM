@@ -45,8 +45,8 @@ li s1, UserRam
     li      t0, 0xE1000000                  ; draw mode padrão
     sw      t0, 0x1810(s0)
 
-    
-
+    ;;;;;;;;;;;;;;;;arrumar controle
+ 
 ;;variaveis
 li t0, 1
 sw t0, Back(s1)
@@ -68,6 +68,8 @@ sw t0, Back(s1)
 
 main:
 jal read
+nop
+jal draw
 nop
 
 
@@ -94,7 +96,9 @@ nop
 
 draw:
 
-    
+    li t0, 1
+    lw a0, Back(s1)
+    beq t0, a0, desvia
     lui t3, 0x1F80
     li t0, 0x03000000
     sw t0, 0x1814(t3)
@@ -104,6 +108,7 @@ draw:
     sw t0, 0x1810(t3)
     li t0, 0x00F00140
     sw t0, 0x1810(t3)
+    desvia:
     
 
 
