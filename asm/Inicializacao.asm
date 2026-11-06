@@ -2,15 +2,11 @@
 ;; Inicialização de Variáveis, Controles e VBlank
 ;; ============================================================
 
-;; Posição inicial do cursor e variáveis
+;; Posição inicial do cursor e buffer
     li      t0, 160
     sw      t0, CursorX(s1)
     li      t0, 120
     sw      t0, CursorY(s1)
-    sw      zero, Cliques(s1)
-    sw      zero, LineCnt(s1)
-    li      t0, 4                           ; 4 = botão L1 solto (bit 2 em 1)
-    sw      t0, Prev(s1)
     li      t0, 1                           ; primeiro quadro desenha no buffer 1
     sw      t0, Back(s1)
 

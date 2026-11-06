@@ -23,16 +23,9 @@
 ; Offsets em UserRam
 CursorX   equ 0x104
 CursorY   equ 0x108
-V1X       equ 0x10C
-V1Y       equ 0x110
-Cliques   equ 0x114
-Prev      equ 0x118
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
-LineCnt   equ 0x120
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
-Lines     equ 0x400             ; 8 bytes por linha (v1, v2 empacotados)
-MAXLINES  equ 256
 SPEED     equ 2
 
 .include "asm\Macros.asm"
@@ -111,7 +104,7 @@ draw:
     DrawArea                    ; Configura E3, E4 e offset E5 para s3
     ClearBackBuffer             ; Limpa o back buffer com a cor de fundo
 
-    .include "asm\HUD.asm"      ; Desenha elementos (linhas, marcador, cursor)
+    .include "asm\HUD.asm"      ; Desenha o cursor
 
     WaitGPUIdle                 ; Garante que o desenho terminou antes do VBlank/flip
     jr      ra
