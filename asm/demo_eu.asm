@@ -26,7 +26,7 @@ Back equ 0x110
 
 
 ProgramStart:
-lui s0, 0x1F80
+lui s0, 0x1F80  ; registrador base GP
 li sp,  0x801FFF00
 li s1, UserRam
 ; ------------------------------------------------------------
@@ -50,6 +50,7 @@ li s1, UserRam
 ;;variaveis
 li t0, 1
 sw t0, Back(s1)
+li s3, 0    ; y = 0 
 
 
 ;;inicia controle
@@ -65,6 +66,7 @@ sw t0, Back(s1)
     jalr t0
     nop
 
+.include "asm\Macros.asm"
 
 main:
 jal read
@@ -83,34 +85,31 @@ read:
     andi t0, a3, 0b00100000 ;; verifica se direita não está pressionado
     bnez t0, Ndireita
     nop
-    lw a0, Back(s1)
-    nop
-    xori a0, a0, 1
-    sw a0, Back(s1)
+
     Ndireita:
-    jal draw
-    nop
 
 jr ra
 nop
 
 draw:
+    lw t0, Back(s1)
+    nop
+    bnez t0, B1
+    nop
+    j B0
+    nop
+    B1:
+    li s3, 240
+    B0:
+    WaitGPU
+    DrawArea
+    WaitVBlanck
 
-    li t0, 1
-    lw a0, Back(s1)
-    beq t0, a0, desvia
-    lui t3, 0x1F80
-    li t0, 0x03000000
-    sw t0, 0x1814(t3)
-    li t0, 0x02FF0CA0 ; Retangulo roxo
-    sw t0, 0x1810(t3)
-    li t0, 0x00000000
-    sw t0, 0x1810(t3)
-    li t0, 0x00F00140
-    sw t0, 0x1810(t3)
-    desvia:
     
 
+
+
+    
 
 jr ra
 nop
