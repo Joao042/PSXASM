@@ -20,7 +20,6 @@
 
 .definelabel UserRam, 0x80020000
 
-P1   equ UserRam+0x200
 Back equ 0x110
 
 
@@ -52,21 +51,10 @@ li t0, 1
 sw t0, Back(s1)
 li s3, 0    ; y = 0 
 
-
-;;inicia controle
-    li t0, 0xB0
-    li t1, 0x12 ; initpad
-    la a0, P1
-    li a1, 0x22 
-    jalr t0
-    nop
-;;ativa controle   
-    li t0, 0XB0
-    li t1, 0x13 ;;startpad
-    jalr t0
-    nop
-
+.include "asm\Inicializacao.asm"
 .include "asm\Macros.asm"
+
+
 
 main:
 jal read
@@ -82,11 +70,7 @@ j main
 nop
 
 read:
-    andi t0, a3, 0b00100000 ;; verifica se direita não está pressionado
-    bnez t0, Ndireita
-    nop
-
-    Ndireita:
+    .include "asm\ControlSet.asm"
 
 jr ra
 nop
@@ -105,11 +89,7 @@ draw:
     DrawArea
     WaitVBlanck
 
-    
-
-
-
-    
+    .include "asm\HUD.asm"
 
 jr ra
 nop

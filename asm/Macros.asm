@@ -1,6 +1,6 @@
 ;;macros
     .macro WaitGPU
-        @@m
+        @@m:
             lw t0, 0x1814(s0)
             nop
             lui t1, 0x1400
