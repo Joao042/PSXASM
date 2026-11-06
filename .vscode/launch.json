@@ -12,7 +12,9 @@
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "montar-psx",
             "externalConsole": true,
-            "stopAtEntry": false
+            "stopAtEntry": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe"
         },
         {
             "name": "Executar no psx-redux",
@@ -27,7 +29,9 @@
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "montar-psx",
             "externalConsole": true,
-            "stopAtEntry": false
+            "stopAtEntry": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe"
         }
     ]
 }
