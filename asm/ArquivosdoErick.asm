@@ -767,6 +767,9 @@ Scene_3_DMA:
     .dw 0x00A900C8
     .dw 0x009B00C5
 
+Scene_4_DMA:
+.include "asm\Cena_deserto.asm"
+
 ; ============================================================
 ; PlayStation 1 Timeline & Scene Sequence Descriptor Table
 ; Each entry is 16 bytes (4 words) for fast shift-index lookup
@@ -935,8 +938,8 @@ PlaySequenceFrame:
     sw      t0, 0x1810(t3)
 
     move    a0, s0
-    jal     DmaSend
-    nop
+    DmaSend
+    
 
     ; Check Fade-to-Black Transition
     la      t0, Seq_CurrentStep
