@@ -4,8 +4,8 @@
 ;; ============================================================
 
     lbu     t0, PadBuf1+2(s1)               ; direcionais (ativo em nível baixo 0)
-    lw      a0, CursorX(s1)
-    lw      a1, CursorY(s1)
+    lw      a0, Cursor(s1)
+    lw      a1, Cursor+4(s1)
     nop
 
     ; ---- Direita ----
@@ -54,5 +54,5 @@
     li      a1, 239
 @@oky2:
 
-    sw      a0, CursorX(s1)
-    sw      a1, CursorY(s1)
+    sw      a0, Cursor(s1)
+    sw      a1, Cursor+4(s1)

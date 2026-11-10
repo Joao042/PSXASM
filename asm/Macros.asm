@@ -50,7 +50,7 @@
     WaitVBlank                      ; só use no main: o jalr da BIOS destrói o ra
 
     sll     t1, s3, 10              ; Y do buffer no campo de bits 10-18
-    ori    t1, 0x0500              ; byte de comando 05h
+    ori     t1, 0x0500              ; byte de comando 05h
     sw      t1, 0x1814(s0)          ; GP1(05h): exibe o buffer recém-desenhado
 
     li      t1, 0x03000000          ; GP1(03h): display on
@@ -92,19 +92,20 @@
     nop
 .endmacro
 
-.macro Draw
-
-
+.macro SelectBuffer
     lw      t0, Back(s1)
     nop
     move    s3, zero
-    beqz    t0, @@b0
+    beqz    t0, By ;; branch -> y = 0, Nbranch -> y = 240
     nop
     li      s3, 240
-@@b0:
+    By:
     WaitGPUIdle                 ; antes de E3..E5
     DrawArea
+.endmacro
 
+.macro Draw
+    SelectBuffer
     jal     UpdateSequence
     nop
     move    a0, v0
@@ -114,4 +115,26 @@
     WaitGPUIdle                 ; quadro completo antes da troca
 
 .endmacro
+
+.macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
+    lw      t0, P(s1)               ; Px
+    lw      t1, P+4(s1)             ; Py
+    lw      t2, C(s1)               ; Ax
+    lw      t3, C+4(s1)             ; Ay
+    lw      t4, C+8(s1)             ; Bx
+    lw      t5, C+12(s1)            ; By
+
+    slt     t6, t0, t2              ; 1 se Px < Ax (fora)
+    slt     t7, t1, t3              ; 1 se Py < Ay (fora)
+    or      t6, t6, t7              ; 1 se fora por cima ou pela esquerda
+    sltiu   t6, t6, 1               ; inverte: 1 se Px>=Ax e Py>=Ay
+
+    slt     t7, t0, t4              ; 1 se Px < Bx
+    slt     t8, t1, t5              ; 1 se Py < By
+    and     t7, t7, t8              ; 1 se Px<Bx e Py<By
+
+    and     t2, t6, t7              ; t2 = resultado
+  
+.endmacro
+
 

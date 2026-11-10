@@ -4,8 +4,8 @@
 ;; ============================================================
 
     ; ---- Cursor: triângulo branco (0,0), (0,8), (6,4) relativo à posição ----
-    lw      a0, CursorX(s1)
-    lw      a1, CursorY(s1)
+    lw      a0, Cursor(s1)
+    lw      a1, Cursor+4(s1)
     nop
     WaitGPUIdle
     li      t1, 0x20FFFFFF                  ; Triângulo mono opaco branco

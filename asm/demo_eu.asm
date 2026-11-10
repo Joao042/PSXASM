@@ -20,9 +20,10 @@
 .definelabel UserRam, 0x80020000
 
 ; Offsets em UserRam
-CursorX   equ 0x104
-CursorY   equ 0x108
+Cursor   equ 0x104
+;CursorY   equ 0x108 = Cursor + 4 (s1) 
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
+Caixa     equ 0x120
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 SPEED     equ 1
@@ -72,6 +73,12 @@ main:
 ; ============================================================
 read:
     .include "asm\ControlSet.asm"
+    isDentro_PontoCaixa Cursor, Caixa
+    beq t2, zero, fora
+    li t1, 0
+    sw t1, Cursor(s1)
+    fora:
+    
     jr      ra
     nop
 
