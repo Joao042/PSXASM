@@ -59,8 +59,8 @@ ProgramStart:
 ; ============================================================
 main:
 
-    Read
-    Draw
+    .include "asm\Read.asm"
+    .include "asm\Draw.asm"
     Troca
 
     j       main

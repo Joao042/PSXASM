@@ -104,17 +104,6 @@
     DrawArea
 .endmacro
 
-.macro Draw
-    SelectBuffer
-    jal     UpdateSequence
-    nop
-    move    a0, v0
-    DmaSend
-
-    .include "asm\HUD.asm"
-    WaitGPUIdle                 ; quadro completo antes da troca
-
-.endmacro
 
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
     lw      t0, P(s1)               ; Px
@@ -137,11 +126,3 @@
   
 .endmacro
 
-.macro Read
-    .include "asm\ControlSet.asm"
-    isDentro_PontoCaixa Cursor, Caixa
-    beq t2, zero, fora
-    li t1, 0
-    sw t1, Cursor(s1)
-    fora:
-.endmacro
