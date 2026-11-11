@@ -68,8 +68,15 @@ main:
 
 
 
+;.org 0x800A0000
+;.include "asm\ArquivosdoErick.asm"
 .org 0x800A0000
-.include "asm\ArquivosdoErick.asm"
+
+;.include "asm\ArquivosdoErick.asm"
+.include "asm\Cena_deserto.asm"
+.org 0x800C0000
+.include "asm\cabecudo.asm"
+
 
     .align 2048
 ProgramEnd:

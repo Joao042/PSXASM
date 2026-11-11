@@ -126,3 +126,7 @@
   
 .endmacro
 
+.macro TrocaPara, cena
+    
+.endmacro
+
