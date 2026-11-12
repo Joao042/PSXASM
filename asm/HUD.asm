@@ -3,12 +3,12 @@
 ;; O offset E5 já está configurado em (0, s3)
 ;; ============================================================
 
-    ; ---- Cursor: triângulo branco (0,0), (0,8), (6,4) relativo à posição ----
+    ; ---- Cursor: triângulo vermelho (0,0), (0,8), (6,4) relativo à posição ----
     lw      a0, Cursor(s1)
     lw      a1, Cursor+4(s1)
     nop
     WaitGPUIdle
-    li      t1, 0x20FFFFFF                  ; Triângulo mono opaco branco
+    li      t1, 0x200000FF                 ; Triângulo mono opaco vermelho
     sw      t1, 0x1810(s0)
     andi    t2, a0, 0x7FF                   ; V1 = (x, y)
     andi    t3, a1, 0x7FF
