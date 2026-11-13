@@ -793,37 +793,39 @@ Sequence_Table:
     .dw Scene_0_DMA              ; +0x00: DMA2 Linked-List Address
     .dw 0x02000000          ; +0x04: GP0(0x02) Clear Color
     .dh 180                  ; +0x08: Duration in VBlanks
-    .db 0x01                ; +0x0A: Trigger Flags
+    .db 0x02                ; +0x0A: Trigger Flags
     .db 0x01                ; +0x0B: Transition (0=Cut, 1=Fade)
-    .dh 15                  ; +0x0C: Fade Frames
+    .dh 60               ; +0x0C: Fade Frames
     .dh 0x4000              ; +0x0E: Pad Button Mask
 
     ; --- Step 1: Artboard 2 ---
     .dw Scene_1_DMA              ; +0x00: DMA2 Linked-List Address
     .dw 0x02000000          ; +0x04: GP0(0x02) Clear Color
-    .dh 120                  ; +0x08: Duration in VBlanks
-    .db 0x01                ; +0x0A: Trigger Flags
-    .db 0x00                ; +0x0B: Transition (0=Cut, 1=Fade)
-    .dh 0                  ; +0x0C: Fade Frames
-    .dh 0x4000              ; +0x0E: Pad Button Mask
-
-    ; --- Step 2: Artboard 3 ---
-    .dw Scene_2_DMA              ; +0x00: DMA2 Linked-List Address
-    .dw 0x02000000          ; +0x04: GP0(0x02) Clear Color
-    .dh 120                  ; +0x08: Duration in VBlanks
-    .db 0x01                ; +0x0A: Trigger Flags
-    .db 0x00                ; +0x0B: Transition (0=Cut, 1=Fade)
-    .dh 0                  ; +0x0C: Fade Frames
+    .dh 180                  ; +0x08: Duration in VBlanks
+    .db 0x02                ; +0x0A: Trigger Flags
+    .db 0x01                ; +0x0B: Transition (0=Cut, 1=Fade)
+    .dh 60                  ; +0x0C: Fade Frames
     .dh 0x4000              ; +0x0E: Pad Button Mask
 
     ; --- Step 3: Artboard 4 ---
     .dw Scene_3_DMA              ; +0x00: DMA2 Linked-List Address
     .dw 0x02000000          ; +0x04: GP0(0x02) Clear Color
-    .dh 120                  ; +0x08: Duration in VBlanks
-    .db 0x01                ; +0x0A: Trigger Flags
-    .db 0x00                ; +0x0B: Transition (0=Cut, 1=Fade)
-    .dh 0                  ; +0x0C: Fade Frames
+    .dh 180                  ; +0x08: Duration in VBlanks
+    .db 0x02                ; +0x0A: Trigger Flags
+    .db 0x01                ; +0x0B: Transition (0=Cut, 1=Fade)
+    .dh 60                  ; +0x0C: Fade Frames
     .dh 0x4000              ; +0x0E: Pad Button Mask
+
+    ; --- Step 2: Artboard 3 ---
+    .dw Scene_2_DMA              ; +0x00: DMA2 Linked-List Address
+    .dw 0x02000000          ; +0x04: GP0(0x02) Clear Color
+    .dh 180                  ; +0x08: Duration in VBlanks
+    .db 0x02                ; +0x0A: Trigger Flags
+    .db 0x01                ; +0x0B: Transition (0=Cut, 1=Fade)
+    .dh 60                 ; +0x0C: Fade Frames
+    .dh 0x4000              ; +0x0E: Pad Button Mask
+
+    
 
 ; ============================================================
 ; PS1 Sequencer Driver (Single Framebuffer + VBlank Sync)

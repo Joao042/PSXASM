@@ -56,3 +56,39 @@
 
     sw      a0, CursorX(s1)
     sw      a1, CursorY(s1)
+
+; 1. Lê os botões de ação do controle
+    ; (No PS1: 0 = apertado, 1 = solto)
+    lbu     t0, PadBuf1+3(s1)       ; Lê o byte onde fica o botão X
+    nop
+    andi    t0, t0, 0x40            ; Isola o bit do botão X (0x40)
+    ; 2. Compara com o que estava no quadro anterior
+    lw      t1, PrevButton(s1)      ; Lê como estava no último quadro
+    nop
+    sw      t0, PrevButton(s1)      ; Atualiza a memória com o estado atual
+    ; Se t0 != 0, o botão está SOLTO agora -> não faz nada
+    bnez    t0, @@fim
+    nop
+    ; Se t1 == 0, o botão JÁ ESTAVA apertado no quadro anterior -> ignora
+    beqz    t1, @@fim
+    nop
+    ; ============================================================
+    ; SE CHEGOU AQUI: O JOGADOR ACABOU DE DAR UM CLIQUE NO BOTÃO X!
+    ; ============================================================
+    ; 3. Carrega o quadro atual da memória
+    la      t2, Seq_CurrentStep
+    lw      t3, 0(t2)               ; t3 = número da tela atual (0, 1, 2...)
+    nop
+    addiu   t3, t3, 1               ; Soma + 1 para ir para a próxima tela
+    ; 4. Verifica se passou da última tela (se tiver 3 telas: 0, 1 e 2)
+    li      t4, 3                   ; Quantidade total de telas
+    slt     t5, t3, t4              ; t3 < 3 ?
+    bnez    t5, @@salva_tela
+    nop
+    move    t3, zero                ; Se chegou em 3, volta para a tela 0 (Loop)
+@@salva_tela:
+    sw      t3, 0(t2)               ; Grava a nova tela em Seq_CurrentStep!
+    ; Zera o contador de frames da animação
+    la      t2, Seq_FrameTimer
+    sw      zero, 0(t2)
+@@fim:

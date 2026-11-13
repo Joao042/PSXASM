@@ -25,7 +25,8 @@ CursorY   equ 0x108
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
-SPEED     equ 2
+SPEED     equ 5
+PrevButton equ 0x118
 
 .include "asm\Macros.asm"
 
