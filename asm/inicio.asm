@@ -31,7 +31,7 @@ PadBuf1 equ 0x200
 PadBuf2 equ 0x240
 SPEED   equ 2
 
-;===============Macros===============
+.include "asm\macros.asm"
 
 ProgramStart:
     lui     s0, 0x1F80                  ; IO_Base
@@ -41,7 +41,7 @@ ProgramStart:
 ;=============Config GPU=============
 
     li t0, 0x00000000                   
-    sw t0, 0x1814(s0)                   ; reset definicoes gpu
+    sw t0, 0x1814(s0)                   ; reset estado gpu
     li t0, 0x80000001
     sw t0, 0x1814(s0)                   ; 320x240 NTSC 15 bits de cor
     li t0, 0x06C60260
