@@ -4,7 +4,7 @@
 @@g:
     lw      t0, 0x1814(s0)              ; Recebe status gpu
     nop
-    lui     t1, 0x1400                  ; 1 = Pode DMA, 4 = Pode comando
+    lui     t1, 0x14                    ; 1 = Pode DMA, 4 = Pode comando
     and     t0, t0, t1                  ; Compara (zera o lixo)
     bne     t0, t1, @@g                 ; Se !=, refaz
     nop
@@ -29,7 +29,7 @@
 
     lw      t0, 0x10F0(s0)              ; Carrega reg de controle DMA
     nop
-    ori		t0, t0, 0x0800              ; Habilita DMA2
+    ori		t0, t0, 0x08                ; Habilita DMA2
     sw      t0, 0x10F0(s0)
 
     li		t1, 0x1FFFFFFF
@@ -42,8 +42,25 @@
     @@wait_dma:
         lw      t0, 0x10A8(s0)          ; Carrega bit 24 do DMA2
         nop                             ; 1 = transferindo, 0 = terminado
-        lui     t1, 0x0100              
+        lui     t1, 0x01              
         and     t0, t0, t1
         bnez    t0, @@wait_dma          ; Se transferindo, refaz
         nop
+.endmacro
+
+.macro Troca
+    WaitGPU
+    WaitVBlank
+
+    sll     t1, s3, 10                  ; Move Y (s3) para o campo correpondente
+    lui     t2, 0x05                    ; Funcao Start of Display Area
+    or      t1, t1, t2
+    sw      t1, 0x1814(s0)              ; Exibe buffer desenhado
+    li      t1, 0x03000000              ; Display on
+    sw      t1, 0x1814(s0)
+
+    lw      t1, Back(s1)                ; Pega o buffer que esta sendo exibido
+    nop
+    xori    t1, t1, 1                   ; Atualiza qual esta atras
+    sw      t1, Back(s1)
 .endmacro
