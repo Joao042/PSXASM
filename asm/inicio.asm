@@ -40,18 +40,18 @@ ProgramStart:
 
 ;=============Config GPU=============
 
-    move    t0, zero                   
-    sw      t0, 0x1814(s0)               ; reset estado gpu
-    li      t0, 0x80000001
-    sw      t0, 0x1814(s0)               ; 320x240 NTSC 15 bits de cor
-    li      t0, 0x06C60260
-    sw      t0, 0x1814(s0)               ; alcance de H
-    li      t0, 0x07040010
-    sw      t0, 0x1814(s0)               ; alcance de V
-    li      t0, 0x05000000
-    sw      t0, 0x1814(s0)               ; Inicia display em (0,0)
-    li      t0, 0xE1000000
-    sw      t0, 0x1814(s0)               ; Modo de desenho padrao
+    move    t0, zero                     ; Reset estado gpu
+    sw      t0, 0x1814(s0)               
+    li      t0, 0x80000001               ; 320x240 NTSC 15 bits de cor
+    sw      t0, 0x1814(s0)               
+    li      t0, 0x06C60260               ; Alcance de H
+    sw      t0, 0x1814(s0)               
+    li      t0, 0x07040010               ; Alcance de V
+    sw      t0, 0x1814(s0)               
+    li      t0, 0x05000000               ; Inicia display em (0,0)
+    sw      t0, 0x1814(s0)               
+    li      t0, 0xE1000000               ; Modo de desenho padrao
+    sw      t0, 0x1814(s0)               
 
 ;============Inicializacao===========
 
