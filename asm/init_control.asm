@@ -1,11 +1,11 @@
-;===========Iniciar Controles===========
+;==========Iniciar Controles=========
 
 li      t0, 0x80
 addiu   t1, s1, PadBuf1
 
 @@zerapad:
-    li      t2, 0xFF                    ; Botao apertado = 0, nao = 1
-    sb	    t2, 0(t1)                   ; 0xFF equivale esse 1
+    li      t2, 0xFF                    ; 0 = Botao apertado, 1 = nao
+    sb	    t2, 0(t1)                   ; 0xFF = 1
     addiu   t1, t1, 1         
     addiu   t0, t0, -1                  ; For de 128 a 1
     bnez    t0, @@zerapad               
