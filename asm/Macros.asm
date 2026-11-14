@@ -106,12 +106,12 @@
 
 
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
-    lw      t0, P(s1)               ; Px
-    lw      t1, P+4(s1)             ; Py
-    lw      t2, C(s1)               ; Ax
-    lw      t3, C+4(s1)             ; Ay
-    lw      t4, C+8(s1)             ; Bx
-    lw      t5, C+12(s1)            ; By
+    lw      t0, P(s2)               ; Px
+    lw      t1, P+4(s2)             ; Py
+    lw      t2, C(s2)               ; Ax
+    lw      t3, C+4(s2)             ; Ay
+    lw      t4, C+8(s2)             ; Bx
+    lw      t5, C+12(s2)            ; By
 
     slt     t6, t0, t2              ; 1 se Px < Ax (fora)
     slt     t7, t1, t3              ; 1 se Py < Ay (fora)
@@ -126,7 +126,53 @@
   
 .endmacro
 
-.macro TrocaPara, cena
+.macro CantosdaTela
+lw t0, Cursor(s2) ; Cursor X
+lw t1, Cursor+4(s2);Cursor Y
+slti t2, t0, OF ;;canto esquerdo
+sw t2, CantosTela(s2)
+slti t2, t0, 320-OF;;canto direito
+xori t2, 1
+sw t2, CantosTela+4(s2)
+slti t2, t1, OF ;;canto superior
+sw t2, CantosTela+8(s2)
+slti t2, t1, 240-OF ;;canto inferior
+xori t2, 1
+sw t2, CantosTela+12(s2)
+
     
+.endmacro
+
+.macro Draw
+    SelectBuffer
+    
+   ; jal     UpdateSequence ;de ArquivosdoErick
+   ; nop
+   ; move    a0, v0
+   ; DmaSend
+   ; nop
+    CantosdaTela
+   li a0, Layer1
+   DmaSend
+    lw t0, CantosTela+12(s2)
+    nop
+    beq t0, zero, ncima
+    li a0, Debug_Cima
+    DmaSend
+    ncima:
+
+    isDentro_PontoCaixa Cursor, Caixa
+    beq t2, zero, fora
+   nop
+   li a0, Layer_1
+   DmaSend
+   fora:
+    .include "asm\HUD.asm"
+
+    WaitGPUIdle                 ; quadro completo antes da troca
+.endmacro
+
+.macro Read
+    .include "asm\ControlSet.asm"
 .endmacro
 

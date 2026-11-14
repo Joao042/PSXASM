@@ -20,13 +20,16 @@
 .definelabel UserRam, 0x80020000
 
 ; Offsets em UserRam
-Cursor   equ 0x104
-;CursorY   equ 0x108 = Cursor + 4 (s1) 
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
-Caixa     equ 0x120
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
-SPEED     equ 1
+SPEED     equ 1 ;; velocidade do cursor
+
+.definelabel ObjetosRam, 0x80050000
+; Offsets em ObjetosRam
+Cursor   equ 0x104 ;CursorY   equ 0x108 = Cursor + 4 (s2) 
+Caixa     equ 0x120
+CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 .include "asm\Macros.asm"
 
@@ -34,6 +37,7 @@ ProgramStart:
     lui     s0, 0x1F80          ; IO_BASE
     li      sp, 0x801FFF00      ;stack pointer
     li      s1, UserRam
+    li      s2, ObjetosRam
 
     
 ; ------------------------------------------------------------
@@ -59,8 +63,8 @@ ProgramStart:
 ; ============================================================
 main:
 
-    .include "asm\Read.asm"
-    .include "asm\Draw.asm"
+    Read
+    Draw
     Troca
 
     j       main
@@ -76,6 +80,8 @@ main:
 .include "asm\Cena_deserto.asm"
 .org 0x800C0000
 .include "asm\cabecudo.asm"
+.org 0x800D0000
+.include "asm\debug.asm"
 
 
     .align 2048
