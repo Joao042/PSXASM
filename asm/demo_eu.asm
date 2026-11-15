@@ -21,7 +21,6 @@
 
 ; Offsets em UserRam
 Once      equ 0x000
-CenaAtual equ 0x004
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
