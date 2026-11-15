@@ -143,31 +143,33 @@ sw t2, CantosTela+12(s2)
     
 .endmacro
 
+.macro Img, Label
+li a0, Label
+DmaSend
+.endmacro
+
+.macro ImgOnCreate, Label
+lw t0, Once(s1) ;; inicia com 1
+nop
+beq t0, zero, NaoExecuta 
+Img Label
+xori t0, 1
+sw t0, Once(s1)
+NaoExecuta:
+.endmacro
+
+.macro CenaControl, Index
+li a0, Index
+jalr a0
+nop
+
+.endmacro
+
 .macro Draw
     SelectBuffer
-    
-   ; jal     UpdateSequence ;de ArquivosdoErick
-   ; nop
-   ; move    a0, v0
-   ; DmaSend
-   ; nop
-    CantosdaTela
-   li a0, Layer1
-   DmaSend
-    lw t0, CantosTela+12(s2)
-    nop
-    beq t0, zero, ncima
-    li a0, Debug_Cima
-    DmaSend
-    ncima:
-
-    isDentro_PontoCaixa Cursor, Caixa
-    beq t2, zero, fora
-   nop
-   li a0, Layer_1
-   DmaSend
-   fora:
+    CenaControl Cena_0
     .include "asm\HUD.asm"
+    
 
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro

@@ -32,6 +32,13 @@
     li      t0, 1                           ; primeiro quadro desenha no buffer 1
     sw      t0, Back(s1)
 
+;;Once- para executar uma vez só
+   li t0, 1
+   sw t0, Once(s1)
+
+;Cena atual inicial é 0
+    sw zero, CenaAtual(s1)
+
 
 .include "asm\Bios.asm"
 
