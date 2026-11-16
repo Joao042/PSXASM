@@ -76,13 +76,12 @@ main:
 ;.org 0x800A0000
 ;.include "asm\ArquivosdoErick.asm"
 .org 0x800A0000
-
 ;.include "asm\ArquivosdoErick.asm"
 .include "asm\Cena_deserto.asm"
 .org 0x800C0000
 .include "asm\cabecudo.asm"
 .org 0x800D0000
-.include "asm\debug.asm"
+.include "asm\teste.asm"
 
 
     .align 2048

@@ -36,6 +36,8 @@
    li t0, 1
    sw t0, Once(s1)
 
+;;s4 - controle de cena
+li s4, Cena_0 ;; cena inicial
 
 
 .include "asm\Bios.asm"

@@ -3,4 +3,8 @@ ImgOnCreate Layer1
 
 
 ;;Update
-Img Debug_Cima
+EsquerdaPara Layer_1_D
+DireitaPara  Layer_2_D
+BaixoPara Layer_3_D
+CimaPara Layer_4_D
+

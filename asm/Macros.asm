@@ -126,6 +126,8 @@
   
 .endmacro
 
+
+
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
 lw t1, Cursor+4(s2);Cursor Y
@@ -158,16 +160,54 @@ sw t0, Once(s1)
 NaoExecuta:
 .endmacro
 
+.macro EsquerdaPara, Cena
+lw t0, CantosTela(s2)
+nop
+beq t0, zero, @@NaoDesenha
+Img Cena
+nop
+@@NaoDesenha:
+.endmacro
+
+.macro DireitaPara, Cena
+lw t0, CantosTela+4(s2)
+nop
+beq t0, zero, @@NaoDesenha
+Img Cena
+nop
+@@NaoDesenha:
+.endmacro
+
+.macro CimaPara, Cena
+lw t0, CantosTela+8(s2)
+nop
+beq t0, zero, @@NaoDesenha
+Img Cena
+nop
+@@NaoDesenha:
+.endmacro
+
+.macro BaixoPara, Cena
+lw t0, CantosTela+12(s2)
+nop
+beq t0, zero, @@NaoDesenha
+Img Cena
+nop
+@@NaoDesenha:
+.endmacro
+
+
+
 .macro CenaControl, Index
-li a0, Index
-jalr a0
+jalr Index
 nop
 
 .endmacro
 
 .macro Draw
     SelectBuffer
-    CenaControl Cena_0
+    CantosdaTela
+    CenaControl s4
     .include "asm\HUD.asm"
     
 
