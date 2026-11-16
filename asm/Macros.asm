@@ -151,13 +151,16 @@ DmaSend
 .endmacro
 
 .macro ImgOnCreate, Label
-lw t0, Once(s1) ;; inicia com 1
+
+lw t0, Once(s1) ;; inicia com 2
 nop
-beq t0, zero, NaoExecuta 
-Img Label
-xori t0, 1
+beq t0, zero, @@NaoExecuta 
+nop
+subi t0, 1
 sw t0, Once(s1)
-NaoExecuta:
+nop
+Img Label
+@@NaoExecuta:
 .endmacro
 
 .macro EsquerdaPara, Cena
@@ -201,8 +204,9 @@ li s4, Cena
 .macro CenaControl, Index
 jalr Index
 nop
-
 .endmacro
+
+
 
 .macro Draw
     SelectBuffer

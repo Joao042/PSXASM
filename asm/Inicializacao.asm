@@ -33,8 +33,10 @@
     sw      t0, Back(s1)
 
 ;;Once- para executar uma vez só
-   li t0, 1
+   li t0, 2
    sw t0, Once(s1)
+   li t1, 1
+   sw t1, Once+4(s1)
 
 ;;s4 - controle de cena
 li s4, Cena_0 ;; cena inicial
