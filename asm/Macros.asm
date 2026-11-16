@@ -151,57 +151,63 @@ DmaSend
 .endmacro
 
 .macro ImgOnCreate, Label
-
-lw t0, Once(s1) ;; inicia com 2
-nop
-beq t0, zero, @@NaoExecuta 
-nop
-subi t0, 1
-sw t0, Once(s1)
-nop
-Img Label
-@@NaoExecuta:
+    lw t0, Once(s1) ;; inicia com 2
+    nop
+    beq t0, zero, @@NaoExecuta 
+    nop
+    subi t0, 1
+    sw t0, Once(s1)
+    Img Label
+    @@NaoExecuta:
 .endmacro
 
 .macro EsquerdaPara, Cena
-lw t0, CantosTela(s2)
-nop
-beq t0, zero, @@NaoDesenha
-nop
-li s4, Cena
-@@NaoDesenha:
+    lw t0, CantosTela(s2)
+    nop
+    beq t0, zero, @@NaoDesenha
+    nop
+    li t0, 2
+    sw t0, Once(s1)
+    li s4, Cena
+    @@NaoDesenha:
 .endmacro
 
 .macro DireitaPara, Cena
-lw t0, CantosTela+4(s2)
-nop
-beq t0, zero, @@NaoDesenha
-nop
-li s4, Cena
-@@NaoDesenha:
+    lw t0, CantosTela+4(s2)
+    nop
+    beq t0, zero, @@NaoDesenha
+    nop
+    li t0, 2
+    sw t0, Once(s1)
+    li s4, Cena
+    @@NaoDesenha:
 .endmacro
 
 .macro CimaPara, Cena
-lw t0, CantosTela+8(s2)
-nop
-beq t0, zero, @@NaoDesenha
-nop
-li s4, Cena
-@@NaoDesenha:
+    lw t0, CantosTela+8(s2)
+    nop
+    beq t0, zero, @@NaoDesenha
+    nop
+    li t0, 2
+    sw t0, Once(s1)
+    li s4, Cena
+    @@NaoDesenha:
 .endmacro
 
 .macro BaixoPara, Cena
-lw t0, CantosTela+12(s2)
-nop
-beq t0, zero, @@NaoDesenha
-nop
-li s4, Cena
-@@NaoDesenha:
+    lw t0, CantosTela+12(s2)
+    nop
+    beq t0, zero, @@NaoDesenha
+    nop
+    li t0, 2
+    sw t0, Once(s1)
+    li s4, Cena
+    @@NaoDesenha:
 .endmacro
 
 
 
-.macro CenaControl, Index
+.macro CenaControl, Index ;;da pra deixar direto só o s4 sem index
 jalr Index
 nop
 .endmacro

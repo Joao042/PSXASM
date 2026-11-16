@@ -1,6 +1,6 @@
 ;;OnCreate
-
+ImgOnCreate Layer_1_D
 
 
 ;;Update
-ImgOnCreate Layer_1_D
+DireitaPara Cena_2
