@@ -164,8 +164,8 @@ NaoExecuta:
 lw t0, CantosTela(s2)
 nop
 beq t0, zero, @@NaoDesenha
-Img Cena
 nop
+li s4, Cena
 @@NaoDesenha:
 .endmacro
 
@@ -173,8 +173,8 @@ nop
 lw t0, CantosTela+4(s2)
 nop
 beq t0, zero, @@NaoDesenha
-Img Cena
 nop
+li s4, Cena
 @@NaoDesenha:
 .endmacro
 
@@ -182,8 +182,8 @@ nop
 lw t0, CantosTela+8(s2)
 nop
 beq t0, zero, @@NaoDesenha
-Img Cena
 nop
+li s4, Cena
 @@NaoDesenha:
 .endmacro
 
@@ -191,8 +191,8 @@ nop
 lw t0, CantosTela+12(s2)
 nop
 beq t0, zero, @@NaoDesenha
-Img Cena
 nop
+li s4, Cena
 @@NaoDesenha:
 .endmacro
 
