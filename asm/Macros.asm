@@ -272,6 +272,7 @@ nop
 
 .macro Retangulo, P, C
     WaitGPUIdle
+
     
     li t0, 0x28000000
     lw t1, C+16(s2)
@@ -283,13 +284,18 @@ nop
     lw t1, C+12(s2) ; Valor de H
     nop
     srl t2, t1, 0x1 ; Valor de H/2
-    sub t0, t0, t2 ; Py - H/2
+    sub t0, t0, t2 ; Py - H/2 - Ax
+    move t6, t0
+
     
     lw t3, P(s2) ; PX
     lw t4, C+8(s2) ; Valor de L
     nop
     srl t2, t4, 0x1 ; Valor de L/2
-    sub t3, t3, t2 ; Px-L/2
+    sub t3, t3, t2 ; Px-L/2 - Ay
+    move t7, t3
+
+
 
     sll t2, t0, 0x10 ; Desloquei o Py
     or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
@@ -309,6 +315,7 @@ nop
     or t1, t1, t2 ; Ay+H, Ax+L
     sw t1, 0x1810(s0)
 
+    PontoForaTela t6, t7
 .endmacro
 
 .macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
@@ -331,6 +338,32 @@ nop
     sw      t0, Nome+4(s2) 
     li      t0, R ; R 
     sw      t0, Nome+8(s2) 
+.endmacro
+
+.macro PontoForaTela, RPx, RPy
+    slti t0, RPx, 320
+    bnez t0, @@DentroDireita
+    nop
+    ;;fora pela direita
+    sw zero, SPEED(s1)
+    @@DentroDireita:
+    slti t0, RPx, 1
+    beqz t0, @@DentroEsquerda
+    nop
+    ;;fora pela esquerda
+    sw zero, SPEED(s1)
+    @@DentroEsquerda:
+    slti t0, RPy, 240
+    bnez t0, @@DentroBaixo
+    nop
+    ;;fora por baixo
+    sw zero, SPEED+4(s1)
+    @@DentroBaixo: 
+    slti t0, RPy, 1
+    beqz t0, @@DentroCima
+    nop
+    sw zero, SPEED+4(s1)
+    @@DentroCima:
 .endmacro
 
 

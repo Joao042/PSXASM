@@ -7,13 +7,15 @@
     lbu     t0, PadBuf1+2(s1)               ; direcionais (ativo em nível baixo 0)
     lw      a0, Cursor(s2)
     lw      a1, Cursor+4(s2)
+    lw      t1, SPEED(s1) ;velocidade X
+    lw      t3, SPEED+4(s1) ;velocidade Y
     nop
 
     ; ---- Direita ----
     andi    t2, t0, 0x20                    ; 0 = pressionado
     bnez    t2, @@nr
     nop
-    addiu   a0, a0, SPEED
+    add  a0, a0, t1
 @@nr:
     slti    t2, a0, 320
     bnez    t2, @@okx1
@@ -25,7 +27,9 @@
     andi    t2, t0, 0x80
     bnez    t2, @@nl
     nop
-    addiu   a0, a0, -SPEED
+    sub t5, zero, t1
+    nop
+    add   a0, a0, t5
 @@nl:
     bgez    a0, @@okx2
     nop
@@ -36,7 +40,9 @@
     andi    t2, t0, 0x10
     bnez    t2, @@nu
     nop
-    addiu   a1, a1, -SPEED
+    sub t6, zero, t3
+    nop
+    add  a1, a1, t6
 @@nu:
     bgez    a1, @@oky1
     nop
@@ -47,7 +53,7 @@
     andi    t2, t0, 0x40
     bnez    t2, @@nd
     nop
-    addiu   a1, a1, SPEED
+    add   a1, a1, t3
 @@nd:
     slti    t2, a1, 240
     bnez    t2, @@oky2

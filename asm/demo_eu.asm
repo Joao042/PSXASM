@@ -19,7 +19,6 @@
 
 .definelabel UserRam, 0x80020000
 .definelabel ObjetosRam, 0x80050000
-
     lui     s0, 0x1F80          ; IO_BASE
     li      sp, 0x801FFF00      ;stack pointer
     li      s1, UserRam
