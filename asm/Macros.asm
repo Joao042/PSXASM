@@ -1,9 +1,8 @@
 ;; ============================================================
 ;; Macros da GPU e Sistema
 ;; ============================================================
-
 .macro WaitGPUIdle                          ; bit 28 (FIFO vazio) + bit 26 (pronto)
-@@g:
+    @@g:
     lw      t0, 0x1814(s0)
     nop
     lui     t1, 0x1400
@@ -104,14 +103,23 @@
     DrawArea
 .endmacro
 
-
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
     lw      t0, P(s2)               ; Px
     lw      t1, P+4(s2)             ; Py
     lw      t2, C(s2)               ; Ax
     lw      t3, C+4(s2)             ; Ay
-    lw      t4, C+8(s2)             ; Bx
-    lw      t5, C+12(s2)            ; By
+    lw      t4, C+8(s2)             ; L
+    lw      t5, C+12(s2)            ; H
+    nop
+    
+    srl t6, t5, 0x1 ; Valor de H/2
+    sub t3, t3, t6 ; Ay-H/2
+    
+    srl t7, t4, 0x1 ; Valor de L/2
+    sub t2, t2, t7 ; Ax-L/2
+
+    add t4, t4, t2 ; Bx
+    add t5, t5, t3 ; By
 
     slt     t6, t0, t2              ; 1 se Px < Ax (fora)
     slt     t7, t1, t3              ; 1 se Py < Ay (fora)
@@ -126,7 +134,23 @@
   
 .endmacro
 
+.macro Colisao, P,C
+    isDentro_PontoCaixa P, C
+    beqz t2, @@nao
+    nop
 
+    lw t0, P(s2)
+    nop
+    sw t0, C(s2)
+    lw t0, P+4(s2)
+    nop
+    sw t0, C+4(s2)
+
+    Retangulo P, C
+    
+
+    @@nao: 
+.endmacro
 
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
@@ -212,19 +236,24 @@ jalr Index
 nop
 .endmacro
 
-.macro Retangulo, L, H, P, C
+.macro Retangulo, P, C
+    WaitGPUIdle
     
     li t0, 0x28000000
-    ori t0, t0, C
+    lw t1, C+16(s2)
+    nop
+    or t0, t0, t1
     sw t0, 0x1810(s0)
 
-    lw t0, P+4(s2)
-    li t1, H ; Valor de H
+    lw t0, P+4(s2) ; PY
+    lw t1, C+12(s2) ; Valor de H
+    nop
     srl t2, t1, 0x1 ; Valor de H/2
     sub t0, t0, t2 ; Py - H/2
     
-    lw t3, P(s2)
-    li t4, L ; Valor de L
+    lw t3, P(s2) ; PX
+    lw t4, C+8(s2) ; Valor de L
+    nop
     srl t2, t4, 0x1 ; Valor de L/2
     sub t3, t3, t2 ; Px-L/2
 
@@ -232,17 +261,17 @@ nop
     or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
     sw t2, 0x1810(s0) ;mandei o A
 
-    addi t1, t3, L ; Guarda Ax+L
+    add t5, t3, t4; Guarda Ax+L
     sll t2, t0, 0x10
-    or t2, t2, t1 ; Ay, Ax+L
+    or t2, t2, t5 ; Ay, Ax+L
     sw t2, 0x1810(s0) ;mandei o B
     
-    addi t1, t0, H
+    add t1, t0, t1
     sll t1, t1, 0x10
     or t2, t1, t3 ; Ay+H, Ax
     sw t2, 0x1810(s0) ;mandei o C
 
-    addi t2, t3, L
+    add t2, t3, t4
     or t1, t1, t2 ; Ay+H, Ax+L
     sw t1, 0x1810(s0)
 
@@ -254,9 +283,8 @@ nop
     CantosdaTela
     CenaControl s4
     .include "asm\HUD.asm"
-
-    Retangulo 32, 48, Cursor, 0x0000FF00 
     
+    Colisao Cursor, Obj1
 
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro

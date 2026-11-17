@@ -29,7 +29,7 @@ SPEED     equ 1 ;; velocidade do cursor
 .definelabel ObjetosRam, 0x80050000
 ; Offsets em ObjetosRam
 Cursor   equ 0x104 ;CursorY   equ 0x108 = Cursor + 4 (s2) 
-Caixa     equ 0x120
+Obj1     equ 0x120
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 .include "asm\Macros.asm"
