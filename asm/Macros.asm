@@ -212,6 +212,41 @@ jalr Index
 nop
 .endmacro
 
+.macro Retangulo, L, H, P, C
+    
+    li t0, 0x28000000
+    ori t0, t0, C
+    sw t0, 0x1810(s0)
+
+    lw t0, P+4(s2)
+    li t1, H ; Valor de H
+    srl t2, t1, 0x1 ; Valor de H/2
+    sub t0, t0, t2 ; Py - H/2
+    
+    lw t3, P(s2)
+    li t4, L ; Valor de L
+    srl t2, t4, 0x1 ; Valor de L/2
+    sub t3, t3, t2 ; Px-L/2
+
+    sll t2, t0, 0x10 ; Desloquei o Py
+    or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
+    sw t2, 0x1810(s0) ;mandei o A
+
+    addi t1, t3, L ; Guarda Ax+L
+    sll t2, t0, 0x10
+    or t2, t2, t1 ; Ay, Ax+L
+    sw t2, 0x1810(s0) ;mandei o B
+    
+    addi t1, t0, H
+    sll t1, t1, 0x10
+    or t2, t1, t3 ; Ay+H, Ax
+    sw t2, 0x1810(s0) ;mandei o C
+
+    addi t2, t3, L
+    or t1, t1, t2 ; Ay+H, Ax+L
+    sw t1, 0x1810(s0)
+
+.endmacro
 
 
 .macro Draw
@@ -219,6 +254,8 @@ nop
     CantosdaTela
     CenaControl s4
     .include "asm\HUD.asm"
+
+    Retangulo 32, 48, Cursor, 0x0000FF00 
     
 
     WaitGPUIdle                 ; quadro completo antes da troca
