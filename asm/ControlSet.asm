@@ -61,9 +61,9 @@
     lbu     t0, PadBuf1+3(s1)
     nop
     srl     t0, t0, 6 
-    andi t0, t0, 1
-    xori t0, t0, 1
-        lw      t2, ClickX+4(s1)        ; t2 = estado do X no quadro anterior
+    andi t0, t0, 1                      ;0 -> pressionado, 1 -> nao pressionado
+    xori t0, t0, 1                      ;1->  pressionado, 0->  pressionado
+    lw      t2, ClickX+4(s1)        ; t2 = estado do X no quadro anterior
     sw      t0, ClickX+4(s1)        ; Atualiza o estado anterior para o próximo quadro
     beqz    t0, @@pula              ; Se X está solto agora (t0 == 0), não faz nada
     nop

@@ -42,6 +42,11 @@
 ;;s4 - controle de cena
 li s4, Cena_0 ;; cena inicial
 
+;;ClickX
+    li t0, 1
+    sw t0, ClickX(s1)
+   
+
 
 .include "asm\Bios.asm"
 
