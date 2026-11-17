@@ -10,16 +10,30 @@
     sw      t0, Cursor+4(s2)
 
 ; Obj1
+;   li      t0, 160 ; Ancora X
+;   sw      t0, Obj1(s2)
+;   li      t0, 120 ; Ancora Y
+;   sw      t0, Obj1+4(s2) 
+;   li      t0, 32 ; L
+;   sw      t0, Obj1+8(s2)
+;   li      t0, 48 ; H
+;   sw      t0, Obj1+12(s2) 
+;   li      t0, 0x0000FF00 ; Cor
+;   sw      t0, Obj1+16(s2) 
+Obj1 equ 0x120
+CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
+
+Obj2 equ 0x200
+CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
+
+; Colisao_Circulo
     li      t0, 160 ; Ancora X
-    sw      t0, Obj1(s2)
+    sw      t0, Colisao_Circulo(s2) 
     li      t0, 120 ; Ancora Y
-    sw      t0, Obj1+4(s2) 
-    li      t0, 32 ; L
-    sw      t0, Obj1+8(s2)
-    li      t0, 48 ; H
-    sw      t0, Obj1+12(s2) 
-    li      t0, 0x0000FF00 ; Cor
-    sw      t0, Obj1+16(s2) 
+    sw      t0, Colisao_Circulo+4(s2) 
+    li      t0, 32 ; R 
+    sw      t0, Colisao_Circulo+8(s2) 
+    
 
 ;CantosTela
 ;[0]Esquerda[1]Direita[2]Cima[3]Baixo

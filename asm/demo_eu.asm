@@ -30,16 +30,20 @@ ClickX    equ 0x280
 .definelabel ObjetosRam, 0x80050000
 ; Offsets em ObjetosRam
 Cursor   equ 0x104 ;CursorY   equ 0x108 = Cursor + 4 (s2) 
-Obj1     equ 0x120
+;Obj1     equ 0x120
+Colisao_Circulo    equ 0x134
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 .include "asm\Macros.asm"
-
-ProgramStart:
     lui     s0, 0x1F80          ; IO_BASE
     li      sp, 0x801FFF00      ;stack pointer
     li      s1, UserRam
     li      s2, ObjetosRam
+
+.include "asm\Inicializacao.asm"
+
+
+ProgramStart:
 
     
 ; ------------------------------------------------------------
@@ -58,7 +62,6 @@ ProgramStart:
     li      t0, 0xE1000000      ; Draw mode padrão
     sw      t0, 0x1810(s0)
 
-.include "asm\Inicializacao.asm"
 
 ; ============================================================
 ; Loop Principal: Lê Entrada -> Desenha no Back Buffer -> VBlank -> Swap

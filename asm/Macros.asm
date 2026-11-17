@@ -134,6 +134,33 @@
   
 .endmacro
 
+.macro isDentro_PontoCirculo, P, C
+    lw      t0, P(s2)               ; Px
+    lw      t1, P+4(s2)             ; Py
+    lw      t2, C(s2)               ; Ax
+    lw      t3, C+4(s2)             ; Ay
+    lw      t4, C+8(s2)             ; R
+    nop
+    
+    subu    t0, t0, t2              ; a = Px - Cx
+    subu    t1, t1, t3              ; b = Py - Cy
+    mult    t0, t0
+    mflo    t0                      ; a²
+    nop
+    nop
+    mult    t1, t1
+    mflo    t1                      ; b²
+    nop
+    nop
+    mult    t4, t4
+    mflo    t4                      ; r²
+    nop
+
+    addu    t0, t0, t1              ; a² + b²
+    slt     t2, t0, t4              ; 1 se a² + b² < r²
+    
+.endmacro
+
 .macro Colisao, P,C
     isDentro_PontoCaixa P, C
     ; and com var de controle
@@ -284,16 +311,28 @@ nop
 
 .endmacro
 
+.macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
+    li      t0, Ax ; Ancora X
+    sw      t0, Nome(s2)
+    li      t0, Ay ; Ancora Y
+    sw      t0, Nome+4(s2) 
+    li      t0, L ; L
+    sw      t0, Nome+8(s2)
+    li      t0, H ; H
+    sw      t0, Nome+12(s2) 
+    li      t0, Cor ; Cor
+    sw      t0, Nome+16(s2) 
+.endmacro
+
 
 .macro Draw
     SelectBuffer
     CantosdaTela
     
     CenaControl s4
+   
+    Retangulo Cursor, Obj2
     .include "asm\HUD.asm"
-
-    
-
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro
 
