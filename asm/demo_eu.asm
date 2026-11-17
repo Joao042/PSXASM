@@ -25,6 +25,7 @@ Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 SPEED     equ 1 ;; velocidade do cursor
+ClickX    equ 0x280
 
 .definelabel ObjetosRam, 0x80050000
 ; Offsets em ObjetosRam
@@ -63,7 +64,6 @@ ProgramStart:
 ; Loop Principal: Lê Entrada -> Desenha no Back Buffer -> VBlank -> Swap
 ; ============================================================
 main:
-
     Read
     Draw
     Troca

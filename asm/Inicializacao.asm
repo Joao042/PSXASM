@@ -20,6 +20,7 @@
     sw      t0, Obj1+12(s2) 
     li      t0, 0x0000FF00 ; Cor
     sw      t0, Obj1+16(s2) 
+
 ;CantosTela
 ;[0]Esquerda[1]Direita[2]Cima[3]Baixo
     .definelabel OF, 16

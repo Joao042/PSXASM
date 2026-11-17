@@ -136,6 +136,12 @@
 
 .macro Colisao, P,C
     isDentro_PontoCaixa P, C
+    ; and com var de controle
+    ; se var = 1 e dentro = 1 => t2 = 1
+    lw t3, ClickX(s1)
+
+    nop
+    and t2, t2, t3
     beqz t2, @@nao
     nop
 
@@ -150,6 +156,7 @@
     
 
     @@nao: 
+    Retangulo C, C
 .endmacro
 
 .macro CantosdaTela
@@ -281,10 +288,11 @@ nop
 .macro Draw
     SelectBuffer
     CantosdaTela
+    
     CenaControl s4
     .include "asm\HUD.asm"
+
     
-    Colisao Cursor, Obj1
 
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro

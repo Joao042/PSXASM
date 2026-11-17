@@ -57,3 +57,21 @@
 
     sw      a0, Cursor(s2)
     sw      a1, Cursor+4(s2)
+
+    lbu     t0, PadBuf1+3(s1)
+    nop
+    srl     t0, t0, 6 
+    andi t0, t0, 1
+    xori t0, t0, 1
+        lw      t2, ClickX+4(s1)        ; t2 = estado do X no quadro anterior
+    sw      t0, ClickX+4(s1)        ; Atualiza o estado anterior para o próximo quadro
+    beqz    t0, @@pula              ; Se X está solto agora (t0 == 0), não faz nada
+    nop
+    bnez    t2, @@pula              ; Se X JÁ estava apertado no quadro anterior (t2 == 1), não repete
+    nop
+    ; Só chega aqui no exato quadro em que o botão X acabou de ser clicado (0 -> 1):
+    lw      t1, ClickX(s1)
+    nop
+    xori    t1, t1, 1               ; Inverte ClickX (0 vira 1, 1 vira 0)
+    sw      t1, ClickX(s1)
+@@pula:
