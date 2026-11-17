@@ -324,6 +324,15 @@ nop
     sw      t0, Nome+16(s2) 
 .endmacro
 
+.macro CreateCol_Cir, Nome, Ax, Ay, R
+    li      t0, Ax ; Ancora X
+    sw      t0, Nome(s2) 
+    li      t0, Ay ; Ancora Y
+    sw      t0, Nome+4(s2) 
+    li      t0, R ; R 
+    sw      t0, Nome+8(s2) 
+.endmacro
+
 
 .macro Draw
     SelectBuffer

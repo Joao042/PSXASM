@@ -18,28 +18,14 @@
     .org 0x80010000
 
 .definelabel UserRam, 0x80020000
-
-; Offsets em UserRam
-Once      equ 0x000
-Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
-PadBuf1   equ 0x200             ; 0x22 bytes
-PadBuf2   equ 0x240             ; 0x22 bytes
-SPEED     equ 1 ;; velocidade do cursor
-ClickX    equ 0x280
-
 .definelabel ObjetosRam, 0x80050000
-; Offsets em ObjetosRam
-Cursor   equ 0x104 ;CursorY   equ 0x108 = Cursor + 4 (s2) 
-;Obj1     equ 0x120
-Colisao_Circulo    equ 0x134
-CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
-.include "asm\Macros.asm"
     lui     s0, 0x1F80          ; IO_BASE
     li      sp, 0x801FFF00      ;stack pointer
     li      s1, UserRam
     li      s2, ObjetosRam
-
+    
+.include "asm\Macros.asm"
 .include "asm\Inicializacao.asm"
 
 
