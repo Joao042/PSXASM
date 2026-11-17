@@ -1,5 +1,6 @@
 ;;OnCreate
-ImgOnCreate Layer_1_D
+Img Layer1
+Img Layer_1_D
 
 
 ;;Update
