@@ -352,30 +352,28 @@ nop
     sw      zero, Nome+20(s2) ; stat
 .endmacro
 
-.macro PontoForaTela, RPx, RPy
-    slti t0, RPx, 320
-    bnez t0, @@DentroDireita
+.macro PontoDentroTela, P
+    lw a0, P(s2)
+    lw a1, P+4(s2)
+
+    bgez a0, @@DentroEsquerda
     nop
-    ;;fora pela direita
-    sw zero, SPEED(s1)
-    @@DentroDireita:
-    slti t0, RPx, 1
-    beqz t0, @@DentroEsquerda
-    nop
-    ;;fora pela esquerda
-    sw zero, SPEED(s1)
+    move a0, zero
     @@DentroEsquerda:
-    slti t0, RPy, 240
-    bnez t0, @@DentroBaixo
+    slti t2, a0, 320
+    bnez t2, @@DentroDireita
     nop
-    ;;fora por baixo
-    sw zero, SPEED+4(s1)
-    @@DentroBaixo: 
-    slti t0, RPy, 1
-    beqz t0, @@DentroCima
+    li a0, 319
+    @@DentroDireita:
+    bgez a1, @@DentroCima
     nop
-    sw zero, SPEED+4(s1)
+    move a1, zero
     @@DentroCima:
+    slti t2, a1, 240
+    bnez t2, @@DentroBaixo
+    nop
+    li a1, 239
+    @@DentroBaixo:
 .endmacro
 
 

@@ -7,9 +7,10 @@
     lbu     t0, PadBuf1+2(s1)               ; direcionais (ativo em nível baixo 0)
     lw      a0, Cursor(s2)
     lw      a1, Cursor+4(s2)
-    lw      t1, Cursor+8(s2) ;velocidade
+    
     li      t4, 0 ; dirx
     li      t2, 0; diry
+    
 
     ;;D-Pad (PadBuf1+2)
     ;; Cima     = bit 4
@@ -45,7 +46,12 @@
     nop
     li t4, -1
     @@NaoEsquerda:
+
+
+
     
+    lw      t1, Cursor+8(s2) ;velocidade
+    nop
     mult t4, t1
     mflo t5 ;; dirx*spd
     nop
@@ -54,38 +60,18 @@
     mflo t6 ;; diry*spd
     nop
     nop
+
+
+    PontoDentroTela Cursor
+
+    add a0, a0, t5 ;; CursorX += dirx*spd
+    add a1, a1, t6 ;; CursorY += diry*spd
     
-    add a0, a0, t4 ;; CursorX += dirx*spd
-    add a1, a1, t2 ;; CursorY += diry*spd
-
-    sw a0, Cursor(s2)
-    sw a1, Cursor+4(s2)
-    sw t4, Cursor+12(s2)
-    sw t2, Cursor+16(s2)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    sw      a0, Cursor(s2)
+    sw      a1, Cursor+4(s2)
+    sw      t3, Cursor+12(s2)               ; dirx (-1, 0 ou 1)
+    sw      t4, Cursor+16(s2)               ; diry
+    
 
 
     lbu     t0, PadBuf1+3(s1)
