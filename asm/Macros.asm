@@ -315,7 +315,7 @@ nop
     or t1, t1, t2 ; Ay+H, Ax+L
     sw t1, 0x1810(s0)
 
-    PontoForaTela t6, t7
+    ;PontoForaTela t6, t7
 .endmacro
 
 .macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
@@ -338,6 +338,18 @@ nop
     sw      t0, Nome+4(s2) 
     li      t0, R ; R 
     sw      t0, Nome+8(s2) 
+.endmacro
+
+.macro CreateCursor, Nome, Ax, Ay, spd
+    li      t0, Ax ; pos inicial X
+    sw      t0, Nome(s2)
+    li      t0, Ay ; pos inicial Y
+    sw      t0, Nome+4(s2) 
+    li      t0, spd ; velocidade
+    sw      t0, Nome+8(s2)
+    sw      zero, Nome+12(s2) ; dirx
+    sw      zero, Nome+16(s2) ; diry
+    sw      zero, Nome+20(s2) ; stat
 .endmacro
 
 .macro PontoForaTela, RPx, RPy

@@ -11,14 +11,10 @@ SPEED     equ 0x004 ;; velocidade do cursor
 ClickX    equ 0x280
 
 ; Offsets em ObjetosRam
-Cursor   equ 0x104 
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
-;; Posição inicial do cursor 
-    li      t0, 50
-    sw      t0, Cursor(s2)
-    li      t0, 50
-    sw      t0, Cursor+4(s2)
+Cursor equ 0x104
+CreateCursor Cursor, 50, 50, 1
 
 Obj1 equ 0x120
 CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00

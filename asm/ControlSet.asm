@@ -7,62 +7,86 @@
     lbu     t0, PadBuf1+2(s1)               ; direcionais (ativo em nível baixo 0)
     lw      a0, Cursor(s2)
     lw      a1, Cursor+4(s2)
-    lw      t1, SPEED(s1) ;velocidade X
-    lw      t3, SPEED+4(s1) ;velocidade Y
-    nop
+    lw      t1, Cursor+8(s2) ;velocidade
+    li      t4, 0 ; dirx
+    li      t2, 0; diry
 
-    ; ---- Direita ----
-    andi    t2, t0, 0x20                    ; 0 = pressionado
-    bnez    t2, @@nr
-    nop
-    add  a0, a0, t1
-@@nr:
-    slti    t2, a0, 320
-    bnez    t2, @@okx1
-    nop
-    li      a0, 319
-@@okx1:
+    ;;D-Pad (PadBuf1+2)
+    ;; Cima     = bit 4
+    ;; Direita  = bit 5
+    ;; Baixo    = bit 6
+    ;; Esquerda = bit 7
 
-    ; ---- Esquerda ----
-    andi    t2, t0, 0x80
-    bnez    t2, @@nl
+    ;; CIMA
+    srl t3, t0, 4
+    andi t3, 1 ;; 0 -> pressionado
+    bnez t3, @@NaoCima
     nop
-    sub t5, zero, t1
+    li t2, -1
+    @@NaoCima:
+    ;; DIREITA
+    srl t3, t0, 5
+    andi t3, 1
+    bnez t3, @@NaoDireita
     nop
-    add   a0, a0, t5
-@@nl:
-    bgez    a0, @@okx2
+    li t4, 1
+    @@NaoDireita:
+    ;; BAIXO
+    srl t3, t0, 6
+    andi t3, 1
+    bnez t3, @@NaoBaixo
     nop
-    move    a0, zero
-@@okx2:
+    li t2, 1
+    @@NaoBaixo:
+    ;; ESQUERDA
+    srl t3, t0, 7
+    andi t3, 1
+    bnez t3, @@NaoEsquerda
+    nop
+    li t4, -1
+    @@NaoEsquerda:
+    
+    mult t4, t1
+    mflo t5 ;; dirx*spd
+    nop
+    nop
+    mult t2, t1
+    mflo t6 ;; diry*spd
+    nop
+    nop
+    
+    add a0, a0, t4 ;; CursorX += dirx*spd
+    add a1, a1, t2 ;; CursorY += diry*spd
 
-    ; ---- Cima ----
-    andi    t2, t0, 0x10
-    bnez    t2, @@nu
-    nop
-    sub t6, zero, t3
-    nop
-    add  a1, a1, t6
-@@nu:
-    bgez    a1, @@oky1
-    nop
-    move    a1, zero
-@@oky1:
+    sw a0, Cursor(s2)
+    sw a1, Cursor+4(s2)
+    sw t4, Cursor+12(s2)
+    sw t2, Cursor+16(s2)
 
-    ; ---- Baixo ----
-    andi    t2, t0, 0x40
-    bnez    t2, @@nd
-    nop
-    add   a1, a1, t3
-@@nd:
-    slti    t2, a1, 240
-    bnez    t2, @@oky2
-    nop
-    li      a1, 239
-@@oky2:
 
-    sw      a0, Cursor(s2)
-    sw      a1, Cursor+4(s2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     lbu     t0, PadBuf1+3(s1)
     nop
