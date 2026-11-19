@@ -62,7 +62,7 @@
     nop
 
 
-    PontoDentroTela Cursor
+    PontoDentroTela a0, a1
 
     add a0, a0, t5 ;; CursorX += dirx*spd
     add a1, a1, t6 ;; CursorY += diry*spd

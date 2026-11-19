@@ -274,12 +274,16 @@ nop
     WaitGPUIdle
 
     
+
+
+    
     li t0, 0x28000000
     lw t1, C+16(s2)
     nop
     or t0, t0, t1
     sw t0, 0x1810(s0)
 
+    
     lw t0, P+4(s2) ; PY
     lw t1, C+12(s2) ; Valor de H
     nop
@@ -295,7 +299,9 @@ nop
     sub t3, t3, t2 ; Px-L/2 - Ay
     move t7, t3
 
-
+    PontoDentroTela t3, t0
+    
+    
 
     sll t2, t0, 0x10 ; Desloquei o Py
     or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
@@ -315,7 +321,6 @@ nop
     or t1, t1, t2 ; Ay+H, Ax+L
     sw t1, 0x1810(s0)
 
-    ;PontoForaTela t6, t7
 .endmacro
 
 .macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
@@ -352,27 +357,26 @@ nop
     sw      zero, Nome+20(s2) ; stat
 .endmacro
 
-.macro PontoDentroTela, P
-    lw a0, P(s2)
-    lw a1, P+4(s2)
+.macro PontoDentroTela, Rx, Ry
 
-    bgez a0, @@DentroEsquerda
+
+    bgez Rx, @@DentroEsquerda
     nop
-    move a0, zero
+    move Rx, zero
     @@DentroEsquerda:
-    slti t2, a0, 320
+    slti t2, Rx, 320
     bnez t2, @@DentroDireita
     nop
-    li a0, 319
+    li Rx, 319
     @@DentroDireita:
-    bgez a1, @@DentroCima
+    bgez Ry, @@DentroCima
     nop
-    move a1, zero
+    move Ry, zero
     @@DentroCima:
-    slti t2, a1, 240
+    slti t2, Ry, 240
     bnez t2, @@DentroBaixo
     nop
-    li a1, 239
+    li Ry, 239
     @@DentroBaixo:
 .endmacro
 
