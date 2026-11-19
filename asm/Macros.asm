@@ -312,14 +312,18 @@ nop
     or t2, t2, t5 ; Ay, Ax+L
     sw t2, 0x1810(s0) ;mandei o B
     
-    add t1, t0, t1
-    sll t1, t1, 0x10
+    add t4, t0, t1
+    sll t1, t4, 0x10
     or t2, t1, t3 ; Ay+H, Ax
     sw t2, 0x1810(s0) ;mandei o C
 
-    add t2, t3, t4
-    or t1, t1, t2 ; Ay+H, Ax+L
-    sw t1, 0x1810(s0)
+    
+
+    
+    PontoDentroTela t5, t4
+    sll t4, t4, 0x10
+    or t4, t4, t5 ; Ay+H, Ax+L
+    sw t4, 0x1810(s0)
 
 .endmacro
 
@@ -360,24 +364,24 @@ nop
 .macro PontoDentroTela, Rx, Ry
 
 
-    bgez Rx, @@DentroEsquerda
+    bgez Rx, @@DentroE
     nop
     move Rx, zero
-    @@DentroEsquerda:
-    slti t2, Rx, 320
-    bnez t2, @@DentroDireita
+    @@DentroE:
+    slti v0, Rx, 320
+    bnez v0, @@DentroD
     nop
     li Rx, 319
-    @@DentroDireita:
-    bgez Ry, @@DentroCima
+    @@DentroD:
+    bgez Ry, @@DentroC
     nop
     move Ry, zero
-    @@DentroCima:
-    slti t2, Ry, 240
-    bnez t2, @@DentroBaixo
+    @@DentroC:
+    slti v0, Ry, 240
+    bnez v0, @@DentroB
     nop
     li Ry, 239
-    @@DentroBaixo:
+    @@DentroB:
 .endmacro
 
 
