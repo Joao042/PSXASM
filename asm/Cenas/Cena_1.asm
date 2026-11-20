@@ -5,3 +5,4 @@ Colisao Cursor, Obj1
 
 ;;Update
 DireitaPara Cena_2
+EsquerdaPara Cena_0

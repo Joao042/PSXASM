@@ -1,3 +1,4 @@
+
 ;;OnCreate
 ImgOnCreate Layer1
 
@@ -7,7 +8,7 @@ ImgOnCreate Layer1
 Colisao Cursor, Obj2
 EsquerdaPara Cena_1
 
-    SetTimer 65
+    SetTimer Timer, 600
     lw t1, Timer+4(s1)
     nop
     xori t1, 1
@@ -15,3 +16,4 @@ EsquerdaPara Cena_1
     nop
     Img Layer_4_D
     @@NaoAtingiuTm:
+
