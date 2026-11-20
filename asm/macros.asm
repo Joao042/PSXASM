@@ -64,3 +64,16 @@
     xori    t1, t1, 1                   ; Atualiza qual esta atras
     sw      t1, Back(s1)
 .endmacro
+
+.macro SelectBuffer
+    lw      t0, Back(s1)
+    nop
+    move    s3, zero                    
+    beqz    t0, By                      ; Se t0 = 0, buffer 0
+    nop
+    li      s3, 240                     ; Se !=, buffer 1
+
+    By:
+    WaitGPU
+    ;DrawBufferArea                     ; Desenha no buffer selecionado
+.endmacro
