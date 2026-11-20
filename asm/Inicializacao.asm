@@ -1,6 +1,13 @@
-;; ============================================================
-;; Inicialização de Variáveis, Controles e VBlank
-;; ============================================================
+
+
+.definelabel UserRam, 0x80020000
+.definelabel ObjetosRam, 0x80050000
+    lui     s0, 0x1F80          ; IO_BASE
+    li      sp, 0x801FFF00      ;stack pointer
+    li      s1, UserRam
+    li      s2, ObjetosRam
+    
+.include "asm\Macros.asm"
 
 ; Offsets em UserRam
 Once      equ 0x000
@@ -13,7 +20,7 @@ ClickX    equ 0x280
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 Cursor equ 0x104
-CreateCursor Cursor, 50, 50, 1
+CreateCursor Cursor, 319, 0, 1
 
 Obj1 equ 0x120
 CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00

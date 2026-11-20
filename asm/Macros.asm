@@ -270,11 +270,8 @@ jalr Index
 nop
 .endmacro
 
-.macro Retangulo, P, C
+.macro Retangulo, P, C ; C COR 0X00bbggrr
     WaitGPUIdle
-
-    
-
 
     
     li t0, 0x28000000
@@ -308,12 +305,12 @@ nop
     sw t2, 0x1810(s0) ;mandei o A
 
     add t5, t3, t4; Guarda Ax+L
-    sll t2, t0, 0x10
+    sll t2, t0, 16
     or t2, t2, t5 ; Ay, Ax+L
     sw t2, 0x1810(s0) ;mandei o B
     
     add t4, t0, t1
-    sll t1, t4, 0x10
+    sll t1, t4, 16
     or t2, t1, t3 ; Ay+H, Ax
     sw t2, 0x1810(s0) ;mandei o C
 
@@ -321,11 +318,12 @@ nop
 
     
     PontoDentroTela t5, t4
-    sll t4, t4, 0x10
+    sll t4, t4, 16
     or t4, t4, t5 ; Ay+H, Ax+L
     sw t4, 0x1810(s0)
 
 .endmacro
+
 
 .macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
     li      t0, Ax ; Ancora X
@@ -361,6 +359,8 @@ nop
     sw      zero, Nome+20(s2) ; stat
 .endmacro
 
+
+
 .macro PontoDentroTela, Rx, Ry
 
 
@@ -384,14 +384,34 @@ nop
     @@DentroB:
 .endmacro
 
+.macro SetTimer, TAlvo
+
+;;1120 - tempo atual
+;;1124 - modo
+;;1128 - valor alvo
+li t0, TAlvo
+sh t0, 0x1128(s0)
+li t0, 0x0208 
+sw t0, 0x1124(s0)
+.endmacro
+
+
 
 .macro Draw
     SelectBuffer
     CantosdaTela
+
     
     CenaControl s4
-   
-    Retangulo Cursor, Obj2
+    lw t0, 0x1124(s0)
+    nop
+    srl t0, t0, 11
+    nop
+    beqz t0, @@NTempo
+    nop
+    Img Layer_4_D
+    @@NTempo: 
+
     .include "asm\HUD.asm"
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro
