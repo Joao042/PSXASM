@@ -396,29 +396,32 @@ sw t0, 0x1124(s0) ;;modo free run
 .endmacro
 
 .macro SetTimer, TAlvo
+lw t0, Timer+4(s1)
+nop
+beqz t0, @@fim
+nop
+lw t0, Timer(s1)
+nop
+bnez t0, @@comeco
+nop
+li t0, TAlvo
+j @@fim
+nop
+@@comeco:
+lw t1, 0x1124(s0)
+nop
+srl t1, t1, 12
+andi t1, 1
+beqz t1, @@fim
+nop
+subi t0, 1
+bnez t0, @@fim
+nop
+sw zero, Timer+4(s1)
+@@fim:
+sw t0, Timer(s1)
 
-lw t1, Timer_Alvo(s1)
-nop
-bnez t1, @@fimT
-nop
 
-li t2, TAlvo
-li t1, 0
-sw zero, 0x1120(s0)
-
-@@NTempo: 
-lw t0, 0x1124(s0)
-nop
-srl t0, t0, 12
-andi t0, t0, 1
-beqz t0, @@NTempo
-nop
-subi t2, 1
-bnez t2, @@NTempo
-nop
-@@fimT:
-li t1, 1
-sw t1, Timer_Alvo(s1)
 .endmacro
 
 

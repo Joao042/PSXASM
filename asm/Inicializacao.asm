@@ -19,11 +19,14 @@ Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
-Timer_Alvo equ 0x400
+Timer equ 0x400
 
 ;;Inicializa Timer
 InitTimer
-sw zero, Timer_Alvo(s1)
+sw zero, Timer(s1)
+li t0, 1
+sw t0, Timer+4(s1)
+
 
 
 ; Offsets em ObjetosRam
