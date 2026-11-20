@@ -44,8 +44,8 @@ ProgramStart:
 ; ============================================================
 ; Loop Principal: Lê Entrada -> Desenha no Back Buffer -> VBlank -> Swap
 ; ============================================================
-SetTimer 65535
-nop
+
+
 main:
     Read
     Draw

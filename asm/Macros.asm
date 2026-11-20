@@ -384,35 +384,56 @@ nop
     @@DentroB:
 .endmacro
 
-.macro SetTimer, TAlvo
-
+.macro InitTimer ;;executa uma vez - fora do loop
 ;;1120 - tempo atual
 ;;1124 - modo
 ;;1128 - valor alvo
-li t0, TAlvo
-sh t0, 0x1128(s0)
-li t0, 0x0208 
-sw t0, 0x1124(s0)
+
+;; 0(free run)01(free run)0(Reseta no estouro)0001(IRQs)10(sysclock/8)00
+;;0010 0001 1000 = 218h
+li t0, 0x218
+sw t0, 0x1124(s0) ;;modo free run
+.endmacro
+
+.macro SetTimer, TAlvo
+
+lw t1, Timer_Alvo(s1)
+nop
+bnez t1, @@fimT
+nop
+
+li t2, TAlvo
+li t1, 0
+sw zero, 0x1120(s0)
+
+@@NTempo: 
+lw t0, 0x1124(s0)
+nop
+srl t0, t0, 12
+andi t0, t0, 1
+beqz t0, @@NTempo
+nop
+subi t2, 1
+bnez t2, @@NTempo
+nop
+@@fimT:
+li t1, 1
+sw t1, Timer_Alvo(s1)
 .endmacro
 
 
 
+
+
+
+
 .macro Draw
+
     SelectBuffer
     CantosdaTela
-
-    
     CenaControl s4
-    lw t0, 0x1124(s0)
-    nop
-    srl t0, t0, 11
-    nop
-    beqz t0, @@NTempo
-    nop
-    Img Layer_4_D
-    @@NTempo: 
-
     .include "asm\HUD.asm"
+
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro
 

@@ -9,18 +9,28 @@
     
 .include "asm\Macros.asm"
 
+
+
+
+
 ; Offsets em UserRam
 Once      equ 0x000
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
+Timer_Alvo equ 0x400
+
+;;Inicializa Timer
+InitTimer
+sw zero, Timer_Alvo(s1)
+
 
 ; Offsets em ObjetosRam
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 Cursor equ 0x104
-CreateCursor Cursor, 319, 0, 1
+CreateCursor Cursor, 160, 120, 1
 
 Obj1 equ 0x120
 CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
