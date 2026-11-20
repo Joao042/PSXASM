@@ -65,6 +65,25 @@
     sw      t1, Back(s1)
 .endmacro
 
+.macro DrawBufferArea
+    sll     t1, s3, 10                  ; Define (0, Ybuffer) X1 e Y1
+    lui     t2, 0xE300
+    or      t1, t1, t2
+    sw      t1, 0x1810(s0)
+
+    addiu   t1, s3, 239                 
+    sll     t1, t1, 10
+    ori     t1, t1, 319                 ; Define (319, Ybuffer+219) X2 e Y2
+    lui     t2, 0xE400
+    or      t1, t1, t2
+    sw      t1, 0x1810(s0)
+
+    sll     t1, s3, 11                  ; Define o referencial de cada poligono com Ybuffer
+    lui     t2, 0xE500
+    or      t1, t1, t2
+    sw      t1, 0x1810(s0)
+.endmacro
+
 .macro SelectBuffer
     lw      t0, Back(s1)
     nop
@@ -75,5 +94,5 @@
 
     By:
     WaitGPU
-    ;DrawBufferArea                     ; Desenha no buffer selecionado
+    DrawBufferArea                     ; Desenha no buffer selecionado
 .endmacro
