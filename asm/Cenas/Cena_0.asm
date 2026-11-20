@@ -1,11 +1,13 @@
 
 ;;OnCreate
-ImgOnCreate Layer1
+Img Layer1
 
 
 
 ;;Update
-Colisao Cursor, Obj2
+Retangulo Obj2, Obj2
+Colisao Cursor, Obj1
+ColisaoCCaixa Obj2, Obj1
 EsquerdaPara Cena_1
 
     SetTimer Timer, 600

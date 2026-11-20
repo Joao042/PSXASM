@@ -278,7 +278,7 @@ jalr Index
 nop
 .endmacro
 
-.macro Retangulo, P, C ; C COR 0X00bbggrr
+.macro Retangulo, P, C 
     WaitGPUIdle
 
     
@@ -438,6 +438,67 @@ nop
     sw t0, Timer+4(s1)
 .endmacro
 
+.macro ColisaoCCaixa, C1, C2
+;;;;;A
+lw t0, C1(s2)    ;Px
+lw t1, C1+4(s2)  ;Py
+ColisaoPCaixa t0, t1, C2
+;;;;;B
+lw t4, C1+8(s2)  ;CL
+lw t0, C1(s2)    ;Px
+lw t1, C1+4(s2)  ;Py
+add t0, t0, t4
+ColisaoPCaixa t0, t1, C2
+;;;;;C
+lw t5, C1+12(s2) ;CH
+lw t1, C1+4(s2)  ;Py
+lw t0, C1(s2)    ;Px
+add t1, t1, t5
+ColisaoPCaixa t0, t1, C2
+;;;;;D
+lw t4, C1+8(s2)  ;CL
+lw t5, C1+12(s2) ;CH
+lw t0, C1(s2)    ;Px
+lw t1, C1+4(s2)  ;Py
+add t0, t0, t4
+add t1, t1, t5
+ColisaoPCaixa t0, t1, C2
+
+.endmacro
+
+
+.macro ColisaoPCaixa, RPx,RPy, C
+
+
+lw t2, C(s2)    ;CAx
+lw t3, C+4(s2)  ;CAy
+lw t4, C+8(s2)  ;CL
+lw t5, C+12(s2) ;CH
+
+slt t6, RPx, t2 ; Px < Ax -xori-> Px >= Ax
+bnez t6, @@NaoEsquerda
+nop
+move RPx, t2
+@@NaoEsquerda:
+add t2, t2, t4
+slt t6, RPx, t2
+beqz t6, @@NaoDireita
+nop
+move RPx, t2
+@@NaoDireita:
+slt t6, RPy, t3
+bnez t6, @@NaoBaixo
+nop
+move RPy, t3
+@@NaoBaixo: 
+add t3, t3, t5
+slt t6, RPy, t3
+beqz t6, @@NaoCima
+nop
+move RPy, t3
+@@NaoCima:
+
+.endmacro
 
 
 
@@ -450,6 +511,7 @@ nop
     SelectBuffer
     CantosdaTela
     CenaControl s4
+    ;ColisaoCCaixa Obj1, Obj2
     .include "asm\HUD.asm"
 
     WaitGPUIdle                 ; quadro completo antes da troca
