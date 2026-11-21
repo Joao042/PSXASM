@@ -7,7 +7,7 @@ Img Layer1
 ;;Update
 Retangulo Obj2, Obj2
 Colisao Cursor, Obj1
-ColisaoCCaixa Obj2, Obj1
+
 EsquerdaPara Cena_1
 
     SetTimer Timer, 600

@@ -186,6 +186,67 @@
     Retangulo C, C
 .endmacro
 
+.macro ColisaoRet, C0, C
+
+    ;;A ideia é verificar os eixos
+    ;;
+    ;;se, 
+    ;;  A0x+L0 >= Ax E
+    ;;  (Aoy+Ho <= Ay ou A0y >= Ay+H)
+    ;;então,
+    ;;  A0x+L0 = Ax
+    ;;  A0x = Ax - L0 -> novo valor
+    ;;
+    ;;se,
+    ;;  A0x<= Ax+L E
+    ;;  (Aoy+Ho <= Ay ou A0y >= Ay+H)
+    ;;então,
+    ;;   A0x = Ax+L   -> novo valor
+    ;;
+    ;;se,
+    ;;  A0y+H0 >= Ay E
+    ;;  (A0x+L0 >= Ax ou A0x <= Ax+L)
+    ;;então,
+    ;;  A0y = Ay - H0 -> novo valor
+    ;;
+    ;;se,
+    ;;  A0y <= Ay+H E
+    ;;  (A0x+L0 >= Ax ou A0x <= Ax+L)
+    ;;então,
+    ;;  A0y = Ay + H -> novo valor
+
+    ;C0
+    lw t0, C0(s2)   ;x
+    lw t1, C0+4(s2) ;y
+    lw t2, C0+8(s2) ;L
+    lw t3, C0+12(s2);H
+    ;C
+    lw t4, C(s2)    ;x
+    lw t5, C+4(s2)  ;y
+    ;lw t6, C+8(s2)  ;L
+    lw t7, C+12(s2) ;H
+    ;
+    add t0, t0, t2 ; A0x + L0
+    slt v0, t4, t0
+    checkY t1, t5, t3, t7, v1 
+    and v0, v0, v1
+    beqz v0, @@NED
+    nop
+    sub v0, t0, t2
+    sw v0, C0(s2)
+    @@NED:
+    
+    
+.endmacro
+
+.macro checkY, A0y, Ay, H0, H, Resultado
+    add t0, A0y, H0
+    add t4, Ay, H
+    slt t2, t0, Ay
+    slt t5, A0y, t1
+    or Resultado, t2, t5
+.endmacro
+
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
 lw t1, Cursor+4(s2);Cursor Y
@@ -438,67 +499,7 @@ nop
     sw t0, Timer+4(s1)
 .endmacro
 
-.macro ColisaoCCaixa, C1, C2
-;;;;;A
-lw t0, C1(s2)    ;Px
-lw t1, C1+4(s2)  ;Py
-ColisaoPCaixa t0, t1, C2
-;;;;;B
-lw t4, C1+8(s2)  ;CL
-lw t0, C1(s2)    ;Px
-lw t1, C1+4(s2)  ;Py
-add t0, t0, t4
-ColisaoPCaixa t0, t1, C2
-;;;;;C
-lw t5, C1+12(s2) ;CH
-lw t1, C1+4(s2)  ;Py
-lw t0, C1(s2)    ;Px
-add t1, t1, t5
-ColisaoPCaixa t0, t1, C2
-;;;;;D
-lw t4, C1+8(s2)  ;CL
-lw t5, C1+12(s2) ;CH
-lw t0, C1(s2)    ;Px
-lw t1, C1+4(s2)  ;Py
-add t0, t0, t4
-add t1, t1, t5
-ColisaoPCaixa t0, t1, C2
 
-.endmacro
-
-
-.macro ColisaoPCaixa, RPx,RPy, C
-
-
-lw t2, C(s2)    ;CAx
-lw t3, C+4(s2)  ;CAy
-lw t4, C+8(s2)  ;CL
-lw t5, C+12(s2) ;CH
-
-slt t6, RPx, t2 ; Px < Ax -xori-> Px >= Ax
-bnez t6, @@NaoEsquerda
-nop
-move RPx, t2
-@@NaoEsquerda:
-add t2, t2, t4
-slt t6, RPx, t2
-beqz t6, @@NaoDireita
-nop
-move RPx, t2
-@@NaoDireita:
-slt t6, RPy, t3
-bnez t6, @@NaoBaixo
-nop
-move RPy, t3
-@@NaoBaixo: 
-add t3, t3, t5
-slt t6, RPy, t3
-beqz t6, @@NaoCima
-nop
-move RPy, t3
-@@NaoCima:
-
-.endmacro
 
 
 
@@ -511,7 +512,7 @@ move RPy, t3
     SelectBuffer
     CantosdaTela
     CenaControl s4
-    ;ColisaoCCaixa Obj1, Obj2
+    ColisaoRet Obj1, Obj2
     .include "asm\HUD.asm"
 
     WaitGPUIdle                 ; quadro completo antes da troca
