@@ -94,5 +94,23 @@
 
     By:
     WaitGPU
-    DrawBufferArea                     ; Desenha no buffer selecionado
+    DrawBufferArea                      ; Desenha no buffer selecionado
+.endmacro
+
+.macro LimitesTela
+    lw      t0, Cursor(s2)              ; Carrega X do cursor
+    lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor
+    slti    t2, t0, OF                  ; Limita canto esquerdo
+    sw      t2, CantosTela(s2)
+
+    slti    t2, t0, 320 - OF            ; Limita canto direito
+    xori    t2, 1
+    sw      t2, CantosTela + 4(s2)
+
+    slti    t2, t1, OF                  ; Limita canto superior
+    sw      t2, CantosTela + 8(s2)
+
+    slti    t2, t1, 240 - OF            ; Limita canto inferior
+    xori    t2, 1
+    sw      t2, CantosTela + 12(s2)
 .endmacro
