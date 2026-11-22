@@ -20,16 +20,18 @@
 
     .org 0x80010000
 
-.definelabel UserRam, 0x80020000
-
 ;==========Variaveis Globais=========
 
-CursorX     equ 0x104
-CursorY     equ 0x108
-Back        equ 0x11C
-PadBuf1     equ 0x200
-PadBuf2     equ 0x240
-SPEED       equ 2
+.definelabel UserRam, 0x80020000
+Back         equ 0x100
+PadBuf1      equ 0x200
+PadBuf2      equ 0x240
+SPEED        equ 2
+
+.definelabel ObjetRam, 0x80050000
+Cursor       equ 0x100                   ; 0xYYYYXXXX
+CantosTela   equ 0x104
+OF           equ 16
 
 .include "asm\macros.asm"
 
@@ -37,6 +39,7 @@ ProgramStart:
     lui     s0, 0x1F80                   ; IO_Base
     li	    sp, 0x8001FFF00
     li      s1, UserRam
+    li      s2, ObjetRam
 
 ;=============Config GPU=============
 
