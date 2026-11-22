@@ -500,7 +500,17 @@ nop
 .endmacro
 
 
+.macro Gravidade, C, G
+    lw t0, C+4(s2)
+    li t1, 230
+    addi t0, t0, G
+    beq t0, t1, @@Chao
+    nop
+    sw t0, C+4(s2)
+    @@Chao:
 
+    
+.endmacro
 
 
 
@@ -513,6 +523,7 @@ nop
     CantosdaTela
     CenaControl s4
     ColisaoRet Obj1, Obj2
+    Gravidade Obj1, 1
     .include "asm\HUD.asm"
 
     WaitGPUIdle                 ; quadro completo antes da troca
