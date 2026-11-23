@@ -100,17 +100,17 @@
 .macro LimitesTela
     lw      t0, Cursor(s2)              ; Carrega X do cursor
     lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor
-    slti    t2, t0, OF                  ; Limita canto esquerdo
+    slti    t2, t0, OF                  ; Verifica se cursor no canto esquerdo
     sw      t2, CantosTela(s2)
 
-    slti    t2, t0, 320 - OF            ; Limita canto direito
+    slti    t2, t0, 320 - OF            ; Verifica canto esquerdo
     xori    t2, 1
     sw      t2, CantosTela + 4(s2)
 
-    slti    t2, t1, OF                  ; Limita canto superior
+    slti    t2, t1, OF                  ; Verifica canto de cima
     sw      t2, CantosTela + 8(s2)
 
-    slti    t2, t1, 240 - OF            ; Limita canto inferior
+    slti    t2, t1, 240 - OF            ; Verifica canto de baixo
     xori    t2, 1
     sw      t2, CantosTela + 12(s2)
 .endmacro
@@ -130,5 +130,43 @@
     sw      t0, Once(s1)
     ImgFundo Layer                      ; Resultado do loop = desenha em ambos buffers
 
-    @@Sair
+    @@Sair:
+    li      t0, 2                       ; Recarrega once para proximo uso
+    sw      t0, Once(s1)
+.endmacro
+
+.macro EsquerdaPara, Cena 
+    lw      t0, CantosTela(s2)          ; Carrega variavel respectiva do cursor
+    nop
+    beq     t0, zero, @@Sair            ; Se = 0, nao ta no canto
+    nop
+    li      s4, Cena                    ; Se = 1, carrega a cena em s4
+    @@Sair:
+.endmacro
+
+.macro DireitaPara, Cena 
+    lw      t0, CantosTela + 4(s2)
+    nop
+    beq     t0, zero, @@Sair
+    nop
+    li      s4, Cena
+    @@Sair:
+.endmacro
+
+.macro CimaPara, Cena 
+    lw      t0, CantosTela + 8(s2)
+    nop
+    beq     t0, zero, @@Sair
+    nop
+    li      s4, Cena
+    @@Sair:
+.endmacro
+
+.macro BaixoPara, Cena 
+    lw      t0, CantosTela + 12(s2)
+    nop
+    beq     t0, zero, @@Sair
+    nop
+    li      s4, Cena
+    @@Sair:
 .endmacro
