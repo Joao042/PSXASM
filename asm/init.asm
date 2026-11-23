@@ -2,19 +2,16 @@
 
 li      s3, 0                           ; Mostra 0
 li      t0, 1                           ; Desenha em 1
-sw      t0, Back(s1)
+sb      t0, Back(s1)
 
 ;============Iniciar Once============
 
 li      t0, 2
-sw      t0, Once(s1)
+sb      t0, Once(s1)
 
 ;============Limites Tela============
 
-sw      zero, CantosTela(s2)
-sw      zero, CantosTela + 4(s2)
-sw      zero, CantosTela + 8(s2)
-sw      zero, CantosTela + 12(s2)
+sw      zero, CantosTela(s2)            ; Inicializa os 4 bytes com 0
 
 ;===========Posicao Cursor===========
 
@@ -25,7 +22,7 @@ sw      t0, Cursor + 4(s2)
 
 ;===========Primeira Cena============
 
-; li      s4, Cena0
+; li    s4, Cena0
 
 ;==========Iniciar Controles=========
 

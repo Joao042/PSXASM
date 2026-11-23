@@ -59,10 +59,10 @@
     li      t1, 0x03000000              ; Display on
     sw      t1, 0x1814(s0)
 
-    lw      t1, Back(s1)                ; Pega o buffer que esta sendo exibido
+    lb      t1, Back(s1)                ; Pega o buffer que esta sendo exibido
     nop
     xori    t1, t1, 1                   ; Atualiza qual esta atras
-    sw      t1, Back(s1)
+    sb      t1, Back(s1)
 .endmacro
 
 .macro DrawBufferArea
@@ -85,7 +85,7 @@
 .endmacro
 
 .macro SelectBuffer
-    lw      t0, Back(s1)
+    lb      t0, Back(s1)
     nop
     move    s3, zero                    
     beqz    t0, By                      ; Se t0 = 0, buffer 0
@@ -101,18 +101,18 @@
     lw      t0, Cursor(s2)              ; Carrega X do cursor
     lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor
     slti    t2, t0, OF                  ; Verifica se cursor no canto esquerdo
-    sw      t2, CantosTela(s2)
+    sb      t2, CantosTela(s2)
 
     slti    t2, t0, 320 - OF            ; Verifica canto esquerdo
     xori    t2, 1
-    sw      t2, CantosTela + 4(s2)
+    sb      t2, CantosTela + 1(s2)
 
     slti    t2, t1, OF                  ; Verifica canto de cima
-    sw      t2, CantosTela + 8(s2)
+    sb      t2, CantosTela + 2(s2)
 
     slti    t2, t1, 240 - OF            ; Verifica canto de baixo
     xori    t2, 1
-    sw      t2, CantosTela + 12(s2)
+    sb      t2, CantosTela + 3(s2)
 .endmacro
 
 .macro ImgFundo, Label                  ; Envia o fundo pra GPU constante
@@ -121,22 +121,22 @@
 .endmacro
 
 .macro ImgFundoFixa, Layer              ; Envia o fundo uma vez
-    lw      t0, Once(s1)                ; Inicia em 2
+    lb      t0, Once(s1)                ; Inicia em 2
     nop
     beq		t0, zero, @@Sair            ; Se ja desenhou, sai
     nop
 
     subi	t0, 1
-    sw      t0, Once(s1)
+    sb      t0, Once(s1)
     ImgFundo Layer                      ; Resultado do loop = desenha em ambos buffers
 
     @@Sair:
     li      t0, 2                       ; Recarrega once para proximo uso
-    sw      t0, Once(s1)
+    sb      t0, Once(s1)
 .endmacro
 
 .macro EsquerdaPara, Cena 
-    lw      t0, CantosTela(s2)          ; Carrega variavel respectiva do cursor
+    lb      t0, CantosTela(s2)          ; Carrega variavel respectiva do cursor
     nop
     beq     t0, zero, @@Sair            ; Se = 0, nao ta no canto
     nop
@@ -145,7 +145,7 @@
 .endmacro
 
 .macro DireitaPara, Cena 
-    lw      t0, CantosTela + 4(s2)
+    lb      t0, CantosTela + 1(s2)
     nop
     beq     t0, zero, @@Sair
     nop
@@ -154,7 +154,7 @@
 .endmacro
 
 .macro CimaPara, Cena 
-    lw      t0, CantosTela + 8(s2)
+    lb      t0, CantosTela + 2(s2)
     nop
     beq     t0, zero, @@Sair
     nop
@@ -163,7 +163,7 @@
 .endmacro
 
 .macro BaixoPara, Cena 
-    lw      t0, CantosTela + 12(s2)
+    lb      t0, CantosTela + 3(s2)
     nop
     beq     t0, zero, @@Sair
     nop
