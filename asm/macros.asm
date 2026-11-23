@@ -170,3 +170,16 @@
     li      s4, Cena
     @@Sair:
 .endmacro
+
+.macro Draw 
+    SelectBuffer
+    LimitesTela
+    jalr     s4
+    nop
+    .include "asm\hud.asm"
+    WaitGPU
+.endmacro
+
+.macro Read 
+    ; controlador
+.endmacro
