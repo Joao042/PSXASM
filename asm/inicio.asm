@@ -24,6 +24,7 @@
 
 .definelabel UserRam, 0x80020000
 Back         equ 0x100
+Once         equ 0x104
 PadBuf1      equ 0x200
 PadBuf2      equ 0x240
 SPEED        equ 2

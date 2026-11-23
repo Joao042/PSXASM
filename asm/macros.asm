@@ -114,3 +114,21 @@
     xori    t2, 1
     sw      t2, CantosTela + 12(s2)
 .endmacro
+
+.macro ImgFundo, Label                  ; Envia o fundo pra GPU constante
+    li      a0, Layer
+    DmaSend
+.endmacro
+
+.macro ImgFundoFixa, Layer              ; Envia o fundo uma vez
+    lw      t0, Once(s1)                ; Inicia em 2
+    nop
+    beq		t0, zero, @@Sair            ; Se ja desenhou, sai
+    nop
+
+    subi	t0, 1
+    sw      t0, Once(s1)
+    ImgFundo Layer                      ; Resultado do loop = desenha em ambos buffers
+
+    @@Sair
+.endmacro
