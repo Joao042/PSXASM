@@ -38,7 +38,7 @@ OF           equ 16
 
 ProgramStart:
     lui     s0, 0x1F80                   ; IO_Base
-    li	    sp, 0x8001FFF00
+    li	    sp, 0x801FFF00
     li      s1, UserRam
     li      s2, ObjetRam
 
@@ -71,5 +71,6 @@ main:
 
     .include "asm\controlador_cenas.asm"
 
+    .align   2048
 ProgramEnd:
 .close
