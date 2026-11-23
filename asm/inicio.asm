@@ -59,13 +59,17 @@ ProgramStart:
 
 ;============Inicializacao===========
 
+.include "asm\init.asm"
+
 main:
 
-    ;read
-    ;draw
+    Read
+    Draw
     Troca
     j main
     nop
+
+    .include "asm\controlador_cenas.asm"
 
 ProgramEnd:
 .close
