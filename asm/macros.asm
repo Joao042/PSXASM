@@ -4,7 +4,7 @@
 @@g:
     lw      t0, 0x1814(s0)              ; Recebe status gpu
     nop
-    lui     t1, 0x14                    ; 1 = Pode DMA, 4 = Pode comando
+    lui     t1, 0x1400                  ; 1 = Pode DMA, 4 = Pode comando
     and     t0, t0, t1                  ; Compara (zera o lixo)
     bne     t0, t1, @@g                 ; Se !=, refaz
     nop
@@ -14,10 +14,10 @@
 @@w:
     move    a0, s6                      ; Passa o handle
     li      t1, 0x0B                    ; Funcao testEvent
-    li      t2, 0x0B
+    li      t2, 0xB0
     jalr    t2
     nop
-    bnez    v0, @@w                     ; Se != 0, refaz
+    beqz    v0, @@w                     ; Se != 0, refaz
     nop
 .endmacro
 
@@ -29,7 +29,7 @@
 
     lw      t0, 0x10F0(s0)              ; Carrega reg de controle DMA
     nop
-    ori		t0, t0, 0x08                ; Habilita DMA2
+    ori		t0, t0, 0x0800              ; Habilita DMA2
     sw      t0, 0x10F0(s0)
 
     li		t1, 0x1FFFFFFF
@@ -37,12 +37,12 @@
     sw      t0, 0x10A0(s0)              ; Inicio da linked-list
     sw      zero, 0x10A4(s0)            ; Zera cont de blocos
     li      t0, 0x01000401              ; Ram para GPU, modo linked-list
-    sw      zero, 0x10A8(s0)
+    sw      t0, 0x10A8(s0)
 
     @@wait_dma:
         lw      t0, 0x10A8(s0)          ; Carrega bit 24 do DMA2
         nop                             ; 1 = transferindo, 0 = terminado
-        lui     t1, 0x01              
+        lui     t1, 0x0100              
         and     t0, t0, t1
         bnez    t0, @@wait_dma          ; Se transferindo, refaz
         nop
@@ -53,7 +53,7 @@
     WaitVBlank
 
     sll     t1, s3, 10                  ; Move Y (s3) para o campo correpondente
-    lui     t2, 0x05                    ; Funcao Start of Display Area
+    lui     t2, 0x0500                  ; Funcao Start of Display Area
     or      t1, t1, t2
     sw      t1, 0x1814(s0)              ; Exibe buffer desenhado
     li      t1, 0x03000000              ; Display on
@@ -88,11 +88,11 @@
     lb      t0, Back(s1)
     nop
     move    s3, zero                    
-    beqz    t0, By                      ; Se t0 = 0, buffer 0
+    beqz    t0, @@By                      ; Se t0 = 0, buffer 0
     nop
     li      s3, 240                     ; Se !=, buffer 1
 
-    By:
+    @@By:
     WaitGPU
     DrawBufferArea                      ; Desenha no buffer selecionado
 .endmacro
@@ -115,7 +115,7 @@
     sb      t2, CantosTela + 3(s2)
 .endmacro
 
-.macro ImgFundo, Label                  ; Envia o fundo pra GPU constante
+.macro ImgFundo, Layer                  ; Envia o fundo pra GPU constante
     li      a0, Layer
     DmaSend
 .endmacro
@@ -131,8 +131,6 @@
     ImgFundo Layer                      ; Resultado do loop = desenha em ambos buffers
 
     @@Sair:
-    li      t0, 2                       ; Recarrega once para proximo uso
-    sb      t0, Once(s1)
 .endmacro
 
 .macro EsquerdaPara, Cena 
@@ -141,6 +139,9 @@
     beq     t0, zero, @@Sair            ; Se = 0, nao ta no canto
     nop
     li      s4, Cena                    ; Se = 1, carrega a cena em s4
+
+    li      t0, 2                       ; Recarrega once para proximo uso
+    sb      t0, Once(s1)
     @@Sair:
 .endmacro
 
@@ -150,6 +151,9 @@
     beq     t0, zero, @@Sair
     nop
     li      s4, Cena
+
+    li      t0, 2                       
+    sb      t0, Once(s1)
     @@Sair:
 .endmacro
 
@@ -159,6 +163,9 @@
     beq     t0, zero, @@Sair
     nop
     li      s4, Cena
+
+    li      t0, 2                      
+    sb      t0, Once(s1)
     @@Sair:
 .endmacro
 
@@ -168,6 +175,9 @@
     beq     t0, zero, @@Sair
     nop
     li      s4, Cena
+
+    li      t0, 2                       
+    sb      t0, Once(s1)
     @@Sair:
 .endmacro
 
