@@ -1,9 +1,8 @@
 ;; ============================================================
 ;; Macros da GPU e Sistema
 ;; ============================================================
-
 .macro WaitGPUIdle                          ; bit 28 (FIFO vazio) + bit 26 (pronto)
-@@g:
+    @@g:
     lw      t0, 0x1814(s0)
     nop
     lui     t1, 0x1400
@@ -104,14 +103,23 @@
     DrawArea
 .endmacro
 
-
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
     lw      t0, P(s2)               ; Px
     lw      t1, P+4(s2)             ; Py
     lw      t2, C(s2)               ; Ax
     lw      t3, C+4(s2)             ; Ay
-    lw      t4, C+8(s2)             ; Bx
-    lw      t5, C+12(s2)            ; By
+    lw      t4, C+8(s2)             ; L
+    lw      t5, C+12(s2)            ; H
+    nop
+    
+    srl t6, t5, 0x1 ; Valor de H/2
+    sub t3, t3, t6 ; Ay-H/2
+    
+    srl t7, t4, 0x1 ; Valor de L/2
+    sub t2, t2, t7 ; Ax-L/2
+
+    add t4, t4, t2 ; Bx
+    add t5, t5, t3 ; By
 
     slt     t6, t0, t2              ; 1 se Px < Ax (fora)
     slt     t7, t1, t3              ; 1 se Py < Ay (fora)
@@ -126,7 +134,118 @@
   
 .endmacro
 
+.macro isDentro_PontoCirculo, P, C
+    lw      t0, P(s2)               ; Px
+    lw      t1, P+4(s2)             ; Py
+    lw      t2, C(s2)               ; Ax
+    lw      t3, C+4(s2)             ; Ay
+    lw      t4, C+8(s2)             ; R
+    nop
+    
+    subu    t0, t0, t2              ; a = Px - Cx
+    subu    t1, t1, t3              ; b = Py - Cy
+    mult    t0, t0
+    mflo    t0                      ; a²
+    nop
+    nop
+    mult    t1, t1
+    mflo    t1                      ; b²
+    nop
+    nop
+    mult    t4, t4
+    mflo    t4                      ; r²
+    nop
 
+    addu    t0, t0, t1              ; a² + b²
+    slt     t2, t0, t4              ; 1 se a² + b² < r²
+    
+.endmacro
+
+.macro Colisao, P,C
+    isDentro_PontoCaixa P, C
+    ; and com var de controle
+    ; se var = 1 e dentro = 1 => t2 = 1
+    lw t3, ClickX(s1)
+
+    nop
+    and t2, t2, t3
+    beqz t2, @@nao
+    nop
+
+    lw t0, P(s2)
+    nop
+    sw t0, C(s2)
+    lw t0, P+4(s2)
+    nop
+    sw t0, C+4(s2)
+
+    Retangulo P, C
+    
+
+    @@nao: 
+    Retangulo C, C
+.endmacro
+
+.macro ColisaoRet, C0, C
+
+    ;;A ideia é verificar os eixos
+    ;;
+    ;;se, 
+    ;;  A0x+L0 >= Ax E
+    ;;  (Aoy+Ho <= Ay ou A0y >= Ay+H)
+    ;;então,
+    ;;  A0x+L0 = Ax
+    ;;  A0x = Ax - L0 -> novo valor
+    ;;
+    ;;se,
+    ;;  A0x<= Ax+L E
+    ;;  (Aoy+Ho <= Ay ou A0y >= Ay+H)
+    ;;então,
+    ;;   A0x = Ax+L   -> novo valor
+    ;;
+    ;;se,
+    ;;  A0y+H0 >= Ay E
+    ;;  (A0x+L0 >= Ax ou A0x <= Ax+L)
+    ;;então,
+    ;;  A0y = Ay - H0 -> novo valor
+    ;;
+    ;;se,
+    ;;  A0y <= Ay+H E
+    ;;  (A0x+L0 >= Ax ou A0x <= Ax+L)
+    ;;então,
+    ;;  A0y = Ay + H -> novo valor
+
+    ;C0
+    lw t0, C0(s2)   ;x
+    lw t1, C0+4(s2) ;y
+    lw t2, C0+8(s2) ;L
+    lw t3, C0+12(s2);H
+    ;C
+    lw t4, C(s2)    ;x
+    lw t5, C+4(s2)  ;y
+    ;lw t6, C+8(s2)  ;L
+    lw t7, C+12(s2) ;H
+    ;
+    add t0, t0, t2 ; A0x + L0
+    slt v0, t4, t0
+    checkY t1, t5, t3, t7, v1 
+    and v0, v0, v1
+    beqz v0, @@NED
+    nop
+    sub v0, t0, t2
+    sw v0, C0(s2)
+    @@NED:
+    
+    
+.endmacro
+
+.macro checkY, A0y, Ay, H0, H, Resultado
+    add t0, A0y, H0
+    add t4, Ay, H
+    slt t2, t0, Ay
+    slt t5, A0y, t1
+    or Resultado, t2, t5
+.endmacro
 
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
@@ -150,6 +269,8 @@ li a0, Label
 DmaSend
 .endmacro
 
+
+;;ImgOnCreate funciona somente uma vez por cena
 .macro ImgOnCreate, Label
     lw t0, Once(s1) ;; inicia com 2
     nop
@@ -168,6 +289,7 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
+    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -179,6 +301,7 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
+    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -190,6 +313,7 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
+    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -201,9 +325,12 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
+    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
+
+
 
 
 
@@ -212,14 +339,192 @@ jalr Index
 nop
 .endmacro
 
+.macro Retangulo, P, C 
+    WaitGPUIdle
+
+    
+    li t0, 0x28000000
+    lw t1, C+16(s2)
+    nop
+    or t0, t0, t1
+    sw t0, 0x1810(s0)
+
+    
+    lw t0, P+4(s2) ; PY
+    lw t1, C+12(s2) ; Valor de H
+    nop
+    srl t2, t1, 0x1 ; Valor de H/2
+    sub t0, t0, t2 ; Py - H/2 - Ax
+    move t6, t0
+
+    
+    lw t3, P(s2) ; PX
+    lw t4, C+8(s2) ; Valor de L
+    nop
+    srl t2, t4, 0x1 ; Valor de L/2
+    sub t3, t3, t2 ; Px-L/2 - Ay
+    move t7, t3
+
+    PontoDentroTela t3, t0
+    
+    
+
+    sll t2, t0, 0x10 ; Desloquei o Py
+    or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
+    sw t2, 0x1810(s0) ;mandei o A
+
+    add t5, t3, t4; Guarda Ax+L
+    sll t2, t0, 16
+    or t2, t2, t5 ; Ay, Ax+L
+    sw t2, 0x1810(s0) ;mandei o B
+    
+    add t4, t0, t1
+    sll t1, t4, 16
+    or t2, t1, t3 ; Ay+H, Ax
+    sw t2, 0x1810(s0) ;mandei o C
+
+    
+
+    
+    PontoDentroTela t5, t4
+    sll t4, t4, 16
+    or t4, t4, t5 ; Ay+H, Ax+L
+    sw t4, 0x1810(s0)
+
+.endmacro
+
+
+.macro CreateObj_Ret, Nome, Ax, Ay, L, H, Cor
+    li      t0, Ax ; Ancora X
+    sw      t0, Nome(s2)
+    li      t0, Ay ; Ancora Y
+    sw      t0, Nome+4(s2) 
+    li      t0, L ; L
+    sw      t0, Nome+8(s2)
+    li      t0, H ; H
+    sw      t0, Nome+12(s2) 
+    li      t0, Cor ; Cor
+    sw      t0, Nome+16(s2) 
+.endmacro
+
+.macro CreateCol_Cir, Nome, Ax, Ay, R
+    li      t0, Ax ; Ancora X
+    sw      t0, Nome(s2) 
+    li      t0, Ay ; Ancora Y
+    sw      t0, Nome+4(s2) 
+    li      t0, R ; R 
+    sw      t0, Nome+8(s2) 
+.endmacro
+
+.macro CreateCursor, Nome, Ax, Ay, spd
+    li      t0, Ax ; pos inicial X
+    sw      t0, Nome(s2)
+    li      t0, Ay ; pos inicial Y
+    sw      t0, Nome+4(s2) 
+    li      t0, spd ; velocidade
+    sw      t0, Nome+8(s2)
+    sw      zero, Nome+12(s2) ; dirx
+    sw      zero, Nome+16(s2) ; diry
+    sw      zero, Nome+20(s2) ; stat
+.endmacro
+
+
+
+.macro PontoDentroTela, Rx, Ry
+
+
+    bgez Rx, @@DentroE
+    nop
+    move Rx, zero
+    @@DentroE:
+    slti v0, Rx, 320
+    bnez v0, @@DentroD
+    nop
+    li Rx, 319
+    @@DentroD:
+    bgez Ry, @@DentroC
+    nop
+    move Ry, zero
+    @@DentroC:
+    slti v0, Ry, 240
+    bnez v0, @@DentroB
+    nop
+    li Ry, 239
+    @@DentroB:
+.endmacro
+
+.macro InitTimer, Nome ;;executa uma vez - fora do loop
+;;1120 - tempo atual
+;;1124 - modo
+;;1128 - valor alvo
+
+;; 0(free run)01(free run)0(Reseta no estouro)0001(IRQs)10(sysclock/8)00
+;;0010 0001 1000 = 218h
+    li t0, 0x218
+    sw t0, 0x1124(s0) ;;modo free run
+    sw zero, Nome(s1) ; TAlvo
+    li t0, 1
+    sw t0, Nome+4(s1) ; 1 = Habilita
+.endmacro
+
+.macro SetTimer, Timer, TAlvo ; 1 = 15,5 ms
+    lw t0, Timer+4(s1)
+    nop
+    beqz t0, @@fim
+    nop
+    lw t0, Timer(s1)
+    nop
+    bnez t0, @@comeco
+    nop
+    li t0, TAlvo
+    j @@fim
+    nop
+    @@comeco:
+    lw t1, 0x1124(s0)
+    nop
+    srl t1, t1, 12
+    andi t1, 1
+    beqz t1, @@fim
+    nop
+    subi t0, 1
+    bnez t0, @@fim
+    nop
+    sw zero, Timer+4(s1)
+    @@fim:
+    sw t0, Timer(s1)
+.endmacro
+
+.macro ResetTimer, Timer
+    li t0, 1
+    sw t0, Timer+4(s1)
+.endmacro
+
+
+.macro Gravidade, C, G
+    lw t0, C+4(s2)
+    li t1, 230
+    addi t0, t0, G
+    beq t0, t1, @@Chao
+    nop
+    sw t0, C+4(s2)
+    @@Chao:
+
+    
+.endmacro
+
+
+
+
 
 
 .macro Draw
+
     SelectBuffer
     CantosdaTela
     CenaControl s4
+    ColisaoRet Obj1, Obj2
+    Gravidade Obj1, 1
     .include "asm\HUD.asm"
-    
 
     WaitGPUIdle                 ; quadro completo antes da troca
 .endmacro

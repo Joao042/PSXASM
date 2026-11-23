@@ -17,28 +17,11 @@
 
     .org 0x80010000
 
-.definelabel UserRam, 0x80020000
 
-; Offsets em UserRam
-Once      equ 0x000
-Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
-PadBuf1   equ 0x200             ; 0x22 bytes
-PadBuf2   equ 0x240             ; 0x22 bytes
-SPEED     equ 1 ;; velocidade do cursor
+.include "asm\Inicializacao.asm"
 
-.definelabel ObjetosRam, 0x80050000
-; Offsets em ObjetosRam
-Cursor   equ 0x104 ;CursorY   equ 0x108 = Cursor + 4 (s2) 
-Caixa     equ 0x120
-CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
-
-.include "asm\Macros.asm"
 
 ProgramStart:
-    lui     s0, 0x1F80          ; IO_BASE
-    li      sp, 0x801FFF00      ;stack pointer
-    li      s1, UserRam
-    li      s2, ObjetosRam
 
     
 ; ------------------------------------------------------------
@@ -57,13 +40,13 @@ ProgramStart:
     li      t0, 0xE1000000      ; Draw mode padrão
     sw      t0, 0x1810(s0)
 
-.include "asm\Inicializacao.asm"
 
 ; ============================================================
 ; Loop Principal: Lê Entrada -> Desenha no Back Buffer -> VBlank -> Swap
 ; ============================================================
-main:
 
+
+main:
     Read
     Draw
     Troca

@@ -1,23 +1,51 @@
-;; ============================================================
-;; Inicialização de Variáveis, Controles e VBlank
-;; ============================================================
 
 
-;; Posição inicial do cursor 
-    li      t0, 160
-    sw      t0, Cursor(s2)
-    li      t0, 120
-    sw      t0, Cursor+4(s2)
+.definelabel UserRam, 0x80020000
+.definelabel ObjetosRam, 0x80050000
+    lui     s0, 0x1F80          ; IO_BASE
+    li      sp, 0x801FFF00      ;stack pointer
+    li      s1, UserRam
+    li      s2, ObjetosRam
+    
+.include "asm\Macros.asm"
 
-; Caixa
-    li      t0, 128 
-    sw      t0, Caixa(s2)
-    li      t0, 88
-    sw      t0, Caixa+4(s2) 
-    li      t0, 192
-    sw      t0, Caixa+8(s2)
-    li      t0, 152
-    sw      t0, Caixa+12(s2) 
+
+
+
+
+; Offsets em UserRam
+Once      equ 0x000
+Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
+PadBuf1   equ 0x200             ; 0x22 bytes
+PadBuf2   equ 0x240             ; 0x22 bytes
+ClickX    equ 0x280
+
+
+;;Inicializa Timer
+Timer equ 0x400
+InitTimer Timer
+
+
+
+
+; Offsets em ObjetosRam
+CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
+
+Cursor equ 0x104
+CreateCursor Cursor, 160, 120, 1
+
+Obj1 equ 0x120
+CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
+
+Obj2 equ 0x200
+CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
+
+Circulo equ 0x134
+CreateCol_Cir Circulo, 160, 120, 10
+
+;LimitesTela
+
+
 ;CantosTela
 ;[0]Esquerda[1]Direita[2]Cima[3]Baixo
     .definelabel OF, 16
@@ -38,6 +66,11 @@
 
 ;;s4 - controle de cena
 li s4, Cena_0 ;; cena inicial
+
+;;ClickX
+    li t0, 1
+    sw t0, ClickX(s1)
+   
 
 
 .include "asm\Bios.asm"
