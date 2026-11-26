@@ -407,6 +407,37 @@ nop
     sw      t0, Nome+16(s2) 
 .endmacro
 
+.macro CreatePad, APad, Tiles
+    lw      t0, APad(s2)
+    lw      t1, APad+4(s2)
+    lw      t2, APad+8(s2)
+    lw      t3, APad+12(s2)
+    lw      t4, APad+16(s2)
+
+    li      t7, Tiles
+    li      t8, Tiles
+
+@@LoopI:
+    beqz    t7, @@NPTT
+    nop
+    add     t0, t0, t2
+    sw      t0, APad(s2)
+@@LoopJ:
+    beqz    t8, @@NPT
+    nop
+    add     t1, t1, t3
+    sw      t1, APad+4(s2)
+    Retangulo APad, APad
+    j @@LoopJ
+@@NPT:
+    j @@LoopI
+@@NPTT:
+
+
+
+
+.endmacro
+
 .macro CreateCol_Cir, Nome, Ax, Ay, R
     li      t0, Ax ; Ancora X
     sw      t0, Nome(s2) 
@@ -512,7 +543,10 @@ nop
     
 .endmacro
 
+.macro ClickLed, 
 
+
+.endmacro
 
 
 
@@ -524,6 +558,7 @@ nop
     CenaControl s4
     ColisaoRet Obj1, Obj2
     Gravidade Obj1, 1
+    CreatePad Pad, 4
     .include "asm\HUD.asm"
 
     WaitGPUIdle                 ; quadro completo antes da troca

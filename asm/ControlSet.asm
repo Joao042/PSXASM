@@ -91,3 +91,9 @@
     xori    t1, t1, 1               ; Inverte ClickX (0 vira 1, 1 vira 0)
     sw      t1, ClickX(s1)
 @@pula:
+
+lbu t0, PadBuf1+3(s1)
+nop
+srl t0, t0, 7
+xori t0, t0, 1
+sw t0, ClicBola(s1)

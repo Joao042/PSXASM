@@ -19,7 +19,7 @@ Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
-
+ClicBola  equ 0x300
 
 ;;Inicializa Timer
 Timer equ 0x400
@@ -39,6 +39,11 @@ CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
 
 Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
+
+Pad equ 0x400
+CreateObj_Ret Pad, 100, 100, 20, 60, 0x00000000
+
+
 
 Circulo equ 0x134
 CreateCol_Cir Circulo, 160, 120, 10
@@ -71,6 +76,8 @@ li s4, Cena_0 ;; cena inicial
     li t0, 1
     sw t0, ClickX(s1)
    
+;;ClicBola
+    sw zero, ClicBola(s1)
 
 
 .include "asm\Bios.asm"
