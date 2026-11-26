@@ -422,15 +422,19 @@ nop
     nop
     add     t0, t0, t2
     sw      t0, APad(s2)
+    subi t7, 1
 @@LoopJ:
     beqz    t8, @@NPT
     nop
     add     t1, t1, t3
     sw      t1, APad+4(s2)
     Retangulo APad, APad
+    subi t8, 1
     j @@LoopJ
+    nop
 @@NPT:
     j @@LoopI
+    nop
 @@NPTT:
 
 
@@ -543,10 +547,7 @@ nop
     
 .endmacro
 
-.macro ClickLed, 
 
-
-.endmacro
 
 
 
@@ -559,6 +560,7 @@ nop
     ColisaoRet Obj1, Obj2
     Gravidade Obj1, 1
     CreatePad Pad, 4
+    ;Retangulo Pad, Pad
     .include "asm\HUD.asm"
 
     WaitGPUIdle                 ; quadro completo antes da troca
