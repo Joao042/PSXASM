@@ -408,33 +408,68 @@ nop
 .endmacro
 
 .macro CreatePad, APad, Tiles
-    lw      t2, APad(s2)  ;Ax
-    lw      t3, APad+4(s2);Ay
-    lw      t4, APad+8(s2);L
-    lw      t5, APad+12(s2);H
-    lw      t6, APad+16(s2);Cor
-    ;lw      t7, PadControl(s2) ; acumulador L (I)
-    ;lw      t8, PadControl+4(s2) ; acumulador H (J)
-    li t9, 0x800C0000
-    li t7, Tiles
-    @@linha:
-    beqz t7, @@fim
+    lw      t4, APad+8(s2)      ; largura
+    lw      t5, APad+12(s2)     ; altura
+    lw      t6, APad+16(s2)     ; cor (BGR 24 bits)
+    lw      v1, APad+4(s2)      ; Y inicial
+    li      t9, 0x800C0000      ; ponteiro do nó atual
+    li      a1, Tiles           ; contador de linhas
+@@linha:
+    lw      v0, APad(s2)        ; X inicial (reinicia por linha)
     nop
-    subi t7, 1
-    li t8, Tiles
-    @@coluna:
-    beqz t8, @@linha
+    li      a2, Tiles           ; contador de colunas
+@@coluna:
+    ; tag: tamanho 5 | próximo nó
+    addiu   t0, t9, 0x18
+    lui     t1, 0x00FF
+    ori     t1, t1, 0xFFFF
+    and     t0, t0, t1
+    lui     t1, 0x0500
+    or      t0, t0, t1
+    sw      t0, 0(t9)
+    ; cor + comando
+    lui     t0, 0x2800
+    or      t0, t0, t6
+    sw      t0, 4(t9)
+    ; A (x,y)
+    andi    t2, v0, 0xFFFF
+    sll     t3, v1, 16
+    or      t0, t2, t3
+    sw      t0, 8(t9)
+    ; B (x+w,y)
+    addu    t2, v0, t4
+    andi    t2, t2, 0xFFFF
+    or      t0, t2, t3
+    sw      t0, 12(t9)
+    ; C (x,y+h)
+    addu    t3, v1, t5
+    sll     t3, t3, 16
+    andi    t2, v0, 0xFFFF
+    or      t0, t2, t3
+    sw      t0, 16(t9)
+    ; D (x+w,y+h)
+    addu    t2, v0, t4
+    andi    t2, t2, 0xFFFF
+    or      t0, t2, t3
+    sw      t0, 20(t9)
+
+    addiu   t9, t9, 0x18
+    addu    v0, v0, t4          ; próxima coluna
+    addiu   a2, a2, -1
+    bnez    a2, @@coluna
     nop
-    ;;;;;;desenha
-    addi t9, 4
-    li a0, LayerPad
+    addu    v1, v1, t5          ; próxima linha
+    addiu   a1, a1, -1
+    bnez    a1, @@linha
+    nop
+
+    ; termina a lista no último nó
+    lui     t0, 0x05FF
+    ori     t0, t0, 0xFFFF
+    sw      t0, -0x18(t9)
+
+    li      a0, 0x800C0000      ; início da lista
     DmaSend
-    ;;;;;;;;;;;;
-    subi t8, 1
-    j @@coluna
-    nop
-    @@fim:
-    
 .endmacro
 
 .macro CreateCol_Cir, Nome, Ax, Ay, R
@@ -554,8 +589,8 @@ nop
     CenaControl s4
     ;ColisaoRet Obj1, Obj2
     ;Gravidade Obj1, 1
-    CreatePad Pad, 80
-
+    CreatePad Pad, 4
+    
     
     ;Retangulo Pad, Pad
     .include "asm\HUD.asm"

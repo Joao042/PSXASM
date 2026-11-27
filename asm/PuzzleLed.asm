@@ -2,8 +2,11 @@
 ; Layer: Layer 1 (Base Address: 0x800C0000)
 ; ------------------------------------------------------------
 LayerPad:
-    lw v0, PadControl+8(s2)
-    sw v0, 0(t9);;#tag
+    lw t0, PadControl+8(s2)
+    nop
+    sw t0, 0(t9);;#tag
+    addi t0, 0x00000018
+    sw t0, PadControl+8(s2)
     li t0, 0x28000000
     or t0, t0, t6
     sw t0, 4(t9) ;;#cor
@@ -24,6 +27,5 @@ LayerPad:
     or t0, t0, t1
     sw t0, 20(t9) ;;#D
 
-    addi v0, 0x00000018
-    sw v0, PadControl+8(s2)
+
     

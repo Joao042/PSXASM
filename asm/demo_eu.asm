@@ -58,8 +58,6 @@ main:
 .include "asm\Cenas\CenaControle.asm"
 .org 0x800A0000
 .include "asm\Cena_deserto.asm"
-.org 0x800C0000
-.include "asm\PuzzleLed.asm"
 .org 0x800D0000
 .include "asm\teste.asm"
 
