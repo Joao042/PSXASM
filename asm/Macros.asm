@@ -353,16 +353,16 @@ nop
     lw t0, P+4(s2) ; PY
     lw t1, C+12(s2) ; Valor de H
     nop
-    srl t2, t1, 0x1 ; Valor de H/2
-    sub t0, t0, t2 ; Py - H/2 - Ax
+    ;srl t2, t1, 0x1 ; Valor de H/2
+    sub t0, t0, t1 ; Py - H/2 - Ax
     move t6, t0
 
     
     lw t3, P(s2) ; PX
     lw t4, C+8(s2) ; Valor de L
     nop
-    srl t2, t4, 0x1 ; Valor de L/2
-    sub t3, t3, t2 ; Px-L/2 - Ay
+    ;srl t2, t4, 0x1 ; Valor de L/2
+    sub t3, t3, t4 ; Px-L/2 - Ay
     move t7, t3
 
     PontoDentroTela t3, t0
@@ -408,34 +408,47 @@ nop
 .endmacro
 
 .macro CreatePad, APad, Tiles
-    lw      t0, APad(s2)
-    lw      t1, APad+4(s2)
-    lw      t2, APad+8(s2)
-    lw      t3, APad+12(s2)
-    lw      t4, APad+16(s2)
+    lw      t0, APad(s2)  ;Ax
+    lw      t1, APad+4(s2);Ay
+    lw      t2, APad+8(s2);L
+    lw      t3, APad+12(s2);H
+    lw      t4, APad+16(s2);Cor
+    lw      t5, PadControl(s2) ; I
+    lw      t6, PadControl+4(s2) ; J
+    lw      t7, PadControl+8(s2) ; Ax original
+    lw      t8, PadControl+12(s2); Ay original
 
-    li      t7, Tiles
-    li      t8, Tiles
-
-@@LoopI:
-    beqz    t7, @@NPTT
+    bgez t5, @@comeco
     nop
-    add     t0, t0, t2
-    sw      t0, APad(s2)
-    subi t7, 1
-@@LoopJ:
-    beqz    t8, @@NPT
+    li t5, Tiles
+    sw t5, PadControl(s2)
+    sw t5, PadControl+4(s2)
+    sw t0, PadControl+8(s2)
+    sw t1, PadControl+12(s2)
+    @@comeco:
+    bnez t5, @@NPT ;nao perrrrrcorreu tudo
     nop
-    add     t1, t1, t3
-    sw      t1, APad+4(s2)
+    sw t7, APad(s2)
+    sw t8, APad+4(s2)
+    li t5, Tiles
+    sw t5, PadControl(s2)
+    sw t5, PadControl+4(s2)
+    j @@fim
+    nop
+    @@NPT:
+    add t0, t0, t2
+    sw t0, APad(s2)
+    subi t5, 1
+    sw t5, PadControl(s2)
     Retangulo APad, APad
-    subi t8, 1
-    j @@LoopJ
-    nop
-@@NPT:
-    j @@LoopI
-    nop
-@@NPTT:
+    @@fim:
+ 
+    
+    
+
+
+    
+
 
 
 
@@ -557,9 +570,11 @@ nop
     SelectBuffer
     CantosdaTela
     CenaControl s4
-    ColisaoRet Obj1, Obj2
-    Gravidade Obj1, 1
+    ;ColisaoRet Obj1, Obj2
+    ;Gravidade Obj1, 1
     CreatePad Pad, 4
+
+    
     ;Retangulo Pad, Pad
     .include "asm\HUD.asm"
 

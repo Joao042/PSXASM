@@ -41,7 +41,15 @@ Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 
 Pad equ 0x150
-CreateObj_Ret Pad, 0, 0, 20, 20, 0x00000000
+CreateObj_Ret Pad, 90, 100, 20, 20, 0x00FFF000
+
+PadControl equ 0x140
+
+li t0, -1
+sw t0,  PadControl(s2)  ;I
+sw zero, PadControl+4(s2);J
+sw zero, PadControl+8(s2);Ax original
+sw zero, PadControl+12(s2);Ay original
 
 
 
