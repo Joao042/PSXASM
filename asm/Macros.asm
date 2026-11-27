@@ -426,7 +426,7 @@ nop
     @@NPT:
     li      a0, LayerPad
     DmaSend
-    subl t7, t7, t4 
+    sub t7, t7, t4 
     sw t7, PadControl(s2)
     @@fim:
 .endmacro
@@ -548,7 +548,7 @@ nop
     CenaControl s4
     ;ColisaoRet Obj1, Obj2
     ;Gravidade Obj1, 1
-    CreatePad Pad, 4
+    CreatePad Pad, 80
 
     
     ;Retangulo Pad, Pad
