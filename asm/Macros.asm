@@ -413,22 +413,28 @@ nop
     lw      t4, APad+8(s2);L
     lw      t5, APad+12(s2);H
     lw      t6, APad+16(s2);Cor
-    lw      t7, PadControl(s2) ; acumulador L (I)
-    lw      t8, PadControl+4(s2) ; acumulador H (J)
-
-    @@line:
-    bnez    t7, @@NPT 
+    ;lw      t7, PadControl(s2) ; acumulador L (I)
+    ;lw      t8, PadControl+4(s2) ; acumulador H (J)
+    li t9, 0x800C0000
+    li t7, Tiles
+    @@linha:
+    beqz t7, @@fim
     nop
-    li t7, Tiles ; Tiles é L vezes o numero de quadrados em um lado
-    sw t7, PadControl(s2)
-    j @@fim
+    subi t7, 1
+    li t8, Tiles
+    @@coluna:
+    beqz t8, @@linha
     nop
-    @@NPT:
-    li      a0, LayerPad
+    ;;;;;;desenha
+    addi t9, 4
+    li a0, LayerPad
     DmaSend
-    sub t7, t7, t4 
-    sw t7, PadControl(s2)
+    ;;;;;;;;;;;;
+    subi t8, 1
+    j @@coluna
+    nop
     @@fim:
+    
 .endmacro
 
 .macro CreateCol_Cir, Nome, Ax, Ay, R
