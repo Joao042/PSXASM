@@ -7,6 +7,10 @@ LayerPad:
     li t0, 0x28000000
     or t0, t0, t6
     .dw t0
-    .dw 0x00660048
-    .dw 0x0059004E
-    .dw 0x004F0055
+    add t0, t2, t7
+    srl t0, t0, 16
+    or t0, t0, t3
+    .dw t0
+    .dw t0
+    .dw t0
+    .dw t0
