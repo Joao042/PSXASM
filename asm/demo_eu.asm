@@ -62,7 +62,7 @@ main:
 ;.include "asm\ArquivosdoErick.asm"
 .include "asm\Cena_deserto.asm"
 .org 0x800C0000
-.include "asm\cabecudo.asm"
+.include "asm\PuzzleLed.asm"
 .org 0x800D0000
 .include "asm\teste.asm"
 

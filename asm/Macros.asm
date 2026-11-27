@@ -408,51 +408,27 @@ nop
 .endmacro
 
 .macro CreatePad, APad, Tiles
-    lw      t0, APad(s2)  ;Ax
-    lw      t1, APad+4(s2);Ay
-    lw      t2, APad+8(s2);L
-    lw      t3, APad+12(s2);H
-    lw      t4, APad+16(s2);Cor
-    lw      t5, PadControl(s2) ; I
-    lw      t6, PadControl+4(s2) ; J
-    lw      t7, PadControl+8(s2) ; Ax original
-    lw      t8, PadControl+12(s2); Ay original
+    lw      t2, APad(s2)  ;Ax
+    lw      t3, APad+4(s2);Ay
+    lw      t4, APad+8(s2);L
+    lw      t5, APad+12(s2);H
+    lw      t6, APad+16(s2);Cor
+    lw      t7, PadControl(s2) ; acumulador L (I)
+    lw      t8, PadControl+4(s2) ; acumulador H (J)
 
-    bgez t5, @@comeco
+    @@line:
+    bnez    t7, @@NPT 
     nop
-    li t5, Tiles
-    sw t5, PadControl(s2)
-    sw t5, PadControl+4(s2)
-    sw t0, PadControl+8(s2)
-    sw t1, PadControl+12(s2)
-    @@comeco:
-    bnez t5, @@NPT ;nao perrrrrcorreu tudo
-    nop
-    sw t7, APad(s2)
-    sw t8, APad+4(s2)
-    li t5, Tiles
-    sw t5, PadControl(s2)
-    sw t5, PadControl+4(s2)
+    li t7, Tiles ; Tiles é L vezes o numero de quadrados em um lado
+    sw t7, PadControl(s2)
     j @@fim
     nop
     @@NPT:
-    add t0, t0, t2
-    sw t0, APad(s2)
-    subi t5, 1
-    sw t5, PadControl(s2)
-    Retangulo APad, APad
+    li      a0, LayerPad
+    DmaSend
+    subl t7, t7, t4 
+    sw t7, PadControl(s2)
     @@fim:
- 
-    
-    
-
-
-    
-
-
-
-
-
 .endmacro
 
 .macro CreateCol_Cir, Nome, Ax, Ay, R

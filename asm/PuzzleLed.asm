@@ -1,13 +1,11 @@
 ; ------------------------------------------------------------
 ; Layer: Layer 1 (Base Address: 0x800C0000)
 ; ------------------------------------------------------------
-Layer_1:
-
-    .dw 0x040C0014 ; Tag: 4 words, next: 0x800C0014
+LayerPad:
+    lw t0, PadControl+8(s2)
+    .dw t0; Tag: 4 words, next: 0x800C0014
     li t0, 0x28000000
-    lw t1, C+16(s2)
-    nop
-    or t0, t0, t1
+    or t0, t0, t6
     .dw t0
     .dw 0x00660048
     .dw 0x0059004E

@@ -48,10 +48,10 @@ PadControl equ 0x140
 li t0, -1
 sw t0,  PadControl(s2)  ;I
 sw zero, PadControl+4(s2);J
-sw zero, PadControl+8(s2);Ax original
-sw zero, PadControl+12(s2);Ay original
-
-
+li t0, 0x050C0018
+sw t0, PadControl+8(s2); Endereço base DMA
+sw t0, PadControl+12(s2); acumulador L 
+sw t0, PadControl+16(s2); acumulador H
 
 Circulo equ 0x134
 CreateCol_Cir Circulo, 160, 120, 10
