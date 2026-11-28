@@ -124,8 +124,10 @@
     li      t1, tempo
     sltu    t2, t0, t1
     xori    t2, t2, 1               ; se TimerCont >= tempo, reg = 1
-    sw      t2, dest                ; guarda flag em dest
+    sw      t2, dest(s2)                ; guarda flag em dest
 .endmacro
+
+
 
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)
     lw      t0, P(s2)               ; Px

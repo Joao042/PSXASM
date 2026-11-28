@@ -38,6 +38,9 @@ CreateObj_Ret Pad, 0, 0, 20, 20, 0x00FFF000
 
 PadControl equ 0x140
 
+;;Timers -> todos em s2
+TimerT equ 0x100 
+
 li t0, -1
 sw t0,  PadControl(s2)  ;I
 sw zero, PadControl+4(s2);J
