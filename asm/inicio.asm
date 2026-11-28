@@ -71,6 +71,15 @@ main:
 
     .include "asm\controlador_cenas.asm"
 
+    .org 0x800A0000
+    ;.include "asm/mapas/"
+
+    .org 0x800B0000
+    ;.include "asm/mapas/"
+
+    .org 0x800C0000
+    ;.include "asm/mapas/"
+
     .align   2048
 ProgramEnd:
 .close
