@@ -289,7 +289,6 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
-    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -301,7 +300,6 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
-    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -313,7 +311,6 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
-    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -325,7 +322,6 @@ DmaSend
     nop
     li t0, 2
     sw t0, Once(s1)
-    ResetTimer Timer
     li s4, Cena
     @@NaoDesenha:
 .endmacro
@@ -516,52 +512,6 @@ nop
     nop
     li Ry, 239
     @@DentroB:
-.endmacro
-
-.macro InitTimer, Nome ;;executa uma vez - fora do loop
-;;1120 - tempo atual
-;;1124 - modo
-;;1128 - valor alvo
-
-;; 0(free run)01(free run)0(Reseta no estouro)0001(IRQs)10(sysclock/8)00
-;;0010 0001 1000 = 218h
-    li t0, 0x218
-    sw t0, 0x1124(s0) ;;modo free run
-    sw zero, Nome(s1) ; TAlvo
-    li t0, 1
-    sw t0, Nome+4(s1) ; 1 = Habilita
-.endmacro
-
-.macro SetTimer, Timer, TAlvo ; 1 = 15,5 ms
-    lw t0, Timer+4(s1)
-    nop
-    beqz t0, @@fim
-    nop
-    lw t0, Timer(s1)
-    nop
-    bnez t0, @@comeco
-    nop
-    li t0, TAlvo
-    j @@fim
-    nop
-    @@comeco:
-    lw t1, 0x1124(s0)
-    nop
-    srl t1, t1, 12
-    andi t1, 1
-    beqz t1, @@fim
-    nop
-    subi t0, 1
-    bnez t0, @@fim
-    nop
-    sw zero, Timer+4(s1)
-    @@fim:
-    sw t0, Timer(s1)
-.endmacro
-
-.macro ResetTimer, Timer
-    li t0, 1
-    sw t0, Timer+4(s1)
 .endmacro
 
 

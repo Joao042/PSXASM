@@ -21,11 +21,6 @@ PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
 
 
-;;Inicializa Timer
-Timer equ 0x400
-InitTimer Timer
-
-
 
 
 ; Offsets em ObjetosRam
