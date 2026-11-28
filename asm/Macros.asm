@@ -59,6 +59,11 @@
     nop
     xori    t1, t1, 1               ; alterna o back buffer
     sw      t1, Back(s1)
+
+    lw      t1, TimerCont(s1)
+    nop
+    addiu   t1, t1, 1               ; atualiza a cada frame
+    sw      t1, TimerCont(s1)
 .endmacro
 
 
@@ -101,6 +106,25 @@
     By:
     WaitGPUIdle                 ; antes de E3..E5
     DrawArea
+.endmacro
+
+.macro TimerReset
+    sw      zero, TimerCont(s1)     ; zera o contador global
+.endmacro
+
+.macro TimerReg, tempo, reg         ; tempo em frames (60 = 1s), registrador como flag
+    lw		t0, TimerCont(s1)
+    li      t1, tempo
+    sltu    reg, t0, t1
+    xori    reg, reg, 1             ; se TimerCont >= tempo, reg = 1
+.endmacro
+
+.macro TimerMem, tempo, dest        ; tempo em frames (60 = 1s), endereco como flag
+    lw		t0, TimerCont(s1)
+    li      t1, tempo
+    sltu    t2, t0, t1
+    xori    t2, t2, 1               ; se TimerCont >= tempo, reg = 1
+    sw      t2, dest                ; guarda flag em dest
 .endmacro
 
 .macro isDentro_PontoCaixa,P,C      ; retorno em t2 (1 = dentro)

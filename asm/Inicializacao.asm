@@ -11,15 +11,13 @@
 
 
 
-
-
 ; Offsets em UserRam
 Once      equ 0x000
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
+TimerCont equ 0x120             ; Contador global timer
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
-
 
 
 
@@ -67,6 +65,7 @@ CreateCol_Cir Circulo, 160, 120, 10
     li      s3, 0
     li      t0, 1                           ; primeiro quadro desenha no buffer 1
     sw      t0, Back(s1)
+    sw      zero, TimerCont(s1)             ; zera timer
 
 ;;Once- para executar uma vez só
    li t0, 2
