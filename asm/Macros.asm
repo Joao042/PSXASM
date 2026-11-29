@@ -432,12 +432,13 @@ nop
 .macro GetIndexpad, Cursor, APad
     lw t0, Cursor(s2);x
     lw t1, Cursor+4(s2);y
-    lw t2, APad+8(s2);L
-    lw t3, APad+12(s2);H
-
-    divu t0, t2
+    lw      t2, APad(s2)
+    lw      t3, APad+4(s2)
+    sub t0, t0, t2
+    sub t1, t1, t3
+    divu t0, t4
     mflo t0
-    div t1, t3
+    div t1, t5
     mflo t1
     
 .endmacro

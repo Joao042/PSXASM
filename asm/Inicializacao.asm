@@ -37,7 +37,7 @@ Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 
 Pad equ 0x150
-CreateObj_Ret Pad, 0, 0, 40, 20, 0x00FFF000
+CreateObj_Ret Pad, 10, 0, 40, 20, 0x00FFF000
 
 
 
