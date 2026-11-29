@@ -124,7 +124,7 @@
     li      t1, tempo
     sltu    t2, t0, t1
     xori    t2, t2, 1               ; se TimerCont >= tempo, reg = 1
-    sw      t2, dest(s2)                ; guarda flag em dest
+    sw      t2, dest(s1)                ; guarda flag em dest
 .endmacro
 
 
@@ -429,6 +429,19 @@ nop
     sw      t0, Nome+16(s2) 
 .endmacro
 
+.macro GetIndexpad, Cursor, APad
+    lw t0, Cursor(s2);x
+    lw t1, Cursor+4(s2);y
+    lw t2, APad+8(s2);L
+    lw t3, APad+12(s2);H
+
+    divu t0, t2
+    mflo t0
+    div t1, t3
+    mflo t1
+    
+.endmacro
+
 .macro CreatePad, APad, Tiles
     lw      t4, APad+8(s2)      ; largura
     lw      t5, APad+12(s2)     ; altura
@@ -436,11 +449,13 @@ nop
     lw      v1, APad+4(s2)      ; Y inicial
     li      t9, 0x800C0000      ; ponteiro do nó atual
     li      a1, Tiles           ; contador de linhas
+    li      a3, 0
 @@linha:
     lw      v0, APad(s2)        ; X inicial (reinicia por linha)
     nop
     li      a2, Tiles           ; contador de colunas
 @@coluna:
+
     ; tag: tamanho 5 | próximo nó
     addiu   t0, t9, 0x18
     lui     t1, 0x00FF
@@ -449,9 +464,24 @@ nop
     lui     t1, 0x0500
     or      t0, t0, t1
     sw      t0, 0(t9)
+
+    ; escolhe a cor deste tile
+    move    t7, t6              ; cor normal
+    GetIndexpad Cursor, APad
+    li t2, Tiles
+    mult t1, t2
+    mflo t1
+    add t1, t1, t0
+    move      t8, t1             
+    bne     a3, t8, @@normal
+    nop
+    li      t7, 0x00FF00        ; cor especial (verde em BGR)
+    @@normal:
+    addiu   a3, a3, 1           ; próximo índice
+
     ; cor + comando
     lui     t0, 0x2800
-    or      t0, t0, t6
+    or      t0, t0, t7
     sw      t0, 4(t9)
     ; A (x,y)
     andi    t2, v0, 0xFFFF
@@ -474,7 +504,7 @@ nop
     andi    t2, t2, 0xFFFF
     or      t0, t2, t3
     sw      t0, 20(t9)
-
+  
     addiu   t9, t9, 0x18
     addu    v0, v0, t4          ; próxima coluna
     addiu   a2, a2, -1
@@ -485,6 +515,7 @@ nop
     bnez    a1, @@linha
     nop
 
+    @@T:
     ; termina a lista no último nó
     lui     t0, 0x05FF
     ori     t0, t0, 0xFFFF
@@ -493,6 +524,8 @@ nop
     li      a0, 0x800C0000      ; início da lista
     DmaSend
 .endmacro
+
+
 
 .macro CreateCol_Cir, Nome, Ax, Ay, R
     li      t0, Ax ; Ancora X
@@ -565,7 +598,7 @@ nop
     CenaControl s4
     ;ColisaoRet Obj1, Obj2
     ;Gravidade Obj1, 1
-    CreatePad Pad, 4
+    CreatePad Pad, 3
     
     
     ;Retangulo Pad, Pad

@@ -16,11 +16,12 @@ Img Layer_3_D
 
 
 TimerMem 120, TimerT
-lw t1, TimerT(s2)
+lw t1, TimerT(s1)
 nop
 beqz t1, @@NaoD2
 nop
-Img Layer_4_D
+li t0, 0x00FFFFFF
+sw t0, Pad+16(s2)
 @@NaoD2:
 
 EsquerdaPara Cena_1

@@ -11,7 +11,7 @@
 
 
 
-; Offsets em UserRam
+; Offsets em UserRam ;; S1
 Once      equ 0x000
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 TimerCont equ 0x120             ; Contador global timer
@@ -19,9 +19,12 @@ PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX    equ 0x280
 
+;;Timers
+TimerT equ 0x100 
 
 
-; Offsets em ObjetosRam
+
+; Offsets em ObjetosRam ;; S2
 CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
 
 Cursor equ 0x104
@@ -34,20 +37,13 @@ Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 
 Pad equ 0x150
-CreateObj_Ret Pad, 0, 0, 20, 20, 0x00FFF000
+CreateObj_Ret Pad, 0, 0, 40, 20, 0x00FFF000
 
-PadControl equ 0x140
 
-;;Timers -> todos em s2
-TimerT equ 0x100 
 
-li t0, -1
-sw t0,  PadControl(s2)  ;I
-sw zero, PadControl+4(s2);J
-li t0, 0x050C0018
-sw t0, PadControl+8(s2); Endereço base DMA
-sw t0, PadControl+12(s2); acumulador L 
-sw t0, PadControl+16(s2); acumulador H
+
+
+
 
 Circulo equ 0x134
 CreateCol_Cir Circulo, 160, 120, 10
