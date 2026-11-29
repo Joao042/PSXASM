@@ -450,8 +450,21 @@ nop
     mflo t0
     div t1, t5
     mflo t1
+
+    li t2, Tiles
+    mult t1, t2
+    mflo t1
+    add t1, t1, t0  
+ 
     @@foraDom:
     
+.endmacro
+
+.macro LogicaPuzzleLed, Cursor, APad, Tiles
+GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
+
+
+
 .endmacro
 
 .macro CreatePad, APad, Tiles
@@ -479,13 +492,9 @@ nop
 
     ; escolhe a cor deste tile
     move    t7, t6              ; cor normal
-    GetIndexpad Cursor, APad, Tiles
-    li t2, Tiles
-    mult t1, t2
-    mflo t1
-    add t1, t1, t0
-    move      t8, t1             
-    bne     a3, t8, @@normal
+    LogicaPuzzleLed Cursor, APad, Tiles
+    
+    beqz     t1, @@normal
     nop
     li      t7, 0x00FF00        ; cor especial (verde em BGR)
     @@normal:
