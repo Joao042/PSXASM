@@ -429,10 +429,20 @@ nop
     sw      t0, Nome+16(s2) 
 .endmacro
 
-.macro GetIndexpad, Cursor, APad
+.macro GetIndexpad, Cursor, APad, Tiles
     lw t0, Cursor(s2);x
     lw t1, Cursor+4(s2);y
+
     lw      t2, APad(s2)
+    
+
+    li t3, Tiles
+    mult t4, t3
+    mflo t3
+    add t3, t3, t2 
+    slt t3, t0, t3
+    beqz t3, @@foraDom
+    nop
     lw      t3, APad+4(s2)
     sub t0, t0, t2
     sub t1, t1, t3
@@ -440,6 +450,7 @@ nop
     mflo t0
     div t1, t5
     mflo t1
+    @@foraDom:
     
 .endmacro
 
@@ -468,7 +479,7 @@ nop
 
     ; escolhe a cor deste tile
     move    t7, t6              ; cor normal
-    GetIndexpad Cursor, APad
+    GetIndexpad Cursor, APad, Tiles
     li t2, Tiles
     mult t1, t2
     mflo t1
@@ -599,7 +610,9 @@ nop
     CenaControl s4
     ;ColisaoRet Obj1, Obj2
     ;Gravidade Obj1, 1
-    CreatePad Pad, 3
+    CreatePad Pad, 4
+    
+   
     
     
     ;Retangulo Pad, Pad
