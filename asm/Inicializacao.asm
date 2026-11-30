@@ -39,6 +39,10 @@ CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 Pad equ 0x150
 CreateObj_Ret Pad, 160, 0, 10, 10, 0x00FFF000
 
+Botao1 equ 0x170
+li t0, 0x01020304
+sw t0, Botao1(s2)
+
 
 
 

@@ -460,8 +460,20 @@ nop
     
 .endmacro
 
+
+
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
 GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
+lw t0, Botao1(s2)
+srl     t1, t0, 24       
+
+srl     t1, t0, 16
+andi    t1, t1, 0xFF     
+
+srl     t1, t0, 8
+andi    t1, t1, 0xFF     
+
+andi    t1, t0, 0xFF     
 
 
 
