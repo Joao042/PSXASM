@@ -39,11 +39,44 @@ CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 Pad equ 0x150
 CreateObj_Ret Pad, 160, 0, 10, 10, 0x00FFF000
 
+CrtlBot equ 0x170
+sw zero, CrtlBot(s2)
+
+
 Botao equ 0x180
-li t0, 0x00020A0B
+li t0, 0x00020A0B     ; botão 1:  1,3,11,12
 sw t0, Botao(s2)
-li t0, 0x0104080D
+li t0, 0x0104080D     ; botão 2:  2,5,9,14
 sw t0, Botao+4(s2)
+li t0, 0x02040507     ; botão 3:  3,5,6,8
+sw t0, Botao+8(s2)
+li t0, 0xFF030D0E     ; botão 4:  4,14,15
+sw t0, Botao+12(s2)
+li t0, 0xFF040809     ; botão 5:  5,9,10
+sw t0, Botao+16(s2)
+li t0, 0x04050C0D     ; botão 6:  5,6,13,14
+sw t0, Botao+20(s2)
+li t0, 0x0206070D     ; botão 7:  3,7,8,14
+sw t0, Botao+24(s2)
+li t0, 0x0204070D     ; botão 8:  3,5,8,14
+sw t0, Botao+28(s2)
+li t0, 0x01040608     ; botão 9:  2,5,7,9
+sw t0, Botao+32(s2)
+li t0, 0x01090B0D     ; botão 10: 2,10,12,14
+sw t0, Botao+36(s2)
+li t0, 0x060A0D0E     ; botão 11: 7,11,14,15
+sw t0, Botao+40(s2)
+li t0, 0x03080B0C     ; botão 12: 4,9,12,13
+sw t0, Botao+44(s2)
+li t0, 0x0005060A     ; botão 13: 1,6,7,11 (+13 em Botao5)
+sw t0, Botao+48(s2)
+li t0, 0x0304060D     ; botão 14: 4,5,7,14
+sw t0, Botao+52(s2)
+li t0, 0x02040C0E     ; botão 15: 3,5,13,15
+sw t0, Botao+56(s2)
+li t0, 0x00060708     ; botão 16: 1,7,8,9 (+16 em Botao5)
+sw t0, Botao+60(s2)
+
 
 
 

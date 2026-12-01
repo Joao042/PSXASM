@@ -464,42 +464,14 @@ nop
 
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
 GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
-li t0, 0
+lw t0, CrtlBot(s2)
+nop
 seq t1, t1, t0
 beqz t1, @@fim
 nop
-lw t0, Botao(s2)
-nop
-srl     t1, t0, 24       ;p1
-seq     t1, t1, a3
-bnez    t1, @@fim
-nop
-
-srl     t1, t0, 16       
-andi    t1, t1, 0xFF     ;p2
-seq     t1, t1, a3
-bnez    t1, @@fim
-nop
-
-
-srl     t1, t0, 8        
-andi    t1, t1, 0xFF     ;p3
-seq     t1, t1, a3
-bnez    t1, @@fim
-nop
-
-
-andi    t1, t0, 0xFF    ;p4 
-seq     t1, t1, a3
-bnez    t1, @@fim
-nop
-
-GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
-li t0, 1
-seq t1, t1, t0
-beqz t1, @@fim
-nop
-lw t0, Botao+4(s2)
+sll t0, t0, 2
+addu t1, t0, s2
+lw t0, Botao(t1)
 nop
 srl     t1, t0, 24       ;p1
 seq     t1, t1, a3
@@ -525,6 +497,19 @@ seq     t1, t1, a3
 bnez    t1, @@fim
 nop
 @@fim:
+lw t0, CrtlBot(s2)
+nop
+li t3, 16
+beq t3, t0, @@fim2
+nop
+addi t0, 1
+sw t0, CrtlBot(s2)
+j @@fim3
+nop
+@@fim2:
+sw zero, CrtlBot(s2)
+@@fim3:
+
 .endmacro
 
 
