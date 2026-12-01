@@ -464,20 +464,70 @@ nop
 
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
 GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
-lw t0, Botao1(s2)
-srl     t1, t0, 24       
+li t0, 0
+seq t1, t1, t0
+beqz t1, @@fim
+nop
+lw t0, Botao(s2)
+nop
+srl     t1, t0, 24       ;p1
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
 
-srl     t1, t0, 16
-andi    t1, t1, 0xFF     
-
-srl     t1, t0, 8
-andi    t1, t1, 0xFF     
-
-andi    t1, t0, 0xFF     
+srl     t1, t0, 16       
+andi    t1, t1, 0xFF     ;p2
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
 
 
+srl     t1, t0, 8        
+andi    t1, t1, 0xFF     ;p3
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
 
+
+andi    t1, t0, 0xFF    ;p4 
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
+
+GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
+li t0, 1
+seq t1, t1, t0
+beqz t1, @@fim
+nop
+lw t0, Botao+4(s2)
+nop
+srl     t1, t0, 24       ;p1
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
+
+srl     t1, t0, 16       
+andi    t1, t1, 0xFF     ;p2
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
+
+
+srl     t1, t0, 8        
+andi    t1, t1, 0xFF     ;p3
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
+
+
+andi    t1, t0, 0xFF    ;p4 
+seq     t1, t1, a3
+bnez    t1, @@fim
+nop
+@@fim:
 .endmacro
+
+
 
 .macro CreatePad, APad, Tiles
     lw      t4, APad+8(s2)      ; largura
@@ -505,7 +555,6 @@ andi    t1, t0, 0xFF
     ; escolhe a cor deste tile
     move    t7, t6              ; cor normal
     LogicaPuzzleLed Cursor, APad, Tiles
-    
     beqz     t1, @@normal
     nop
     li      t7, 0x00FF00        ; cor especial (verde em BGR)

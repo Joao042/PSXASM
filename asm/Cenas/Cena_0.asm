@@ -20,7 +20,7 @@ lw t1, TimerT(s1)
 nop
 beqz t1, @@NaoD2
 nop
-li t0, 0x00FFFFFF
+li t0, 0x00A01B0F
 sw t0, Pad+16(s2)
 @@NaoD2:
 
