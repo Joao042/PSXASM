@@ -56,7 +56,7 @@ CreateObj_Ret Pad, 160, 120, 10, 10, 0x00FFF000
 
 
 LastBotao equ 0x170
-sb zero, LastBotao(s2)
+sw zero, LastBotao(s2)
 
 
 Botao equ 0x180
@@ -109,11 +109,11 @@ CreateCol_Cir Circulo, 160, 120, 10
 
 ;CantosTela
 ;[0]Esquerda[1]Direita[2]Cima[3]Baixo
-    .definelabel OF, 16
+    .definelabel OF, 8
     sw zero, CantosTela(s2)
-    sw zero, CantosTela+4(s2)
-    sw zero, CantosTela+8(s2)
-    sw zero, CantosTela+12(s2)
+;;Troca
+    TrocaCTela equ CantosTela+4
+    sw zero, TrocaCTela(s2)
 
 
 ;; Primeiro FrameBuffer

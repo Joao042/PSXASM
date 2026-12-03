@@ -276,16 +276,32 @@
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
 lw t1, Cursor+4(s2);Cursor Y
+
+
+
 slti t2, t0, OF ;;canto esquerdo
-sw t2, CantosTela(s2)
+lb t3, CantosTela(s2)
+nop
+beq t2, t3, @@NaoTroca1
+nop
+li t3, 1
+sb t3, TrocaCTela(s2)
+@@NaoTroca1:
+sb t2, CantosTela(s2)
+
+
 slti t2, t0, 320-OF;;canto direito
 xori t2, 1
-sw t2, CantosTela+4(s2)
+sb t2, CantosTela+2(s2)
+
+
 slti t2, t1, OF ;;canto superior
-sw t2, CantosTela+8(s2)
+sb t2, CantosTela+4(s2)
+
+
 slti t2, t1, 240-OF ;;canto inferior
 xori t2, 1
-sw t2, CantosTela+12(s2)
+sb t2, CantosTela+6(s2)
 
     
 .endmacro
@@ -309,7 +325,7 @@ DmaSend
 .endmacro
 
 .macro EsquerdaPara, Cena
-    lw t0, CantosTela(s2)
+    lb t0, TrocaCTela(s2)
     nop
     beq t0, zero, @@NaoDesenha
     nop
@@ -322,7 +338,7 @@ DmaSend
 .macro DireitaPara, Cena
     lw t0, CantosTela+4(s2)
     nop
-    beq t0, zero, @@NaoDesenha
+    beqz t0, @@NaoDesenha
     nop
     li t0, 2
     sw t0, Once(s1)
@@ -525,7 +541,7 @@ nop
 
 
 .macro CreatePad, APad, Tiles
-GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
+GetIndexpad Cursor, APad, Tiles;; v0= onde o cursor ta
 move s3, v0
     lw      t4, APad+8(s2)      ; largura
     lw      t5, APad+12(s2)     ; altura
