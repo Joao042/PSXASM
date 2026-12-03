@@ -26,8 +26,8 @@ TimerT equ 0x100
 
 
 ; Offsets em ObjetosRam ;; S2
-CantosTela equ 0x000 ; [0]Esquerda[1]Direita[2]Cima[3]Baixo
-
+CantosTela equ 0x000 ; 4 words [0]Esquerda[1]Direita[2]Cima[3]Baixo: 1 = cursor na faixa da borda
+TrocaCTela equ 0x010 ; 4 words, mesma ordem: 1 só no frame em que o cursor ENTRA na faixa
 Cursor equ 0x104
 CreateCursor Cursor, 160, 120, 1
 
@@ -107,13 +107,16 @@ CreateCol_Cir Circulo, 160, 120, 10
 ;LimitesTela
 
 
-;CantosTela
-;[0]Esquerda[1]Direita[2]Cima[3]Baixo
-    .definelabel OF, 8
+;CantosTela / TrocaCTela
+    .definelabel OF, 8              ; largura da faixa de borda, em pixels
     sw zero, CantosTela(s2)
-;;Troca
-    TrocaCTela equ CantosTela+4
+    sw zero, CantosTela+4(s2)
+    sw zero, CantosTela+8(s2)
+    sw zero, CantosTela+12(s2)
     sw zero, TrocaCTela(s2)
+    sw zero, TrocaCTela+4(s2)
+    sw zero, TrocaCTela+8(s2)
+    sw zero, TrocaCTela+12(s2)
 
 
 ;; Primeiro FrameBuffer

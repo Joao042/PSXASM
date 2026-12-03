@@ -273,36 +273,36 @@
     or Resultado, t2, t5
 .endmacro
 
+.macro BordadoCanto, Idx    ; t2 = 1 se dentro da faixa
+    lw  t3, CantosTela+Idx(s2)    ; estado anterior
+    nop
+    sw  t2, CantosTela+Idx(s2)    ; guarda o atual
+    xori t3, t3, 1
+    and t3, t3, t2  ; agora = antes E agora dentro
+    sw t3, TrocaCTela+Idx(s2)
+.endmacro
+
+
 .macro CantosdaTela
 lw t0, Cursor(s2) ; Cursor X
 lw t1, Cursor+4(s2);Cursor Y
-
-
+nop
 
 slti t2, t0, OF ;;canto esquerdo
-lb t3, CantosTela(s2)
-nop
-beq t2, t3, @@NaoTroca1
-nop
-li t3, 1
-sb t3, TrocaCTela(s2)
-@@NaoTroca1:
-sb t2, CantosTela(s2)
-
+BordadoCanto 0
 
 slti t2, t0, 320-OF;;canto direito
-xori t2, 1
-sb t2, CantosTela+2(s2)
+xori t2, t2, 1
+BordadoCanto 4
 
 
 slti t2, t1, OF ;;canto superior
-sb t2, CantosTela+4(s2)
+BordadoCanto 8
 
 
 slti t2, t1, 240-OF ;;canto inferior
-xori t2, 1
-sb t2, CantosTela+6(s2)
-
+xori t2, t2, 1
+BordadoCanto 12
     
 .endmacro
 
@@ -324,52 +324,50 @@ DmaSend
     @@NaoExecuta:
 .endmacro
 
+
 .macro EsquerdaPara, Cena
-    lb t0, TrocaCTela(s2)
+    lw      t0, TrocaCTela(s2)
     nop
-    beq t0, zero, @@NaoDesenha
+    beqz    t0, @@NaoTroca
     nop
-    li t0, 2
-    sw t0, Once(s1)
-    li s4, Cena
-    @@NaoDesenha:
+    li      t0, 2
+    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    li      s4, Cena
+@@NaoTroca:
 .endmacro
 
 .macro DireitaPara, Cena
-    lw t0, CantosTela+4(s2)
+    lw      t0, TrocaCTela+4(s2)
     nop
-    beqz t0, @@NaoDesenha
+    beqz    t0, @@NaoTroca
     nop
-    li t0, 2
-    sw t0, Once(s1)
-    li s4, Cena
-    @@NaoDesenha:
+    li      t0, 2
+    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    li      s4, Cena
+@@NaoTroca:
 .endmacro
 
 .macro CimaPara, Cena
-    lw t0, CantosTela+8(s2)
+    lw      t0, TrocaCTela+8(s2)
     nop
-    beq t0, zero, @@NaoDesenha
+    beqz    t0, @@NaoTroca
     nop
-    li t0, 2
-    sw t0, Once(s1)
-    li s4, Cena
-    @@NaoDesenha:
+    li      t0, 2
+    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    li      s4, Cena
+@@NaoTroca:
 .endmacro
 
 .macro BaixoPara, Cena
-    lw t0, CantosTela+12(s2)
+    lw      t0, TrocaCTela+12(s2)
     nop
-    beq t0, zero, @@NaoDesenha
+    beqz    t0, @@NaoTroca
     nop
-    li t0, 2
-    sw t0, Once(s1)
-    li s4, Cena
-    @@NaoDesenha:
+    li      t0, 2
+    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    li      s4, Cena
+@@NaoTroca:
 .endmacro
-
-
-
 
 
 .macro CenaControl, Index ;;da pra deixar direto só o s4 sem index
