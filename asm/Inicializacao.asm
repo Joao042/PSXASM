@@ -51,10 +51,12 @@ sw zero, QtdAcertos(s2)
 sw zero, PuzzleStatus(s2)
 
 Pad equ 0x150
-CreateObj_Ret Pad, 160, 0, 10, 10, 0x00FFF000
+CreateObj_Ret Pad, 160, 120, 10, 10, 0x00FFF000
 
-CrtlBot equ 0x170
-sw zero, CrtlBot(s2)
+
+
+LastBotao equ 0x170
+sb zero, LastBotao(s2)
 
 
 Botao equ 0x180

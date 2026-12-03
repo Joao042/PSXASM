@@ -430,79 +430,103 @@ nop
 .endmacro
 
 .macro GetIndexpad, Cursor, APad, Tiles
-    lw t0, Cursor(s2);x
-    lw t1, Cursor+4(s2);y
-    lw t2, APad(s2);ax
-    
-    ; CursorX <= PadAx+(Tiles*Largura)
-    ;
-    ;
-    li t3, Tiles
-    mult t4, t3  ;;t4 largura APad <- CreatePad
-    mflo t3
-    add t3, t3, t2 
-    slt t3, t0, t3
-    beqz t3, @@foraDom
+    lw      t0, Cursor(s2)      ; cursor x
+    lw      t1, Cursor+4(s2)    ; cursor y
+    lw      t2, APad(s2)        ; ax
+    lw      t3, APad+4(s2)      ; ay
+    lw      t4, APad+8(s2)      ; largura
+    lw      t5, APad+12(s2)     ; altura
+    li      a0, Tiles
     nop
-    lw t3, APad+4(s2);ay
-    sub t0, t0, t2
-    sub t1, t1, t3
-    divu t0, t4
-    mflo t0
-    div t1, t5 ;; t5 altura APad <- CreatePad
-    mflo t1
 
-    li t2, Tiles
-    mult t1, t2
-    mflo t1
-    add t1, t1, t0  
-    j @@Dom
+    subu    t0, t0, t2          ; x relativo
+    subu    t1, t1, t3          ; y relativo
+
+    mult    a0, t4
+    mflo    t2                  ; largura total
+    mult    a0, t5
+    mflo    t3                  ; altura total
+
+    sltu    t2, t0, t2          ; 0 <= x_rel < largura total
+    sltu    t3, t1, t3          ; 0 <= y_rel < altura total
+    and     t2, t2, t3
+    beqz    t2, @@fora
     nop
-    @@foraDom:
-    li t1, -1
-    @@Dom:
+
+    divu    t0, t4
+    mflo    t0                  ; coluna
+    divu    t1, t5
+    mflo    t1                  ; linha
+
+    mult    t1, a0
+    mflo    v0
+    addu    v0, v0, t0          ; linha*Tiles + coluna
+    j       @@fim
+    nop
+@@fora:
+    li      v0, -1
+@@fim:
     
 .endmacro
 
 
 
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
-GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
-li t8 , 0
-sll t1, t1, 2
-addu t1, t1, s2
-lw t0, Botao(t1)
-nop
-srl     t1, t0, 24       ;p1
-seq     t8, t1, a3
-bnez    t8, @@fim
-nop
+    move    t1, s3                  ; (1) índice do cursor, calculado UMA vez fora
+    addu    t2, s2, a3              ; (2) endereço do estado do tile a3
+    lb      t8, LastBotao(t2)        ;     t8 = estado atual deste tile
+    lw     t3, ClickX_Pulse(s1)       ; (3) 1 só no frame em que o botão foi apertado
+    nop
+    beqz    t3, @@fim               ;     sem clique: só lê o estado
+    nop
+    bltz    t1, @@fim               ; (4) cursor fora da grade
+    nop
 
-srl     t1, t0, 16       
-andi    t1, t1, 0xFF     ;p2
-seq     t8, t1, a3
-bnez    t8, @@fim
-nop
+    sll     t1, t1, 2
+    addu    t1, t1, s2
+    lw      t0, Botao(t1)
+    nop
 
-
-srl     t1, t0, 8        
-andi    t1, t1, 0xFF     ;p3
-seq     t8, t1, a3
-bnez    t8, @@fim
-nop
-
-
-andi    t1, t0, 0xFF    ;p4 
-seq     t8, t1, a3
-bnez    t8, @@fim
-nop
+    srl     t1, t0, 24              ;p1
+    bne     t1, a3, @@p2
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)        ; (5) grava no byte do tile
+    j       @@fim
+    nop
+@@p2:
+    srl     t1, t0, 16
+    andi    t1, t1, 0xFF
+    bne     t1, a3, @@p3
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)
+    j       @@fim
+    nop
+@@p3:
+    srl     t1, t0, 8
+    andi    t1, t1, 0xFF
+    bne     t1, a3, @@p4
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)
+    j       @@fim
+    nop
+@@p4:
+    andi    t1, t0, 0xFF
+    bne     t1, a3, @@fim
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)
 @@fim:
-
 .endmacro
 
 
 
+
 .macro CreatePad, APad, Tiles
+GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
+move s3, v0
     lw      t4, APad+8(s2)      ; largura
     lw      t5, APad+12(s2)     ; altura
     lw      t6, APad+16(s2)     ; cor (BGR 24 bits)

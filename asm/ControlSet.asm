@@ -93,5 +93,7 @@
     nop
     xori    t1, t1, 1               ; Inverte ClickX (0 vira 1, 1 vira 0)
     sw      t1, ClickX(s1)
+
+   
 @@pula:
 
