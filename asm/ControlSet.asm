@@ -80,12 +80,15 @@
     andi t0, t0, 1                      ;0 -> pressionado, 1 -> nao pressionado
     xori t0, t0, 1                      ;1->  pressionado, 0->  pressionado
     lw      t2, ClickX+4(s1)        ; t2 = estado do X no quadro anterior
+    sw      zero, ClickX_Pulse(s1)  ; zera o pulso de clique neste quadro
     sw      t0, ClickX+4(s1)        ; Atualiza o estado anterior para o próximo quadro
     beqz    t0, @@pula              ; Se X está solto agora (t0 == 0), não faz nada
     nop
     bnez    t2, @@pula              ; Se X JÁ estava apertado no quadro anterior (t2 == 1), não repete
     nop
     ; Só chega aqui no exato quadro em que o botão X acabou de ser clicado (0 -> 1):
+    li      t1, 1
+    sw      t1, ClickX_Pulse(s1)    ; Pulso de 1 frame para ações de clique único
     lw      t1, ClickX(s1)
     nop
     xori    t1, t1, 1               ; Inverte ClickX (0 vira 1, 1 vira 0)

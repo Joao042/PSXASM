@@ -7,6 +7,7 @@ Img Layer1
 ;;Update
 Retangulo Obj2, Obj2
 Colisao Cursor, Obj1
+CreatePad Pad, 4
 
 TimerReg 120, t1
 beqz t1, @@NaoD

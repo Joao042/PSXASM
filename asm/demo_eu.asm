@@ -56,6 +56,7 @@ main:
 
 
 .include "asm\Cenas\CenaControle.asm"
+.include "asm\FasePuzzle.asm"
 .org 0x800A0000
 .include "asm\Cena_deserto.asm"
 .org 0x800D0000

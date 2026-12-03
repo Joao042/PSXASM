@@ -17,7 +17,8 @@ Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 TimerCont equ 0x120             ; Contador global timer
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
-ClickX    equ 0x280
+ClickX       equ 0x280
+ClickX_Pulse equ 0x288             ; 1 apenas no frame em que X foi pressionado
 
 ;;Timers
 TimerT equ 0x100 
@@ -35,6 +36,19 @@ CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
 
 Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
+
+;; Fase de Combinação de Retângulos Móveis (Cena_3)
+PecaSegurada equ 0x220          ; índice da peça sendo arrastada (-1 = nenhuma)
+QtdAcertos   equ 0x224          ; quantidade de peças na lacuna certa (0..PUZZLE_N)
+PuzzleStatus equ 0x228          ; 0 = jogando, 1 = vitória
+BotaoVerif   equ 0x230          ; [X, Y, L, H, Cor] (20 bytes)
+CreateObj_Ret BotaoVerif, 38, 206, 52, 16, 0x00CC8800
+Fase_Pecas   equ 0x260          ; array dinâmico: PUZZLE_N * 16 bytes
+
+li t0, -1
+sw t0, PecaSegurada(s2)
+sw zero, QtdAcertos(s2)
+sw zero, PuzzleStatus(s2)
 
 Pad equ 0x150
 CreateObj_Ret Pad, 160, 0, 10, 10, 0x00FFF000

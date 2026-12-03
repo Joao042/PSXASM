@@ -653,7 +653,6 @@ nop
     CenaControl s4
     ;ColisaoRet Obj1, Obj2
     ;Gravidade Obj1, 1
-    CreatePad Pad, 4
     
    
     
