@@ -432,31 +432,35 @@ nop
 .macro GetIndexpad, Cursor, APad, Tiles
     lw t0, Cursor(s2);x
     lw t1, Cursor+4(s2);y
-
-    lw      t2, APad(s2)
+    lw t2, APad(s2);ax
     
-
+    ; CursorX <= PadAx+(Tiles*Largura)
+    ;
+    ;
     li t3, Tiles
-    mult t4, t3
+    mult t4, t3  ;;t4 largura APad <- CreatePad
     mflo t3
     add t3, t3, t2 
     slt t3, t0, t3
     beqz t3, @@foraDom
     nop
-    lw      t3, APad+4(s2)
+    lw t3, APad+4(s2);ay
     sub t0, t0, t2
     sub t1, t1, t3
     divu t0, t4
     mflo t0
-    div t1, t5
+    div t1, t5 ;; t5 altura APad <- CreatePad
     mflo t1
 
     li t2, Tiles
     mult t1, t2
     mflo t1
     add t1, t1, t0  
- 
+    j @@Dom
+    nop
     @@foraDom:
+    li t1, -1
+    @@Dom:
     
 .endmacro
 
@@ -464,51 +468,35 @@ nop
 
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
 GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
-lw t0, CrtlBot(s2)
-nop
-seq t1, t1, t0
-beqz t1, @@fim
-nop
-sll t0, t0, 2
-addu t1, t0, s2
+li t8 , 0
+sll t1, t1, 2
+addu t1, t1, s2
 lw t0, Botao(t1)
 nop
 srl     t1, t0, 24       ;p1
-seq     t1, t1, a3
-bnez    t1, @@fim
+seq     t8, t1, a3
+bnez    t8, @@fim
 nop
 
 srl     t1, t0, 16       
 andi    t1, t1, 0xFF     ;p2
-seq     t1, t1, a3
-bnez    t1, @@fim
+seq     t8, t1, a3
+bnez    t8, @@fim
 nop
 
 
 srl     t1, t0, 8        
 andi    t1, t1, 0xFF     ;p3
-seq     t1, t1, a3
-bnez    t1, @@fim
+seq     t8, t1, a3
+bnez    t8, @@fim
 nop
 
 
 andi    t1, t0, 0xFF    ;p4 
-seq     t1, t1, a3
-bnez    t1, @@fim
+seq     t8, t1, a3
+bnez    t8, @@fim
 nop
 @@fim:
-lw t0, CrtlBot(s2)
-nop
-li t3, 16
-beq t3, t0, @@fim2
-nop
-addi t0, 1
-sw t0, CrtlBot(s2)
-j @@fim3
-nop
-@@fim2:
-sw zero, CrtlBot(s2)
-@@fim3:
 
 .endmacro
 
@@ -540,7 +528,7 @@ sw zero, CrtlBot(s2)
     ; escolhe a cor deste tile
     move    t7, t6              ; cor normal
     LogicaPuzzleLed Cursor, APad, Tiles
-    beqz     t1, @@normal
+    beqz     t8, @@normal
     nop
     li      t7, 0x00FF00        ; cor especial (verde em BGR)
     @@normal:
