@@ -8,7 +8,7 @@
     .dw 0x80010000
     .dw 0xFFFFFFFF
     .dw 0x80010000
-    .dw ProgramEnd-ProgramStart
+    .dw ProgramEnd-0x80010000
     .dw 0
     .dw 0
     .dw 0
@@ -40,7 +40,8 @@ ProgramStart:
     li      t0, 0xE1000000      ; Draw mode padrão
     sw      t0, 0x1810(s0)
 
-
+    jal     SPU_InitMouse
+    nop
 ; ============================================================
 ; Loop Principal: Lê Entrada -> Desenha no Back Buffer -> VBlank -> Swap
 ; ============================================================
@@ -48,6 +49,13 @@ ProgramStart:
 
 main:
     Read
+    lw      t0, ClickX_Pulse(s1)
+    nop
+    beqz    t0, @@sem_som
+    nop
+    jal     SPU_PlayMouse
+    nop
+@@sem_som:
     Draw
     Troca
 
@@ -62,6 +70,12 @@ main:
 .org 0x800D0000
 .include "asm\teste.asm"
 
+.include "asm\Audio.asm"
+.org 0x800E0000
+.align 4
+Sfx_Mouse:
+    .incbin "sfx\mouse.adpcm"
+Sfx_Mouse_End:
 
     .align 2048
 ProgramEnd:

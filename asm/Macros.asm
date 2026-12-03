@@ -48,8 +48,10 @@
     WaitGPUIdle                     ; quadro completo antes de trocar
     WaitVBlank                      ; só use no main: o jalr da BIOS destrói o ra
 
-    sll     t1, s3, 10              ; Y do buffer no campo de bits 10-18
-    ori     t1, 0x0500              ; byte de comando 05h
+    andi    t1, s3, 0x1FF           ; garante Y entre 0..511
+    sll     t1, t1, 10              ; Y do buffer no campo de bits 10-18
+    lui     t2, 0x0500              ; comando GP1(05h) nos bits 24-31
+    or      t1, t1, t2
     sw      t1, 0x1814(s0)          ; GP1(05h): exibe o buffer recém-desenhado
 
     li      t1, 0x03000000          ; GP1(03h): display on
@@ -525,6 +527,8 @@ nop
 
 
 .macro CreatePad, APad, Tiles
+addiu   sp, sp, -4
+sw      s3, 0(sp)               ; preserva Ybase (s3) usado pelo double buffer
 GetIndexpad Cursor, APad, Tiles;; t1= onde o cursor ta
 move s3, v0
     lw      t4, APad+8(s2)      ; largura
@@ -602,6 +606,9 @@ move s3, v0
 
     li      a0, 0x800C0000      ; início da lista
     DmaSend
+    lw      s3, 0(sp)               ; restaura Ybase (s3)
+    nop
+    addiu   sp, sp, 4
 .endmacro
 
 

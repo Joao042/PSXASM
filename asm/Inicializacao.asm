@@ -132,6 +132,8 @@ li s4, Cena_0 ;; cena inicial
 ;;ClickX
     li t0, 1
     sw t0, ClickX(s1)
+    sw zero, ClickX+4(s1)
+    sw zero, ClickX_Pulse(s1)
    
 
 
