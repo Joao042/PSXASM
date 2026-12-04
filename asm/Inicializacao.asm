@@ -26,8 +26,8 @@ TimerT equ 0x100
 
 
 ; Offsets em ObjetosRam ;; S2
-CantosTela equ 0x000 ; 4 words [0]Esquerda[1]Direita[2]Cima[3]Baixo: 1 = cursor na faixa da borda
-TrocaCTela equ 0x010 ; 4 words, mesma ordem: 1 só no frame em que o cursor ENTRA na faixa
+CantosTela equ 0x000 ; 4 bytes [0]Esquerda[1]Direita[2]Cima[3]Baixo: 1 = cursor na faixa da borda
+TrocaCTela equ 0x004 ; 4 bytes, mesma ordem: 1 só no frame em que o cursor ENTRA na faixa
 Cursor equ 0x104
 CreateCursor Cursor, 160, 120, 1
 
@@ -114,14 +114,14 @@ CreateCol_Cir Circulo, 160, 120, 10
 
 ;CantosTela / TrocaCTela
     .definelabel OF, 8              ; largura da faixa de borda, em pixels
-    sw zero, CantosTela(s2)
-    sw zero, CantosTela+4(s2)
-    sw zero, CantosTela+8(s2)
-    sw zero, CantosTela+12(s2)
-    sw zero, TrocaCTela(s2)
-    sw zero, TrocaCTela+4(s2)
-    sw zero, TrocaCTela+8(s2)
-    sw zero, TrocaCTela+12(s2)
+    sb zero, CantosTela(s2)
+    sb zero, CantosTela+1(s2)
+    sb zero, CantosTela+2(s2)
+    sb zero, CantosTela+3(s2)
+    sb zero, TrocaCTela(s2)
+    sb zero, TrocaCTela+1(s2)
+    sb zero, TrocaCTela+2(s2)
+    sb zero, TrocaCTela+3(s2)
 
 
 ;; Primeiro FrameBuffer
@@ -132,7 +132,7 @@ CreateCol_Cir Circulo, 160, 120, 10
 
 ;;Once- para executar uma vez só
    li t0, 2
-   sw t0, Once(s1)
+   sb t0, Once(s1)
 
 ;;s4 - controle de cena
 li s4, Cena_0 ;; cena inicial

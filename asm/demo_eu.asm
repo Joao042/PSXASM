@@ -54,15 +54,13 @@ main:
     j       main
     nop
 
-
-.include "asm\Cenas\CenaControle.asm"
-.include "asm\FasePuzzle.asm"
-.org 0x800A0000
-.include "asm\Cena_deserto.asm"
-.org 0x800D0000
-.include "asm\teste.asm"
-
+    .include "asm\Cenas\CenaControle.asm"
+    .include "asm\FasePuzzle.asm"
+    .org 0x800A0000
+    .include "asm\Cena_deserto.asm"
+    .org 0x800D0000
+    .include "asm\teste.asm"
 
     .align 2048
 ProgramEnd:
-    .close
+.close

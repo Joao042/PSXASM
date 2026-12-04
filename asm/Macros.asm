@@ -274,12 +274,12 @@
 .endmacro
 
 .macro BordadoCanto, Idx    ; t2 = 1 se dentro da faixa
-    lw  t3, CantosTela+Idx(s2)    ; estado anterior
+    lb  t3, CantosTela+Idx(s2)    ; estado anterior
     nop
-    sw  t2, CantosTela+Idx(s2)    ; guarda o atual
+    sb  t2, CantosTela+Idx(s2)    ; guarda o atual
     xori t3, t3, 1
     and t3, t3, t2  ; agora = antes E agora dentro
-    sw t3, TrocaCTela+Idx(s2)
+    sb t3, TrocaCTela+Idx(s2)
 .endmacro
 
 
@@ -293,16 +293,16 @@ BordadoCanto 0
 
 slti t2, t0, 320-OF;;canto direito
 xori t2, t2, 1
-BordadoCanto 4
+BordadoCanto 1
 
 
 slti t2, t1, OF ;;canto superior
-BordadoCanto 8
+BordadoCanto 2
 
 
 slti t2, t1, 240-OF ;;canto inferior
 xori t2, t2, 1
-BordadoCanto 12
+BordadoCanto 3
     
 .endmacro
 
@@ -314,57 +314,57 @@ DmaSend
 
 ;;ImgOnCreate funciona somente uma vez por cena
 .macro ImgOnCreate, Label
-    lw t0, Once(s1) ;; inicia com 2
+    lb t0, Once(s1) ;; inicia com 2
     nop
     beq t0, zero, @@NaoExecuta 
     nop
     subi t0, 1
-    sw t0, Once(s1)
+    sb t0, Once(s1)
     Img Label
     @@NaoExecuta:
 .endmacro
 
 
 .macro EsquerdaPara, Cena
-    lw      t0, TrocaCTela(s2)
+    lb      t0, TrocaCTela(s2)
     nop
     beqz    t0, @@NaoTroca
     nop
     li      t0, 2
-    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    sb      t0, Once(s1)            ; a cena nova roda o OnCreate
     li      s4, Cena
 @@NaoTroca:
 .endmacro
 
 .macro DireitaPara, Cena
-    lw      t0, TrocaCTela+4(s2)
+    lb      t0, TrocaCTela+1(s2)
     nop
     beqz    t0, @@NaoTroca
     nop
     li      t0, 2
-    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    sb      t0, Once(s1)            ; a cena nova roda o OnCreate
     li      s4, Cena
 @@NaoTroca:
 .endmacro
 
 .macro CimaPara, Cena
-    lw      t0, TrocaCTela+8(s2)
+    lb      t0, TrocaCTela+2(s2)
     nop
     beqz    t0, @@NaoTroca
     nop
     li      t0, 2
-    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    sb      t0, Once(s1)            ; a cena nova roda o OnCreate
     li      s4, Cena
 @@NaoTroca:
 .endmacro
 
 .macro BaixoPara, Cena
-    lw      t0, TrocaCTela+12(s2)
+    lb      t0, TrocaCTela+3(s2)
     nop
     beqz    t0, @@NaoTroca
     nop
     li      t0, 2
-    sw      t0, Once(s1)            ; a cena nova roda o OnCreate
+    sb      t0, Once(s1)            ; a cena nova roda o OnCreate
     li      s4, Cena
 @@NaoTroca:
 .endmacro

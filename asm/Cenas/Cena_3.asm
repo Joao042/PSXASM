@@ -10,11 +10,11 @@ addiu   sp, sp, -4
 sw      ra, 0(sp)
 
 ;; Inicializa a fase uma vez ao entrar na cena
-lw      t0, Once(s1)
+lb      t0, Once(s1)
 nop
 beqz    t0, @@ja_iniciou
 nop
-sw      zero, Once(s1)
+sb      zero, Once(s1)
 jal     FasePuzzle_Init
 nop
 @@ja_iniciou:
@@ -40,7 +40,7 @@ TimerReg 120, t1
 beqz    t1, @@sem_vitoria
 nop
 li      t0, 2
-sw      t0, Once(s1)
+sb      t0, Once(s1)
 li      s4, Cena_0
 @@sem_vitoria:
 
