@@ -486,7 +486,7 @@ nop
 
 
 .macro LogicaPuzzleLed, Cursor, APad, Tiles
-    move    t1, s3                  ; (1) índice do cursor, calculado UMA vez fora
+    move    t1, s5                  ; (1) índice do cursor, calculado UMA vez fora
     addu    t2, s2, a3              ; (2) endereço do estado do tile a3
     lb      t8, LastBotao(t2)        ;     t8 = estado atual deste tile
     lw     t3, ClickX_Pulse(s1)       ; (3) 1 só no frame em que o botão foi apertado
@@ -536,11 +536,9 @@ nop
 .endmacro
 
 
-
-
 .macro CreatePad, APad, Tiles
 GetIndexpad Cursor, APad, Tiles;; v0= onde o cursor ta
-move s3, v0
+move s5, v0
     lw      t4, APad+8(s2)      ; largura
     lw      t5, APad+12(s2)     ; altura
     lw      t6, APad+16(s2)     ; cor (BGR 24 bits)
@@ -618,6 +616,21 @@ move s3, v0
     DmaSend
 .endmacro
 
+
+.macro ResetPuzzleLed, Cursor, Btn, Estado
+    isDentro_PontoCaixa Cursor, Btn   ; t2 = 1 se cursor dentro
+    lw      t3, ClickX_Pulse(s1)
+    nop
+    and     t2, t2, t3
+    beqz    t2, @@desenha
+    nop
+    sw      zero, Estado(s2)          ; zera os 16 bytes
+    sw      zero, Estado+4(s2)
+    sw      zero, Estado+8(s2)
+    sw      zero, Estado+12(s2)
+@@desenha:
+    Retangulo Btn, Btn
+.endmacro
 
 
 .macro CreateCol_Cir, Nome, Ax, Ay, R

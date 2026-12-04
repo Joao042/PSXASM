@@ -53,10 +53,15 @@ sw zero, PuzzleStatus(s2)
 Pad equ 0x150
 CreateObj_Ret Pad, 160, 120, 10, 10, 0x00FFF000
 
-
+ResetBtn equ 0x1C0
+CreateObj_Ret ResetBtn, 180, 50, 40, 12, 0x000000C0 
 
 LastBotao equ 0x170
 sw zero, LastBotao(s2)
+sw zero, LastBotao+4(s2)
+sw zero, LastBotao+8(s2)
+sw zero, LastBotao+12(s2)
+
 
 
 Botao equ 0x180
