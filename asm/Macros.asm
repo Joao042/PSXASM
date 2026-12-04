@@ -528,10 +528,19 @@ nop
     nop
 @@p4:
     andi    t1, t0, 0xFF
+    bne     t1, a3, @@p5
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)
+@@p5:
+    addu    t1, s5, s2              ; índice do cursor + base
+    lbu     t1, Botao5(t1)          ; quinto LED (0xFF = nenhum)
+    nop
     bne     t1, a3, @@fim
     nop
     xori    t8, t8, 1
     sb      t8, LastBotao(t2)
+    
 @@fim:
 .endmacro
 
