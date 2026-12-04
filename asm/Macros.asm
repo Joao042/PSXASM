@@ -389,16 +389,16 @@ nop
     lw t0, P+4(s2) ; PY
     lw t1, C+12(s2) ; Valor de H
     nop
-    ;srl t2, t1, 0x1 ; Valor de H/2
-    sub t0, t0, t1 ; Py - H/2 - Ax
+    srl t2, t1, 0x1 ; Valor de H/2
+    sub t0, t0, t2 ; Py - H/2
     move t6, t0
 
     
     lw t3, P(s2) ; PX
     lw t4, C+8(s2) ; Valor de L
     nop
-    ;srl t2, t4, 0x1 ; Valor de L/2
-    sub t3, t3, t4 ; Px-L/2 - Ay
+    srl t2, t4, 0x1 ; Valor de L/2
+    sub t3, t3, t2 ; Px - L/2
     move t7, t3
 
     PontoDentroTela t3, t0
@@ -717,4 +717,3 @@ move s5, v0
 .macro Read
     .include "asm\ControlSet.asm"
 .endmacro
-
