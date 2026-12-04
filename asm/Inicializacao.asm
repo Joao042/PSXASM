@@ -53,8 +53,8 @@ sw zero, PuzzleStatus(s2)
 Pad equ 0x150
 CreateObj_Ret Pad, 160, 120, 10, 10, 0x00FFF000
 
-ResetBtn equ 0x1C0
-CreateObj_Ret ResetBtn, 180, 50, 40, 12, 0x000000C0 
+ResetBtn equ 0x300
+CreateObj_Ret ResetBtn, 180, 200, 40, 40, 0x000000C0 
 
 LastBotao equ 0x170
 sw zero, LastBotao(s2)
@@ -97,6 +97,15 @@ li t0, 0x02040C0E     ; botão 15: 3,5,13,15
 sw t0, Botao+56(s2)
 li t0, 0x00060708     ; botão 16: 1,7,8,9 (+16 em Botao5)
 sw t0, Botao+60(s2)
+
+Botao5 equ Botao+64
+
+li t0, 0xFFFFFFFF     ; botões 1-4
+sw t0, Botao5(s2)
+sw t0, Botao5+4(s2)   ; botões 5-8
+sw t0, Botao5+8(s2)   ; botões 9-12
+li t0, 0x0FFFFF0C     ; botões 13-16: 13->0x0C, 14,15->0xFF, 16->0x0F
+sw t0, Botao5+12(s2)
 
 
 

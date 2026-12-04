@@ -389,7 +389,7 @@ nop
     lw t0, P+4(s2) ; PY
     lw t1, C+12(s2) ; Valor de H
     nop
-    srl t2, t1, 0x1 ; Valor de H/2
+    srl t2, t1, 1 ; Valor de H/2
     sub t0, t0, t2 ; Py - H/2
     move t6, t0
 
@@ -397,7 +397,7 @@ nop
     lw t3, P(s2) ; PX
     lw t4, C+8(s2) ; Valor de L
     nop
-    srl t2, t4, 0x1 ; Valor de L/2
+    srl t2, t4, 1 ; Valor de L/2
     sub t3, t3, t2 ; Px - L/2
     move t7, t3
 
@@ -528,11 +528,20 @@ nop
     nop
 @@p4:
     andi    t1, t0, 0xFF
+    bne     t1, a3, @@p5
+    nop
+    xori    t8, t8, 1
+    sb      t8, LastBotao(t2)
+@@p5:
+    addu    t1, s5, s2              ; índice do cursor + base
+    lbu     t1, Botao5(t1)          ; quinto LED (0xFF = nenhum)
+    nop
     bne     t1, a3, @@fim
     nop
     xori    t8, t8, 1
     sb      t8, LastBotao(t2)
 @@fim:
+
 .endmacro
 
 
