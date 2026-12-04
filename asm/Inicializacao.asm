@@ -15,6 +15,7 @@
 Once      equ 0x000
 Back      equ 0x11C             ; Buffer onde se desenha (0 ou 1)
 TimerCont equ 0x120             ; Contador global timer
+VolMusica equ 0x124
 PadBuf1   equ 0x200             ; 0x22 bytes
 PadBuf2   equ 0x240             ; 0x22 bytes
 ClickX       equ 0x280
