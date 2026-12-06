@@ -97,6 +97,18 @@
     DrawBufferArea                      ; Desenha no buffer selecionado
 .endmacro
 
+.macro CreateCursor, Local, x, y, spd
+    li      t0, x
+    sw      t0, Local(s2)
+    li      t0, y
+    sw      t0, Local + 4(s2)
+    sw      t0, spd
+    li      t0, Local + 8(s2)
+    sw      zero, Local + 12(s2)
+    sw      zero, Local + 16(s2)
+    sw      zero, Local + 20(s2)
+.endmacro
+
 .macro LimitesTela
     lw      t0, Cursor(s2)              ; Carrega X do cursor
     lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor

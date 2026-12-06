@@ -28,22 +28,26 @@ Once         equ 0x101
 TimerGlob    equ 0x110
 PadBuf1      equ 0x200
 PadBuf2      equ 0x240
-SPEED        equ 2
 
 .definelabel ObjetRam, 0x80050000
-Cursor       equ 0x100                   ; 0xYYYYXXXX
-CantosTela   equ 0x108
-TrocaCTela   equ 0x10C
+Cursor       equ 0x100                   ; 0xYYYYXXXXSPEDDirxDiryStat
+CantosTela   equ 0x118
+TrocaCTela   equ 0x11C
 OF           equ 16
+
+;==========Registradores Base========
+
+lui     s0, 0x1F80                       ; IO_Base
+li      s1, UserRam
+li      s2, ObjetRam
+li	    sp, 0x801FFF00
+
+;===========Inicializacoes===========
 
 .include "asm\init.asm"
 .include "asm\macros.asm"
 
 ProgramStart:
-    lui     s0, 0x1F80                   ; IO_Base
-    li	    sp, 0x801FFF00
-    li      s1, UserRam
-    li      s2, ObjetRam
 
 ;=============Config GPU=============
 

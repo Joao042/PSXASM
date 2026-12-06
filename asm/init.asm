@@ -15,12 +15,9 @@ sb      t0, Once(s1)
 sw      zero, CantosTela(s2)            ; Inicializa os 4 bytes com 0
 sw      zero, TrocaCTela(s2)
 
-;===========Posicao Cursor===========
+;===========Iniciar Cursor===========
 
-li      t0, 160
-sw      t0, Cursor(s2)
-li      t0, 120
-sw      t0, Cursor + 4(s2)
+CreateCursor Cursor, 160, 120 1
 
 ;===========Primeira Cena============
 
