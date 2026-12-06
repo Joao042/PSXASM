@@ -88,13 +88,13 @@
     lb      t0, Back(s1)
     nop
     move    s3, zero                    
-    beqz    t0, @@By                      ; Se t0 = 0, buffer 0
+    beqz    t0, @@By                    ; Se t0 = 0, buffer 0
     nop
     li      s3, 240                     ; Se !=, buffer 1
 
     @@By:
-    WaitGPU
-    DrawBufferArea                      ; Desenha no buffer selecionado
+        WaitGPU
+        DrawBufferArea                  ; Desenha no buffer selecionado
 .endmacro
 
 .macro CreateCursor, Local, x, y, spd
@@ -109,7 +109,7 @@
     sw      zero, Local + 20(s2)
 .endmacro
 
-.macro LimitesTela
+.macro LimitesCursor
     lw      t0, Cursor(s2)              ; Carrega X do cursor
     lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor
     slti    t2, t0, OF                  ; Verifica se cursor no canto esquerdo
@@ -125,6 +125,27 @@
     slti    t2, t1, 240 - OF            ; Verifica canto de baixo
     xori    t2, 1
     sb      t2, CantosTela + 3(s2)
+.endmacro
+
+.macro LimitesPonto, Rx, Ry
+    bgez    Rx, @@DentroE               ; Se Rx >= 0, dentro da borda esquerda
+    nop
+    move    Rx, zero
+    @@DentroE:
+        slti    v0, Rx, 320             
+        bnez    v0, @@DentroD           ; Se Rx < 320, dentro da borda direita
+        nop
+        li      Rx, 319
+    @@DentroD:
+        bgez    Ry, @@DentroC           ; Se Ry >= 0, dentro da borda cima
+        nop
+        move    Ry, zero
+    @@DentroC:
+        slti    v0, Ry, 240
+        bnez    v0, @@DentroB           ; Se Ry < 240, dentro borda baixo
+        nop
+        li      Ry, 239
+    @@DentroB:
 .endmacro
 
 .macro ImgFundo, Layer                  ; Envia o fundo pra GPU constante
@@ -195,7 +216,7 @@
 
 .macro Draw 
     SelectBuffer
-    LimitesTela
+    LimitesCursor
     jalr     s4
     nop
     .include "asm\hud.asm"
