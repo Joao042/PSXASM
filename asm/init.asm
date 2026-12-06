@@ -3,6 +3,7 @@
 li      s3, 0                           ; Mostra 0
 li      t0, 1                           ; Desenha em 1
 sb      t0, Back(s1)
+sw      zero, TimerGlob                 ; Inicia timer global em 0
 
 ;============Iniciar Once============
 
@@ -12,6 +13,7 @@ sb      t0, Once(s1)
 ;============Limites Tela============
 
 sw      zero, CantosTela(s2)            ; Inicializa os 4 bytes com 0
+sw      zero, TrocaCTela(s2)
 
 ;===========Posicao Cursor===========
 
