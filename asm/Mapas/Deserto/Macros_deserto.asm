@@ -45,6 +45,8 @@
     nop
     xori    t8, t8, 1
     sb      t8, LastBotao(t2)
+    j       @@fim
+    nop
 @@p5:
     addu    t1, s5, s2              ; índice do cursor + base
     lbu     t1, Botao5(t1)          ; quinto LED (0xFF = nenhum)
@@ -140,7 +142,7 @@ move s5, v0
 
 
 .macro ResetPuzzleLed, Cursor, Btn, Estado
-    isDentro_PontoCaixa Cursor, Btn   ; t2 = 1 se cursor dentro
+    Dentro_Ret Cursor, Btn   ; t2 = 1 se cursor dentro
     lb      t3, ClickXPulse(s1)
     nop
     and     t2, t2, t3
@@ -151,5 +153,5 @@ move s5, v0
     sw      zero, Estado+8(s2)
     sw      zero, Estado+12(s2)
     @@desenha:
-        Retangulo Btn, Btn
+        Calc_Ret Btn
 .endmacro

@@ -1,0 +1,76 @@
+;==========Iniciar Deserto===========
+
+Obj1 equ 0x120
+CreateObjt_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
+
+Obj2 equ 0x200
+CreateObjt_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
+
+;; Fase de Combinação de Retângulos Móveis (Cena_3)
+PecaSegurada equ 0x220          ; índice da peça sendo arrastada (-1 = nenhuma)
+QtdAcertos   equ 0x224          ; quantidade de peças na lacuna certa (0..PUZZLE_N)
+PuzzleStatus equ 0x228          ; 0 = jogando, 1 = vitória
+BotaoVerif   equ 0x230          ; [X, Y, L, H, Cor] (20 bytes)
+CreateObjt_Ret BotaoVerif, 38, 206, 52, 16, 0x00CC8800
+Fase_Pecas   equ 0x260          ; array dinâmico: PUZZLE_N * 16 bytes
+
+li t0, -1
+sw t0, PecaSegurada(s2)
+sw zero, QtdAcertos(s2)
+sw zero, PuzzleStatus(s2)
+
+Pad equ 0x150
+CreateObjt_Ret Pad, 160, 120, 10, 10, 0x00FFF000
+
+ResetBtn equ 0x300
+CreateObjt_Ret ResetBtn, 180, 200, 40, 40, 0x000000C0 
+
+LastBotao equ 0x170
+sw zero, LastBotao(s2)
+sw zero, LastBotao+4(s2)
+sw zero, LastBotao+8(s2)
+sw zero, LastBotao+12(s2)
+
+
+Botao equ 0x180
+li t0, 0x00020A0B     ; botão 1:  1,3,11,12
+sw t0, Botao(s2)
+li t0, 0x0104080D     ; botão 2:  2,5,9,14
+sw t0, Botao+4(s2)
+li t0, 0x02040507     ; botão 3:  3,5,6,8
+sw t0, Botao+8(s2)
+li t0, 0xFF030D0E     ; botão 4:  4,14,15
+sw t0, Botao+12(s2)
+li t0, 0xFF040809     ; botão 5:  5,9,10
+sw t0, Botao+16(s2)
+li t0, 0x04050C0D     ; botão 6:  5,6,13,14
+sw t0, Botao+20(s2)
+li t0, 0x0206070D     ; botão 7:  3,7,8,14
+sw t0, Botao+24(s2)
+li t0, 0x0204070D     ; botão 8:  3,5,8,14
+sw t0, Botao+28(s2)
+li t0, 0x01040608     ; botão 9:  2,5,7,9
+sw t0, Botao+32(s2)
+li t0, 0x01090B0D     ; botão 10: 2,10,12,14
+sw t0, Botao+36(s2)
+li t0, 0x060A0D0E     ; botão 11: 7,11,14,15
+sw t0, Botao+40(s2)
+li t0, 0x03080B0C     ; botão 12: 4,9,12,13
+sw t0, Botao+44(s2)
+li t0, 0x0005060A     ; botão 13: 1,6,7,11 (+13 em Botao5)
+sw t0, Botao+48(s2)
+li t0, 0x0304060D     ; botão 14: 4,5,7,14
+sw t0, Botao+52(s2)
+li t0, 0x02040C0E     ; botão 15: 3,5,13,15
+sw t0, Botao+56(s2)
+li t0, 0x00060708     ; botão 16: 1,7,8,9 (+16 em Botao5)
+sw t0, Botao+60(s2)
+
+Botao5 equ Botao+64
+
+li t0, 0xFFFFFFFF     ; botões 1-4
+sw t0, Botao5(s2)
+sw t0, Botao5+4(s2)   ; botões 5-8
+sw t0, Botao5+8(s2)   ; botões 9-12
+li t0, 0x0FFFFF0C     ; botões 13-16: 13->0x0C, 14,15->0xFF, 16->0x0F
+sw t0, Botao5+12(s2)

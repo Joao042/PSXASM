@@ -126,7 +126,7 @@
     EstadoBorda 0
 
     slti    t2, t0, 320 - OF            ; Verifica canto esquerdo
-    xori    t2, 1
+    xori    t2, t2, 1
     EstadoBorda 1
 
     slti    t2, t1, OF                  ; Verifica canto de cima
@@ -339,5 +339,5 @@
 .endmacro
 
 .macro Read 
-    ; controlador
+    .include "asm\ler_controle.asm"
 .endmacro

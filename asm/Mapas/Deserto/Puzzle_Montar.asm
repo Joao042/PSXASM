@@ -166,7 +166,7 @@ FasePuzzle_Update:
     bgez    s5, @@segurando
     nop
 
-    lw      t0, ClickX_Pulse(s1)
+    lb      t0, ClickXPulse(s1)
     nop
     beqz    t0, @@fim
     nop
@@ -271,7 +271,7 @@ FasePuzzle_Update:
     sh      t0, 0(s7)
     sh      t1, 2(s7)
 
-    lw      t0, ClickX_Pulse(s1)
+    lb      t0, ClickXPulse(s1)
     nop
     beqz    t0, @@fim
     nop

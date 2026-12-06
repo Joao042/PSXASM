@@ -2,15 +2,15 @@
     Estatico Layer1
 
 ;=============Atualizaveis===========
-    Retangulo Obj2, Obj2
-    Colisao Cursor, Obj1
+    Calc_Ret Obj2
+    Colisao_Ret Cursor, Obj1
     ResetPuzzleLed Cursor, ResetBtn, LastBotao
     CreatePad Pad, 4
 
     ;TimerReg 120, t1
     beqz t1, @@NaoD
     nop
-    Img Layer_3_D
+    Dinamico Layer_3_D
     
     @@NaoD:
         TimerMem 120, TimerT

@@ -36,7 +36,7 @@ PadBuf2      equ 0x240
 Cursor       equ 0x100                   ; 0xYYYYXXXXSPEDDirxDiryStat
 CantosTela   equ 0x118
 TrocaCTela   equ 0x11C
-OF           equ 16
+OF           equ 8
 
 ;==========Registradores Base========
 
@@ -49,6 +49,7 @@ li	    sp, 0x801FFF00
 
 .include "asm\macros.asm"
 .include "asm\init.asm"
+.include "asm\Mapas\Deserto\Init_deserto.asm"
 
 ;=============Config GPU=============
 

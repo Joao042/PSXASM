@@ -27,7 +27,7 @@ CreateCursor Cursor, 160, 120, 1
 
 ;===========Primeira Cena============
 
-; li    s4, Cena0
+li    s4, Cena0_0
 
 ;==========Iniciar Controles=========
 
