@@ -25,6 +25,8 @@
 .definelabel UserRam, 0x80020000
 Back         equ 0x100
 Once         equ 0x101
+ClickX       equ 0x102
+ClickXPulse  equ 0x103
 TimerGlob    equ 0x110
 PadBuf1      equ 0x200
 PadBuf2      equ 0x240

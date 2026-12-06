@@ -3,12 +3,18 @@
 li      s3, 0                           ; Mostra 0
 li      t0, 1                           ; Desenha em 1
 sb      t0, Back(s1)
-sw      zero, TimerGlob                 ; Inicia timer global em 0
+sw      zero, TimerGlob(s1)             ; Inicia timer global em 0
 
 ;============Iniciar Once============
 
 li      t0, 2
 sb      t0, Once(s1)
+
+;==========Iniciar ClickX============
+
+li      t0, 1
+sb      t0, ClickX(s1)
+sb      zero, ClickXPulse(s1)
 
 ;============Limites Tela============
 

@@ -158,7 +158,7 @@
     @@DentroB:
 .endmacro
 
-.macro Calc_Retangulo C
+.macro Calc_Ret C
     WaitGPU
 
     li      t0, 0x28000000              ; Poligono opaco de quatro pontos monocor
@@ -212,6 +212,55 @@
     sw      t0, Local + 12(s2)
     li      t0, Cor
     sw      t0, Local + 16(s2)
+.endmacro
+
+.macro Dentro_Ret, C
+    lw      t0, Cursor(s2)
+    lw      t1, Cursor + 4(s2)
+    lw      t2, C(s2)
+    lw      t3, C + 4(s2)
+    lw      t4, C + 8(s2)
+    lw      t5, C + 12(s2)
+    nop
+    
+    srl     t6, t5, 0x1                 ; H/2
+    sub     t3, t3, t6                  ; Ay - H/2
+    
+    srl     t7, t4, 0x1                 ; L/2
+    sub     t2, t2, t7                  ; Ax - L/2
+
+    add     t4, t4, t2                  ; Bx
+    add     t5, t5, t3                  ; By
+
+    slt     t6, t0, t2                  ; 1 se Px < Ax (fora)
+    slt     t7, t1, t3                  ; 1 se Py < Ay (fora)
+    or      t6, t6, t7                  ; 1 se fora por cima ou pela esquerda
+    sltiu   t6, t6, 1                   ; inverte 1 se Px>=Ax e Py>=Ay
+
+    slt     t7, t0, t4                  ; 1 se Px < Bx
+    slt     t8, t1, t5                  ; 1 se Py < By
+    and     t7, t7, t8                  ; 1 se Px<Bx e Py<By
+
+    and     t2, t6, t7                  ; t2 = resultado
+.endmacro
+
+.macro Colisao_Ret, C
+    Dentro_Ret C
+
+    lb      t3, ClickX(s1)
+    nop
+    and     t2, t2, t3
+    beqz    t2, @@nao
+    nop
+
+    lw      t0, Cursor(s2)
+    lw      t1, Cursor + 4(s2)
+    nop
+    sw      t0, C(s2)
+    sw      t1, C + 4(s2)
+
+    @@nao:
+        Calc_Ret C
 .endmacro
 
 .macro ImgFundo, Layer                  ; Envia o fundo pra GPU constante
