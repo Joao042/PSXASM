@@ -109,22 +109,32 @@
     sw      zero, Local + 20(s2)
 .endmacro
 
+.macro EstadoBorda, i
+    lb      t3, CantosTela + i(s2)      ; estado anterior
+    nop
+    sb      t2, CantosTela + i(s2)      ; estado atual
+    xori    t3, t3, 1
+    and     t3, t3, t2                  ; t3 = 1 se estado anterior = 0 e atual = 1
+    sb      t3, TrocaCTela + i(s2)      
+.endmacro
+
 .macro LimitesCursor
     lw      t0, Cursor(s2)              ; Carrega X do cursor
     lw      t1, Cursor + 4(s2)          ; Carrega Y do cursor
+    nop
     slti    t2, t0, OF                  ; Verifica se cursor no canto esquerdo
-    sb      t2, CantosTela(s2)
+    EstadoBorda 0
 
     slti    t2, t0, 320 - OF            ; Verifica canto esquerdo
     xori    t2, 1
-    sb      t2, CantosTela + 1(s2)
+    EstadoBorda 1
 
     slti    t2, t1, OF                  ; Verifica canto de cima
-    sb      t2, CantosTela + 2(s2)
+    EstadoBorda 2
 
     slti    t2, t1, 240 - OF            ; Verifica canto de baixo
     xori    t2, 1
-    sb      t2, CantosTela + 3(s2)
+    EstadoBorda 3
 .endmacro
 
 .macro LimitesPonto, Rx, Ry
@@ -137,12 +147,12 @@
         nop
         li      Rx, 319
     @@DentroD:
-        bgez    Ry, @@DentroC           ; Se Ry >= 0, dentro da borda cima
+        bgez    Ry, @@DentroC           ; Se Ry >= 0, dentro da borda de cima
         nop
         move    Ry, zero
     @@DentroC:
         slti    v0, Ry, 240
-        bnez    v0, @@DentroB           ; Se Ry < 240, dentro borda baixo
+        bnez    v0, @@DentroB           ; Se Ry < 240, dentro borda de baixo
         nop
         li      Ry, 239
     @@DentroB:
@@ -223,7 +233,7 @@
 .endmacro
 
 .macro EsquerdaPara, Cena 
-    lb      t0, CantosTela(s2)          ; Carrega variavel respectiva do cursor
+    lb      t0, TrocaCTela(s2)          ; Carrega variavel respectiva do cursor
     nop
     beq     t0, zero, @@Sair            ; Se = 0, nao ta no canto
     nop
@@ -235,7 +245,7 @@
 .endmacro
 
 .macro DireitaPara, Cena 
-    lb      t0, CantosTela + 1(s2)
+    lb      t0, TrocaCTela + 1(s2)
     nop
     beq     t0, zero, @@Sair
     nop
@@ -247,7 +257,7 @@
 .endmacro
 
 .macro CimaPara, Cena 
-    lb      t0, CantosTela + 2(s2)
+    lb      t0, TrocaCTela + 2(s2)
     nop
     beq     t0, zero, @@Sair
     nop
@@ -259,7 +269,7 @@
 .endmacro
 
 .macro BaixoPara, Cena 
-    lb      t0, CantosTela + 3(s2)
+    lb      t0, TrocaCTela + 3(s2)
     nop
     beq     t0, zero, @@Sair
     nop
