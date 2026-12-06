@@ -5,7 +5,7 @@
 
     .org 0x80010000 - 0x800              ; PC do montador
 
-    .dw  "PS-X EXE"
+    .db  "PS-X EXE"
     .dw  0
     .dw  0
     .dw  0x80010000                      ; PC
@@ -20,6 +20,7 @@
 
     .org 0x80010000
 
+ProgramStart:
 ;==========Variaveis Globais=========
 
 .definelabel UserRam, 0x80020000
@@ -46,16 +47,14 @@ li	    sp, 0x801FFF00
 
 ;===========Inicializacoes===========
 
-.include "asm\init.asm"
 .include "asm\macros.asm"
-
-ProgramStart:
+.include "asm\init.asm"
 
 ;=============Config GPU=============
 
     move    t0, zero                     ; Reset estado gpu
     sw      t0, 0x1814(s0)               
-    li      t0, 0x80000001               ; 320x240 NTSC 15 bits de cor
+    li      t0, 0x08000001               ; 320x240 NTSC 15 bits de cor
     sw      t0, 0x1814(s0)               
     li      t0, 0x06C60260               ; Alcance de H
     sw      t0, 0x1814(s0)               
@@ -64,7 +63,7 @@ ProgramStart:
     li      t0, 0x05000000               ; Inicia display em (0,0)
     sw      t0, 0x1814(s0)               
     li      t0, 0xE1000000               ; Modo de desenho padrao
-    sw      t0, 0x1814(s0)               
+    sw      t0, 0x1810(s0)               
 
 main:
 
@@ -77,13 +76,13 @@ main:
     .include "asm\controlador_cenas.asm"
 
     .org 0x800A0000
-    ;.include "asm/mapas/"
+    .include "asm\Mapas\Deserto\Fundo_deserto.asm"
 
     .org 0x800B0000
-    ;.include "asm/mapas/"
+    .include "asm\Mapas\Deserto\Puzzle_Montar.asm"
 
-    .org 0x800C0000
-    ;.include "asm/mapas/"
+    .org 0x800D0000
+    ;.include "asm\Mapas\Deserto\Puzzle_Pads.asm"
 
     .align   2048
 ProgramEnd:

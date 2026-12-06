@@ -102,8 +102,8 @@
     sw      t0, Local(s2)
     li      t0, Ay
     sw      t0, Local + 4(s2)
-    sw      t0, spd
-    li      t0, Local + 8(s2)
+    li      t0, spd
+    sw      t0, Local + 8(s2)
     sw      zero, Local + 12(s2)
     sw      zero, Local + 16(s2)
     sw      zero, Local + 20(s2)
@@ -133,7 +133,7 @@
     EstadoBorda 2
 
     slti    t2, t1, 240 - OF            ; Verifica canto de baixo
-    xori    t2, 1
+    xori    t2, t2, 1
     EstadoBorda 3
 .endmacro
 
@@ -263,12 +263,12 @@
         Calc_Ret C
 .endmacro
 
-.macro ImgFundo, Layer                  ; Envia o fundo pra GPU constante
+.macro Dinamico, Layer
     li      a0, Layer
     DmaSend
 .endmacro
 
-.macro ImgFundoFixa, Layer              ; Envia o fundo uma vez
+.macro Estatico, Layer
     lb      t0, Once(s1)                ; Inicia em 2
     nop
     beq		t0, zero, @@Sair            ; Se ja desenhou, sai
@@ -276,7 +276,7 @@
 
     subi	t0, 1
     sb      t0, Once(s1)
-    ImgFundo Layer                      ; Resultado do loop = desenha em ambos buffers
+    Dinamico Layer                      ; Resultado do loop = desenha em ambos buffers
 
     @@Sair:
 .endmacro

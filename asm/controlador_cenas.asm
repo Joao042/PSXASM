@@ -1,34 +1,25 @@
 ;=========Controlador de Cenas=======
 
-Cena_0:
+.include "asm\Mapas\Deserto\Macros_deserto.asm"
 
-;================Fixos===============
-    ;ImgFundoFixa    Layer0_1
-
-;=============Atualizaveis===========
-    ;EsquerdaPara    Cena_1
-
+Cena0_0:
+    .include "asm\Mapas\Deserto\Cenas\Cena0_0.asm"
     jr      ra
     nop
 
-Cena_1:
-
-;================Fixos===============
-    ;ImgFundoFixa    Layer1_1
-
-;=============Atualizaveis===========
-    ;EsquerdaPara    Cena_2
-
+Cena0_1:
+    .include "asm\Mapas\Deserto\Cenas\Cena0_1.asm"
     jr      ra
     nop
 
-Cena_2:
+Cena0_2:
 
-;================Fixos===============
-    ;ImgFundoFixa    Layer2_1
+    .include "asm\Mapas\Deserto\Cenas\Cena0_2.asm"
+    jr      ra
+    nop
 
-;=============Atualizaveis===========
-    ;EsquerdaPara    Cena_2
+Cena0_3:
 
+    .include "asm\Mapas\Deserto\Cenas\Cena0_3.asm"
     jr      ra
     nop

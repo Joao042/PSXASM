@@ -23,7 +23,7 @@ sw      zero, TrocaCTela(s2)
 
 ;===========Iniciar Cursor===========
 
-CreateCursor Cursor, 160, 120 1
+CreateCursor Cursor, 160, 120, 1
 
 ;===========Primeira Cena============
 
