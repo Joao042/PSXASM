@@ -97,10 +97,10 @@
         DrawBufferArea                  ; Desenha no buffer selecionado
 .endmacro
 
-.macro CreateCursor, Local, x, y, spd
-    li      t0, x
+.macro CreateCursor, Local, Ax, Ay, spd
+    li      t0, Ax
     sw      t0, Local(s2)
-    li      t0, y
+    li      t0, Ay
     sw      t0, Local + 4(s2)
     sw      t0, spd
     li      t0, Local + 8(s2)
@@ -146,6 +146,62 @@
         nop
         li      Ry, 239
     @@DentroB:
+.endmacro
+
+.macro Calc_Retangulo C
+    WaitGPU
+
+    li      t0, 0x28000000              ; Poligono opaco de quatro pontos monocor
+    lw      t1, C + 16(s2)
+    nop
+    or      t0, t0, t1 
+    sw      t0, 0x1810(s0)              ; Envia cor para gpu
+
+    lw      t3, C(s2)                   ; Px
+    lw      t4, C + 8(s2)               ; Valor de L
+    nop
+    srl     t2, t4, 1                   ; L/2
+    subu    t3, t3, t2                  ; Px - L/2
+
+    lw      t0, C + 4(s2)               ; Py
+    lw      t1, C + 12(s2)              ; Valor de H
+    nop
+    srl     t2, t1, 1                   ; H/2
+    subu    t0, t0, t2                  ; Py - H/2
+
+    LimitesPonto t3, t0                 ; Limita Ax e Ay
+
+    sll     t2, t0, 0x10                ; Desloca Py
+    or      t2, t2, t3                  ; Empacota (Py-H/2, Px-L/2)
+    sw      t2, 0x1810(s0)              ; Envia ponto A
+
+    addu    t5, t3, t4                  ; Guarda Ax+L
+    sll     t2, t0, 16
+    or      t2, t2, t5                  ; Empacota (Ay, Ax+L)
+    sw      t2, 0x1810(s0)              ; Envia ponto B
+    
+    addu    t4, t0, t1
+    sll     t1, t4, 16
+    or      t2, t1, t3                  ; Empacota (Ay+H, Ax)
+    sw      t2, 0x1810(s0)              ; Envia ponto C
+    
+    LimitesPonto t5, t4
+    sll     t4, t4, 16
+    or      t4, t4, t5                  ; Empacota (Ay+H, Ax+L)
+    sw      t4, 0x1810(s0)              ; Envia ponto D
+.endmacro
+
+.macro CreateObjt_Ret, Local, Ax, Ay, L, H, Cor
+    li      t0, Ax
+    sw      t0, Local(s2)
+    li      t0, Ay
+    sw      t0, Local + 4(s2)
+    li      t0, L
+    sw      t0, Local + 8(s2)
+    li      t0, H
+    sw      t0, Local + 12(s2)
+    li      t0, Cor
+    sw      t0, Local + 16(s2)
 .endmacro
 
 .macro ImgFundo, Layer                  ; Envia o fundo pra GPU constante
