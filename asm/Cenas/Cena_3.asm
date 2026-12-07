@@ -23,8 +23,7 @@ nop
 jal     FasePuzzle_Update
 nop
 
-;; Renderiza lacunas, botão, LEDs de acertos e peças via DMA
-jal     FasePuzzle_RenderDMA
+jal     FasePuzzle_Render
 nop
 
 ;; Restaura ra da Cena_3
