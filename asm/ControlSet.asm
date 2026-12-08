@@ -4,6 +4,21 @@
 ;; ============================================================
 
 
+    sw      zero, ClickX_Pulse(s1)  ; zera o pulso de clique neste quadro
+
+    ; Só lê o controle quando o buffer da BIOS tiver um pacote válido
+    ; (PadBuf1+0 == 0x00 e PadBuf1+1 != 0x00 / 0xFF)
+    lbu     t0, PadBuf1(s1)
+    lbu     t1, PadBuf1+1(s1)
+    nop
+    bnez    t0, @@pula
+    nop
+    beqz    t1, @@pula
+    nop
+    li      t2, 0xFF
+    beq     t1, t2, @@pula
+    nop
+
     lbu     t0, PadBuf1+2(s1)               ; direcionais (ativo em nível baixo 0)
     lw      a0, Cursor(s2)
     lw      a1, Cursor+4(s2)
@@ -80,8 +95,11 @@
     andi t0, t0, 1                      ;0 -> pressionado, 1 -> nao pressionado
     xori t0, t0, 1                      ;1->  pressionado, 0->  pressionado
     lw      t2, ClickX+4(s1)        ; t2 = estado do X no quadro anterior
-    sw      zero, ClickX_Pulse(s1)  ; zera o pulso de clique neste quadro
     sw      t0, ClickX+4(s1)        ; Atualiza o estado anterior para o próximo quadro
+    lw      t3, TimerCont(s1)
+    nop
+    beqz    t3, @@pula              ; No frame 0 (antes do 1º VBlank), apenas sincroniza estado
+    nop
     beqz    t0, @@pula              ; Se X está solto agora (t0 == 0), não faz nada
     nop
     bnez    t2, @@pula              ; Se X JÁ estava apertado no quadro anterior (t2 == 1), não repete
