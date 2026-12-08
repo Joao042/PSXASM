@@ -389,16 +389,16 @@ nop
     lw t0, P+4(s2) ; PY
     lw t1, C+12(s2) ; Valor de H
     nop
-    srl t2, t1, 0x1 ; Valor de H/2
-    sub t0, t0, t2 ; Py - H/2
+    srl t2, t1, 1 ; Valor de H/2
+    subu t0, t0, t2 ; Py - H/2
     move t6, t0
 
     
     lw t3, P(s2) ; PX
     lw t4, C+8(s2) ; Valor de L
     nop
-    srl t2, t4, 0x1 ; Valor de L/2
-    sub t3, t3, t2 ; Px - L/2
+    srl t2, t4, 1 ; Valor de L/2
+    subu t3, t3, t2 ; Px - L/2
     move t7, t3
 
     PontoDentroTela t3, t0
@@ -409,17 +409,15 @@ nop
     or t2, t2, t3 ; Coloquei (Py-H/2, Px-L/2)
     sw t2, 0x1810(s0) ;mandei o A
 
-    add t5, t3, t4; Guarda Ax+L
+    addu t5, t3, t4; Guarda Ax+L
     sll t2, t0, 16
     or t2, t2, t5 ; Ay, Ax+L
     sw t2, 0x1810(s0) ;mandei o B
     
-    add t4, t0, t1
+    addu t4, t0, t1
     sll t1, t4, 16
     or t2, t1, t3 ; Ay+H, Ax
     sw t2, 0x1810(s0) ;mandei o C
-
-    
 
     
     PontoDentroTela t5, t4
@@ -540,8 +538,8 @@ nop
     nop
     xori    t8, t8, 1
     sb      t8, LastBotao(t2)
-    
 @@fim:
+
 .endmacro
 
 

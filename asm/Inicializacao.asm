@@ -111,6 +111,11 @@ sw t0, Botao5+12(s2)
 
 
 
+
+
+
+
+
 Circulo equ 0x134
 CreateCol_Cir Circulo, 160, 120, 10
 
