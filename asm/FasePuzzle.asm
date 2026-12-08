@@ -1,149 +1,46 @@
-;; ============================================================
-;; FasePuzzle.asm — Puzzle de 6 Retângulos Móveis e 6 Lacunas
-;; ============================================================
-;; Mecânica:
-;; - 6 lacunas fixas em posições específicas da tela
-;; - 6 retângulos móveis de cores distintas espalhados pela tela
-;; - Clique (X) para pegar/soltar; soltar em uma lacuna faz snap
-;;   e expulsa eventual peça antiga de volta à posição inicial
-;; - Botão de Verificação conta quantas peças estão na lacuna
-;;   correta (sem revelar quais) e acende essa quantidade de LEDs
-;; - Vitória quando todos os 6 retângulos estiverem corretos
-;; ============================================================
+PUZZLE_N equ 6
 
-PUZZLE_N        equ 6
-PUZZLE_LED_X    equ 104
-PUZZLE_LED_Y    equ 208
-PUZZLE_LED_L    equ 14
-PUZZLE_LED_H    equ 12
-PUZZLE_LED_STEP equ 20
-
-.align 4
-
-Fase_Lacunas:
-    .dh 44,  34,  24, 18    ; Lacuna 0 (topo esquerdo)
-    .dw 0x00383838, 0
-    .dh 148, 26,  24, 18    ; Lacuna 1 (topo centro)
-    .dw 0x00383838, 0
-    .dh 252, 42,  24, 18    ; Lacuna 2 (topo direito)
-    .dw 0x00383838, 0
-    .dh 76,  86,  24, 18    ; Lacuna 3 (meio esquerdo)
-    .dw 0x00383838, 0
-    .dh 196, 78,  24, 18    ; Lacuna 4 (meio direito)
-    .dw 0x00383838, 0
-    .dh 136, 118, 24, 18    ; Lacuna 5 (centro)
-    .dw 0x00383838, 0
-
-.align 4
-Fase_PecasInit:
-    .dh 38,  162, 24, 18    ; Peça 0: Vermelho -> Lacuna 2
-    .dw 0x002020EE
-    .db 2, 0xFF
-    .dh 0
-
-    .dh 92,  182, 24, 18    ; Peça 1: Azul -> Lacuna 0
-    .dw 0x00EE4020
-    .db 0, 0xFF
-    .dh 0
-
-    .dh 152, 166, 24, 18    ; Peça 2: Amarelo -> Lacuna 4
-    .dw 0x0020EEEE
-    .db 4, 0xFF
-    .dh 0
-
-    .dh 210, 182, 24, 18    ; Peça 3: Magenta -> Lacuna 1
-    .dw 0x00EE20EE
-    .db 1, 0xFF
-    .dh 0
-
-    .dh 262, 158, 24, 18    ; Peça 4: Ciano -> Lacuna 5
-    .dw 0x00EEEE20
-    .db 5, 0xFF
-    .dh 0
-
-    .dh 256, 106, 24, 18    ; Peça 5: Laranja -> Lacuna 3
-    .dw 0x001088FF
-    .db 3, 0xFF
-    .dh 0
-
-
+.macro InitPecaPuzzle, Nome, Ax, Ay, L, H, Cor, Alvo
+    CreateObj_Ret Nome, Ax, Ay, L, H, Cor
+    li      t0, Ax
+    sw      t0, Nome+20(s2)
+    li      t0, Ay
+    sw      t0, Nome+24(s2)
+    li      t0, Alvo
+    sb      t0, Nome+28(s2)
+    li      t0, 0xFF
+    sb      t0, Nome+29(s2)
+.endmacro
 
 FasePuzzle_Init:
-    li      t0, Fase_PecasInit
-    addiu   t1, s2, Fase_Pecas
-    li      t2, PUZZLE_N * 4            
-@@copy:
-    lw      t3, 0(t0)
-    nop
-    sw      t3, 0(t1)
-    addiu   t0, t0, 4
-    addiu   t1, t1, 4
-    addiu   t2, t2, -1
-    bnez    t2, @@copy
-    nop
+    CreateObj_Ret Lacuna0, 56,  43,  24, 18, 0x00383838
+    CreateObj_Ret Lacuna1, 160, 35,  24, 18, 0x00383838
+    CreateObj_Ret Lacuna2, 264, 51,  24, 18, 0x00383838
+    CreateObj_Ret Lacuna3, 88,  95,  24, 18, 0x00383838
+    CreateObj_Ret Lacuna4, 208, 87,  24, 18, 0x00383838
+    CreateObj_Ret Lacuna5, 148, 127, 24, 18, 0x00383838
+
+    InitPecaPuzzle Peca0, 50,  171, 24, 18, 0x002020EE, 2
+    InitPecaPuzzle Peca1, 104, 191, 24, 18, 0x00EE4020, 0
+    InitPecaPuzzle Peca2, 164, 175, 24, 18, 0x0020EEEE, 4
+    InitPecaPuzzle Peca3, 222, 191, 24, 18, 0x00EE20EE, 1
+    InitPecaPuzzle Peca4, 274, 167, 24, 18, 0x00EEEE20, 5
+    InitPecaPuzzle Peca5, 268, 115, 24, 18, 0x001088FF, 3
+
+    CreateObj_Ret Led0, 111, 214, 14, 12, 0x00282828
+    CreateObj_Ret Led1, 131, 214, 14, 12, 0x00282828
+    CreateObj_Ret Led2, 151, 214, 14, 12, 0x00282828
+    CreateObj_Ret Led3, 171, 214, 14, 12, 0x00282828
+    CreateObj_Ret Led4, 191, 214, 14, 12, 0x00282828
+    CreateObj_Ret Led5, 211, 214, 14, 12, 0x00282828
+
+    CreateObj_Ret BotaoVerif, 64, 214, 52, 16, 0x00CC8800
 
     li      t0, -1
     sw      t0, PecaSegurada(s2)
     sw      zero, QtdAcertos(s2)
     sw      zero, PuzzleStatus(s2)
-    jr      ra
-    nop
-
-
-FasePuzzle_HitBox:
-    lhu     t0, 0(a2)                   ; Ax
-    lhu     t1, 2(a2)                   ; Ay
-    lhu     t2, 4(a2)                   ; L
-    lhu     t3, 6(a2)                   ; H
-    nop
-    slt     v0, a0, t0                  ; Px < Ax?
-    bnez    v0, @@fora
-    nop
-    slt     v0, a1, t1                  ; Py < Ay?
-    bnez    v0, @@fora
-    nop
-    addu    t0, t0, t2                  ; Bx = Ax + L
-    slt     v0, a0, t0                  ; Px < Bx?
-    beqz    v0, @@fora
-    nop
-    addu    t1, t1, t3                  ; By = Ay + H
-    slt     v0, a1, t1                  ; Py < By?
-    beqz    v0, @@fora
-    nop
-    li      v0, 1
-    jr      ra
-    nop
-@@fora:
-    move    v0, zero
-    jr      ra
-    nop
-
-
-FasePuzzle_HitObj:
-    lw      t0, 0(a2)                   ; Ax
-    lw      t1, 4(a2)                   ; Ay
-    lw      t2, 8(a2)                   ; L
-    lw      t3, 12(a2)                  ; H
-    nop
-    slt     v0, a0, t0                  ; Px < Ax?
-    bnez    v0, @@fora
-    nop
-    slt     v0, a1, t1                  ; Py < Ay?
-    bnez    v0, @@fora
-    nop
-    addu    t0, t0, t2                  ; Bx = Ax + L
-    slt     v0, a0, t0                  ; Px < Bx?
-    beqz    v0, @@fora
-    nop
-    addu    t1, t1, t3                  ; By = Ay + H
-    slt     v0, a1, t1                  ; Py < By?
-    beqz    v0, @@fora
-    nop
-    li      v0, 1
-    jr      ra
-    nop
-@@fora:
-    move    v0, zero
+    sw      zero, ClickX(s1)
     jr      ra
     nop
 
@@ -153,52 +50,48 @@ FasePuzzle_Update:
     sw      s5, 4(sp)
     sw      s7, 8(sp)
 
-    
     lw      t0, PuzzleStatus(s2)
     nop
     bnez    t0, @@fim
     nop
 
-    lw      a0, Cursor(s2)              ; Px
-    lw      a1, Cursor+4(s2)            ; Py
-    lw      s5, PecaSegurada(s2)        
+    lw      s5, PecaSegurada(s2)
     nop
     bgez    s5, @@segurando
     nop
 
-    lw      t0, ClickX_Pulse(s1)
+    lw      t0, ClickX(s1)
     nop
     beqz    t0, @@fim
     nop
 
-    addiu   a2, s2, BotaoVerif
-    jal     FasePuzzle_HitObj
-    nop
-    beqz    v0, @@testar_pecas
+    isDentro_PontoCaixa Cursor, BotaoVerif
+    beqz    t2, @@testar_pecas
     nop
 
-    li      t4, 0                       
-    li      t5, 0                       
+    li      t4, 0
+    li      t5, 0
     addiu   t6, s2, Fase_Pecas
 @@loop_verif:
-    lbu     t0, 12(t6)                  
-    lbu     t1, 13(t6)                  
+    lbu     t0, 28(t6)
+    lbu     t1, 29(t6)
     nop
     bne     t0, t1, @@prox_verif
     nop
     addiu   t4, t4, 1
 @@prox_verif:
-    addiu   t6, t6, 16
+    addiu   t6, t6, 32
     addiu   t5, t5, 1
     slti    t7, t5, PUZZLE_N
     bnez    t7, @@loop_verif
     nop
 
     sw      t4, QtdAcertos(s2)
+    sw      zero, ClickX(s1)
     li      t0, PUZZLE_N
     bne     t4, t0, @@fim
     nop
-    
+
     li      t0, 1
     sw      t0, PuzzleStatus(s2)
     TimerReset
@@ -206,128 +99,152 @@ FasePuzzle_Update:
     nop
 
 @@testar_pecas:
-    
-    li      s7, PUZZLE_N - 1
-@@loop_pegar:
-    sll     t0, s7, 4
-    addiu   a2, s2, Fase_Pecas
-    addu    a2, a2, t0
-    jal     FasePuzzle_HitBox
+    isDentro_PontoCaixa Cursor, Peca5
+    beqz    t2, @@chk_p4
     nop
-    beqz    v0, @@prox_pegar
+    li      s7, 5
+    j       @@pegar_peca
     nop
-    
+@@chk_p4:
+    isDentro_PontoCaixa Cursor, Peca4
+    beqz    t2, @@chk_p3
+    nop
+    li      s7, 4
+    j       @@pegar_peca
+    nop
+@@chk_p3:
+    isDentro_PontoCaixa Cursor, Peca3
+    beqz    t2, @@chk_p2
+    nop
+    li      s7, 3
+    j       @@pegar_peca
+    nop
+@@chk_p2:
+    isDentro_PontoCaixa Cursor, Peca2
+    beqz    t2, @@chk_p1
+    nop
+    li      s7, 2
+    j       @@pegar_peca
+    nop
+@@chk_p1:
+    isDentro_PontoCaixa Cursor, Peca1
+    beqz    t2, @@chk_p0
+    nop
+    li      s7, 1
+    j       @@pegar_peca
+    nop
+@@chk_p0:
+    isDentro_PontoCaixa Cursor, Peca0
+    beqz    t2, @@clique_vazio
+    nop
+    li      s7, 0
+
+@@pegar_peca:
     sw      s7, PecaSegurada(s2)
-    li      t0, 0xFF                    
-    sb      t0, 13(a2)
-    j       @@fim
-    nop
-@@prox_pegar:
-    addiu   s7, s7, -1
-    bgez    s7, @@loop_pegar
-    nop
+    sll     t0, s7, 5
+    addiu   t1, s2, Fase_Pecas
+    addu    t1, t1, t0
+    li      t0, 0xFF
+    sb      t0, 29(t1)
     j       @@fim
     nop
 
+@@clique_vazio:
+    sw      zero, ClickX(s1)
+    j       @@fim
+    nop
 
 @@segurando:
-    sll     t0, s5, 4
+    sll     t0, s5, 5
     addiu   s7, s2, Fase_Pecas
-    addu    s7, s7, t0                  ; s7 = ponteiro da peça segurada
+    addu    s7, s7, t0
 
-    
-    lhu     t2, 4(s7)                   ; L
-    lhu     t3, 6(s7)                   ; H
+    lw      t0, Cursor(s2)
+    lw      t1, Cursor+4(s2)
     nop
-    srl     t4, t2, 1                   ; L/2
-    srl     t5, t3, 1                   ; H/2
-    subu    t0, a0, t4                  ; newX
-    subu    t1, a1, t5                  ; newY
+    sw      t0, 0(s7)
+    sw      t1, 4(s7)
 
-    ; Clamp X em [0 .. 320 - L]
-    bgez    t0, @@cx_max
+    lw      t0, ClickX(s1)
     nop
-    move    t0, zero
-@@cx_max:
-    li      t6, 320
-    subu    t6, t6, t2
-    slt     t7, t6, t0                  ; (320-L) < newX?
-    beqz    t7, @@cy_min
-    nop
-    move    t0, t6
-@@cy_min:
-    ; Clamp Y em [0 .. 240 - H]
-    bgez    t1, @@cy_max
-    nop
-    move    t1, zero
-@@cy_max:
-    li      t6, 240
-    subu    t6, t6, t3
-    slt     t7, t6, t1                  ; (240-H) < newY?
-    beqz    t7, @@salva_pos
-    nop
-    move    t1, t6
-@@salva_pos:
-    sh      t0, 0(s7)
-    sh      t1, 2(s7)
-
-    lw      t0, ClickX_Pulse(s1)
-    nop
-    beqz    t0, @@fim
+    bnez    t0, @@fim
     nop
 
-    li      t8, 0                       ; j = 0
-@@loop_lacuna:
-    sll     t0, t8, 4
-    li      a2, Fase_Lacunas
-    addu    a2, a2, t0                  ; a2 = &Fase_Lacunas[j]
-    jal     FasePuzzle_HitBox
+    isDentro_PontoCaixa Cursor, Lacuna0
+    beqz    t2, @@chk_l1
     nop
-    beqz    v0, @@prox_lacuna
+    li      a3, 0
+    j       @@encaixar_lacuna
     nop
+@@chk_l1:
+    isDentro_PontoCaixa Cursor, Lacuna1
+    beqz    t2, @@chk_l2
+    nop
+    li      a3, 1
+    j       @@encaixar_lacuna
+    nop
+@@chk_l2:
+    isDentro_PontoCaixa Cursor, Lacuna2
+    beqz    t2, @@chk_l3
+    nop
+    li      a3, 2
+    j       @@encaixar_lacuna
+    nop
+@@chk_l3:
+    isDentro_PontoCaixa Cursor, Lacuna3
+    beqz    t2, @@chk_l4
+    nop
+    li      a3, 3
+    j       @@encaixar_lacuna
+    nop
+@@chk_l4:
+    isDentro_PontoCaixa Cursor, Lacuna4
+    beqz    t2, @@chk_l5
+    nop
+    li      a3, 4
+    j       @@encaixar_lacuna
+    nop
+@@chk_l5:
+    isDentro_PontoCaixa Cursor, Lacuna5
+    beqz    t2, @@soltar
+    nop
+    li      a3, 5
 
-    li      t4, 0                       ; k = 0
+@@encaixar_lacuna:
+    li      t4, 0
 @@loop_expulsar:
     beq     t4, s5, @@prox_expulsar
     nop
-    sll     t0, t4, 4
+    sll     t0, t4, 5
     addiu   t5, s2, Fase_Pecas
-    addu    t5, t5, t0                  ; t5 = &Fase_Pecas[k]
-    lbu     t1, 13(t5)                  ; LacunaAtual de k
+    addu    t5, t5, t0
+    lbu     t1, 29(t5)
     nop
-    bne     t1, t8, @@prox_expulsar
+    bne     t1, a3, @@prox_expulsar
     nop
 
-    li      t6, Fase_PecasInit
-    addu    t6, t6, t0
-    lhu     t2, 0(t6)                   ; initX
-    lhu     t3, 2(t6)                   ; initY
+    lw      t2, 20(t5)
+    lw      t3, 24(t5)
     nop
-    sh      t2, 0(t5)
-    sh      t3, 2(t5)
+    sw      t2, 0(t5)
+    sw      t3, 4(t5)
     li      t2, 0xFF
-    sb      t2, 13(t5)                  ; LacunaAtual = -1
+    sb      t2, 29(t5)
 @@prox_expulsar:
     addiu   t4, t4, 1
     slti    t7, t4, PUZZLE_N
     bnez    t7, @@loop_expulsar
     nop
 
-    ; Encaixa (Snap) a peça segurada s5 exatamente na lacuna t8
-    lhu     t0, 0(a2)                   ; Lx
-    lhu     t1, 2(a2)                   ; Ly
+    sll     t0, a3, 5
+    addiu   t1, s2, Fase_Lacunas
+    addu    t1, t1, t0
+    lw      t2, 0(t1)
+    lw      t3, 4(t1)
     nop
-    sh      t0, 0(s7)
-    sh      t1, 2(s7)
-    sb      t8, 13(s7)                  ; LacunaAtual = j
-    j       @@soltar
-    nop
-
-@@prox_lacuna:
-    addiu   t8, t8, 1
-    slti    t7, t8, PUZZLE_N
-    bnez    t7, @@loop_lacuna
-    nop
+    sw      t2, 0(s7)
+    sw      t3, 4(s7)
+    sb      a3, 29(s7)
 
 @@soltar:
     li      t0, -1
@@ -341,171 +258,140 @@ FasePuzzle_Update:
     jr      ra
     nop
 
-FasePuzzle_EmitQuad:
-
-    addiu   t0, t9, 0x18
-    lui     t1, 0x00FF
-    ori     t1, t1, 0xFFFF
-    and     t0, t0, t1
-    lui     t1, 0x0500
-    or      t0, t0, t1
-    sw      t0, 0(t9)
-
-    lui     t0, 0x2800
-    or      t0, t0, v1
-    sw      t0, 4(t9)
-
-    andi    t2, a0, 0xFFFF
-    sll     t3, a1, 16
-    or      t0, t2, t3
-    sw      t0, 8(t9)
-
-    addu    t2, a0, a2
-    andi    t2, t2, 0xFFFF
-    or      t0, t2, t3
-    sw      t0, 12(t9)
-
-    addu    t3, a1, a3
-    sll     t3, t3, 16
-    andi    t2, a0, 0xFFFF
-    or      t0, t2, t3
-    sw      t0, 16(t9)
-
-    addu    t2, a0, a2
-    andi    t2, t2, 0xFFFF
-    or      t0, t2, t3
-    sw      t0, 20(t9)
-
-    addiu   t9, t9, 0x18
-    jr      ra
-    nop
-
-
-FasePuzzle_RenderDMA:
+FasePuzzle_Render:
     addiu   sp, sp, -16
     sw      ra, 0(sp)
     sw      s5, 4(sp)
     sw      s7, 8(sp)
 
-    li      t9, 0x800C0000              ; início do buffer DMA
-
-    li      s5, 0
-    li      s7, Fase_Lacunas
-@@render_lacunas:
-    lhu     a0, 0(s7)
-    lhu     a1, 2(s7)
-    lhu     a2, 4(s7)
-    lhu     a3, 6(s7)
-    lw      v1, 8(s7)
-    nop
-    jal     FasePuzzle_EmitQuad
-    nop
-    addiu   s7, s7, 16
-    addiu   s5, s5, 1
-    slti    t0, s5, PUZZLE_N
-    bnez    t0, @@render_lacunas
-    nop
+    Retangulo Lacuna0, Lacuna0
+    Retangulo Lacuna1, Lacuna1
+    Retangulo Lacuna2, Lacuna2
+    Retangulo Lacuna3, Lacuna3
+    Retangulo Lacuna4, Lacuna4
+    Retangulo Lacuna5, Lacuna5
 
     lw      t0, PuzzleStatus(s2)
     nop
-    beqz    t0, @@verif_cor_normal
+    beqz    t0, @@verif_normal
     nop
-    li      v1, 0x0000DD00              ; verde quando venceu
-    j       @@emit_verif
+    li      t0, 0x0000DD00
+    j       @@desenha_verif
     nop
-@@verif_cor_normal:
-
-    lw      a0, Cursor(s2)
-    lw      a1, Cursor+4(s2)
-    addiu   a2, s2, BotaoVerif
-    jal     FasePuzzle_HitObj
+@@verif_normal:
+    isDentro_PontoCaixa Cursor, BotaoVerif
+    beqz    t2, @@verif_sem_hover
     nop
-    beqz    v0, @@verif_sem_hover
-    nop
-    li      v1, 0x00FFCC33              ; destaque ao passar o cursor
-    j       @@emit_verif
+    li      t0, 0x00FFCC33
+    j       @@desenha_verif
     nop
 @@verif_sem_hover:
-    lw      v1, BotaoVerif+16(s2)
-    nop
-@@emit_verif:
-    lw      a0, BotaoVerif(s2)
-    lw      a1, BotaoVerif+4(s2)
-    lw      a2, BotaoVerif+8(s2)
-    lw      a3, BotaoVerif+12(s2)
-    nop
-    jal     FasePuzzle_EmitQuad
-    nop
+    li      t0, 0x00CC8800
+@@desenha_verif:
+    sw      t0, BotaoVerif+16(s2)
+    Retangulo BotaoVerif, BotaoVerif
 
-    lw      s7, QtdAcertos(s2)          ; quantos LEDs acender
-    li      s5, 0                       ; i = 0..PUZZLE_N-1
-    li      a0, PUZZLE_LED_X
-@@render_leds:
-    li      a1, PUZZLE_LED_Y
-    li      a2, PUZZLE_LED_L
-    li      a3, PUZZLE_LED_H
-    slt     t0, s5, s7                  ; i < QtdAcertos?
-    beqz    t0, @@led_off
+    lw      s7, QtdAcertos(s2)
+    li      s5, 0
+    addiu   t4, s2, Fase_Leds
+@@loop_cor_leds:
+    slt     t0, s5, s7
+    beqz    t0, @@led_apagado
     nop
-    li      v1, 0x0000EE00              ; verde aceso
-    j       @@emit_led
+    li      t1, 0x0000EE00
+    j       @@grava_cor_led
     nop
-@@led_off:
-    li      v1, 0x00282828              ; cinza apagado
-@@emit_led:
-    jal     FasePuzzle_EmitQuad
-    nop
-    addiu   a0, a0, PUZZLE_LED_STEP
+@@led_apagado:
+    li      t1, 0x00282828
+@@grava_cor_led:
+    sw      t1, 16(t4)
+    addiu   t4, t4, 32
     addiu   s5, s5, 1
     slti    t0, s5, PUZZLE_N
-    bnez    t0, @@render_leds
+    bnez    t0, @@loop_cor_leds
     nop
+
+    Retangulo Led0, Led0
+    Retangulo Led1, Led1
+    Retangulo Led2, Led2
+    Retangulo Led3, Led3
+    Retangulo Led4, Led4
+    Retangulo Led5, Led5
 
     lw      s7, PecaSegurada(s2)
-    li      s5, 0
-@@render_pecas:
-    beq     s5, s7, @@prox_peca
-    nop
-    sll     t0, s5, 4
-    addiu   t4, s2, Fase_Pecas
-    addu    t4, t4, t0
-    lhu     a0, 0(t4)
-    lhu     a1, 2(t4)
-    lhu     a2, 4(t4)
-    lhu     a3, 6(t4)
-    lw      v1, 8(t4)
-    nop
-    jal     FasePuzzle_EmitQuad
-    nop
-@@prox_peca:
-    addiu   s5, s5, 1
-    slti    t0, s5, PUZZLE_N
-    bnez    t0, @@render_pecas
     nop
 
-    bltz    s7, @@fim_dma
+    li      t0, 0
+    beq     s7, t0, @@skip_p0
     nop
-    sll     t0, s7, 4
-    addiu   t4, s2, Fase_Pecas
-    addu    t4, t4, t0
-    lhu     a0, 0(t4)
-    lhu     a1, 2(t4)
-    lhu     a2, 4(t4)
-    lhu     a3, 6(t4)
-    lw      v1, 8(t4)
+    Retangulo Peca0, Peca0
+@@skip_p0:
+    li      t0, 1
+    beq     s7, t0, @@skip_p1
     nop
-    jal     FasePuzzle_EmitQuad
+    Retangulo Peca1, Peca1
+@@skip_p1:
+    li      t0, 2
+    beq     s7, t0, @@skip_p2
     nop
+    Retangulo Peca2, Peca2
+@@skip_p2:
+    li      t0, 3
+    beq     s7, t0, @@skip_p3
+    nop
+    Retangulo Peca3, Peca3
+@@skip_p3:
+    li      t0, 4
+    beq     s7, t0, @@skip_p4
+    nop
+    Retangulo Peca4, Peca4
+@@skip_p4:
+    li      t0, 5
+    beq     s7, t0, @@skip_p5
+    nop
+    Retangulo Peca5, Peca5
+@@skip_p5:
 
-@@fim_dma:
-    
-    lui     t0, 0x05FF
-    ori     t0, t0, 0xFFFF
-    sw      t0, -0x18(t9)
+    bltz    s7, @@fim_render
+    nop
+    li      t0, 0
+    bne     s7, t0, @@top_p1
+    nop
+    Retangulo Peca0, Peca0
+    j       @@fim_render
+    nop
+@@top_p1:
+    li      t0, 1
+    bne     s7, t0, @@top_p2
+    nop
+    Retangulo Peca1, Peca1
+    j       @@fim_render
+    nop
+@@top_p2:
+    li      t0, 2
+    bne     s7, t0, @@top_p3
+    nop
+    Retangulo Peca2, Peca2
+    j       @@fim_render
+    nop
+@@top_p3:
+    li      t0, 3
+    bne     s7, t0, @@top_p4
+    nop
+    Retangulo Peca3, Peca3
+    j       @@fim_render
+    nop
+@@top_p4:
+    li      t0, 4
+    bne     s7, t0, @@top_p5
+    nop
+    Retangulo Peca4, Peca4
+    j       @@fim_render
+    nop
+@@top_p5:
+    Retangulo Peca5, Peca5
 
-    li      a0, 0x800C0000
-    DmaSend
-
+@@fim_render:
     lw      ra, 0(sp)
     lw      s5, 4(sp)
     lw      s7, 8(sp)

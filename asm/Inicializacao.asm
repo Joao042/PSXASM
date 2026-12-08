@@ -38,13 +38,35 @@ CreateObj_Ret Obj1, 160, 120, 32, 48, 0x0000FF00
 Obj2 equ 0x200
 CreateObj_Ret Obj2, 100, 100, 20, 60, 0x00FF0000
 
-;; Fase de Combinação de Retângulos Móveis (Cena_3)
-PecaSegurada equ 0x220          ; índice da peça sendo arrastada (-1 = nenhuma)
-QtdAcertos   equ 0x224          ; quantidade de peças na lacuna certa (0..PUZZLE_N)
-PuzzleStatus equ 0x228          ; 0 = jogando, 1 = vitória
-BotaoVerif   equ 0x230          ; [X, Y, L, H, Cor] (20 bytes)
-CreateObj_Ret BotaoVerif, 38, 206, 52, 16, 0x00CC8800
-Fase_Pecas   equ 0x260          ; array dinâmico: PUZZLE_N * 16 bytes
+PecaSegurada equ 0x220
+QtdAcertos   equ 0x224
+PuzzleStatus equ 0x228
+BotaoVerif   equ 0x230
+CreateObj_Ret BotaoVerif, 64, 214, 52, 16, 0x00CC8800
+
+Fase_Lacunas equ 0x400
+Lacuna0      equ Fase_Lacunas + 0x00
+Lacuna1      equ Fase_Lacunas + 0x20
+Lacuna2      equ Fase_Lacunas + 0x40
+Lacuna3      equ Fase_Lacunas + 0x60
+Lacuna4      equ Fase_Lacunas + 0x80
+Lacuna5      equ Fase_Lacunas + 0xA0
+
+Fase_Pecas   equ 0x4C0
+Peca0        equ Fase_Pecas + 0x00
+Peca1        equ Fase_Pecas + 0x20
+Peca2        equ Fase_Pecas + 0x40
+Peca3        equ Fase_Pecas + 0x60
+Peca4        equ Fase_Pecas + 0x80
+Peca5        equ Fase_Pecas + 0xA0
+
+Fase_Leds    equ 0x580
+Led0         equ Fase_Leds + 0x00
+Led1         equ Fase_Leds + 0x20
+Led2         equ Fase_Leds + 0x40
+Led3         equ Fase_Leds + 0x60
+Led4         equ Fase_Leds + 0x80
+Led5         equ Fase_Leds + 0xA0
 
 li t0, -1
 sw t0, PecaSegurada(s2)
